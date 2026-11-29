@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-11-28",
+  "eventAt": "2026-11-28T23:59:59.000Z",
+  "title": "Ultimate+: 5 merged pull requests, 2026-11-28 to 2026-11-28",
+  "summary": "5 merged pull requests were completed between 2026-11-28 and 2026-11-28.",
+  "changed": "2.36.0: the studio on every settings page, and Peek; 2.35.0: look studio (live preview, Apply, tile pickers, Shuffle); 2.34.0: home styles (Pages, Hive, Dial, Metro, Prompt) and a launcher web…; 2.33.1: Back in the launcher settings, second attempt (direct platform route…; 2.33.0: saved looks and QR sharing, and readable accents on the dark settings…",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-11-29T03:42:33.485Z",
+    "contentHash": "414152d0682c26f4a1211d681f5ba601"
+  }
+}
