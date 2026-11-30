@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-11-29",
+  "eventAt": "2026-11-29T23:59:59.000Z",
+  "title": "Ultimate+: 12 merged pull requests, 2026-11-29 to 2026-11-29",
+  "summary": "12 merged pull requests were completed between 2026-11-29 and 2026-11-29.",
+  "changed": "2.45.0: one Settings (Claude); 2.44.0: Identities — on-device environment identity engine; test: run LauncherBackTest only in editions with the launcher; 2.43.0: Tune — unrooted speed, battery, display, storage and thermal coach…; 2.42.0: your bottom bar; your devices from anywhere; control another device",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-11-30T03:23:45.177Z",
+    "contentHash": "e1974b82da4d35ab1487d4fddfda1f0e"
+  }
+}
