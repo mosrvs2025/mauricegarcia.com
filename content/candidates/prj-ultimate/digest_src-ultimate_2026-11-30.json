@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-11-30",
+  "eventAt": "2026-11-30T23:59:59.000Z",
+  "title": "Ultimate+: 1 merged pull request, 2026-11-30 to 2026-11-30",
+  "summary": "1 merged pull request was completed between 2026-11-30 and 2026-11-30.",
+  "changed": "2.46.0: Settings follow-up (About layout + live status lines)",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-01T06:48:01.349Z",
+    "contentHash": "05afd0e3e5a1f3bd3bf133fc2a0208cd"
+  }
+}
