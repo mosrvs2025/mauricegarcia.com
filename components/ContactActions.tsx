@@ -2,20 +2,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { contactEmail } from "@/lib/contact";
+import { copyText } from "@/lib/copy-text";
 import { LEGACY_PREFIXES } from "@/lib/skin";
-
-/** Copies text, falling back to a hidden textarea where the async clipboard API is missing or blocked. */
-async function copyText(text: string): Promise<boolean> {
-  try { await navigator.clipboard.writeText(text); return true; } catch { /* fall through */ }
-  try {
-    const t = document.createElement("textarea");
-    t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
-    document.body.appendChild(t); t.select();
-    const ok = document.execCommand("copy");
-    t.remove();
-    return ok;
-  } catch { return false; }
-}
 
 const Mail = () => <svg className="cx-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5h17v11h-17z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>;
 const Copy = () => <svg className="cx-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 8.5h11v11h-11z M5 15.5H4.5v-11h11V5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>;

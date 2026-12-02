@@ -16,7 +16,7 @@ export default async function BuildLogPage({ searchParams }: { searchParams: Pro
   const all = loadBuildLog();
   const projects = projectsOf(all);
   const active = projects.find((p) => p.slug === wanted);
-  const shown = filterByProject(all, active?.slug);
+  const shown = filterByProject(all, wanted || undefined); // an unknown project shows nothing, never everything
   const total = all.length;
   return (
     <div className="studio-wrap">
@@ -32,11 +32,12 @@ export default async function BuildLogPage({ searchParams }: { searchParams: Pro
       </header>
       <section className="j-section" style={{ paddingTop: 24 }} aria-label="Entries">
         <nav className="bl-filter" aria-label="Filter by project">
-          <Link href="/build-log" aria-current={active ? undefined : "page"} scroll={false}>All projects <span>{total}</span></Link>
+          <Link href="/build-log" aria-current={wanted ? undefined : "page"} scroll={false}>All projects <span>{total}</span></Link>
           {projects.map((p) => <Link key={p.slug} href={`/build-log?project=${p.slug}`} aria-current={active?.slug === p.slug ? "page" : undefined} scroll={false}>{p.name} <span>{p.count}</span></Link>)}
         </nav>
         {wanted && !active && <p className="j-empty">No entries for that project. <Link className="j-link" href="/build-log">Show all entries</Link></p>}
-        {shown.length === 0 && !wanted ? <p className="j-empty">Nothing logged yet.</p> : (
+        {total === 0 && !wanted && <p className="j-empty">Nothing logged yet.</p>}
+        {shown.length > 0 && (
           <ol className="bl-ledger" aria-label={active ? `Entries for ${active.name}, newest first` : "All entries, newest first"}>
             {shown.map((e) => <BuildLogRow key={e.id} entry={e} number={total - all.indexOf(e)} />)}
           </ol>

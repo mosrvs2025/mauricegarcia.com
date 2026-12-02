@@ -147,3 +147,6 @@ html[data-skin="arcade"] .j-title { font-size:clamp(1.7rem,4vw,3.3rem); line-hei
 html[data-skin="terminal"] .j-title .j-word, html[data-skin="arcade"] .j-title .j-word { margin-right:.3em; }
 /* Track colours are decoration on the light skins: keep the text itself high-contrast. */
 html[data-skin="paper"] .wd-num, html[data-skin="paper"] .wd-go, html[data-skin="pop"] .wd-num, html[data-skin="pop"] .wd-go, html[data-skin="swiss"] .wd-num, html[data-skin="swiss"] .wd-go { color:var(--j-text); }
+/* Build log on Neo-Pop: the pink accent is 2.34:1 on the yellow ground, so its text uses (and, on hover, underlines) the ink colour. */
+html[data-skin="pop"] .bl-day, html[data-skin="pop"] .bl-strip-title:hover, html[data-skin="pop"] .bl-filter a:hover, html[data-skin="pop"] .bl-link:hover .bl-label, html[data-skin="pop"] .bl-perma a:hover, html[data-skin="pop"] .bl-copy:hover { color:var(--j-text); }
+html[data-skin="pop"] :is(.bl-strip-title, .bl-filter a, .bl-perma a, .bl-copy):hover, html[data-skin="pop"] .bl-link:hover .bl-label { text-decoration:underline; text-underline-offset:4px; }

@@ -15,7 +15,7 @@ export function BuildLogRow({ entry, number }: { entry: Entry; number: number })
   return (
     <li className="bl-entry" id={entry.id}>
       <div className="bl-date">
-        <time dateTime={entry.date} aria-label={longDate(entry.date)}><span className="bl-day">{d.day}</span><span className="bl-month">{d.m} {d.y}</span></time>
+        <time dateTime={entry.date}><span className="cx-status">{longDate(entry.date)}</span><span className="bl-day" aria-hidden="true">{d.day}</span><span className="bl-month" aria-hidden="true">{d.m} {d.y}</span></time>
         <span className="bl-no">Entry {String(number).padStart(2, "0")}</span>
       </div>
       <div className="bl-body">
@@ -33,7 +33,7 @@ export function BuildLogRow({ entry, number }: { entry: Entry; number: number })
                 <a className="bl-link" href={l.url} rel="noopener noreferrer" {...trackAttrs(entry, l)}>
                   <span className="bl-kind">{KIND_LABELS[l.kind]}</span>
                   <span className="bl-label">{l.label}</span>
-                  <span className="bl-host">{hostOf(l.url)} ↗</span>
+                  <span className="bl-host">{hostOf(l.url)} <span aria-hidden="true">↗</span></span>
                 </a>
               </li>
             ))}
@@ -41,12 +41,11 @@ export function BuildLogRow({ entry, number }: { entry: Entry; number: number })
         )}
         {entry.tags.length > 0 && <p className="bl-tags">{entry.tags.map((t) => <span key={t}>#{t}</span>)}</p>}
       </div>
-      <div className="bl-side">
-        <StatusStamp status={entry.status} />
-        <span className="bl-perma">
-          <a href={`#${entry.id}`} aria-label={`Permalink to “${entry.title}”`}>#</a>
-          <BuildLogCopy id={entry.id} title={entry.title} />
-        </span>
+      {/* DOM order is tab order: the body's links come first, then the permalink controls, at every width. Only CSS places them. */}
+      <div className="bl-side"><StatusStamp status={entry.status} /></div>
+      <div className="bl-perma">
+        <a href={`#${entry.id}`} aria-label={`Permalink to “${entry.title}”`}>#</a>
+        <BuildLogCopy id={entry.id} title={entry.title} />
       </div>
     </li>
   );
