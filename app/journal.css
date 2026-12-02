@@ -579,6 +579,10 @@ html[data-float-clear] .play-dock:not(:focus-within):not(:has(.play-bar, [data-n
 
 /* Build log: a machine-shop ledger. Ruled rows, a date gutter, a status stamp on the right. Square corners, tokens only. */
 .bl-head .bl-count { margin-top:18px; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; color:var(--j-muted); font-variant-numeric:tabular-nums lining-nums; }
+.bl-head .bl-built { margin-top:22px; color:var(--j-muted); font-size:.98rem; line-height:1.65; max-width:40em; }
+.bl-head .bl-built a { color:var(--j-text); text-decoration:underline; text-decoration-color:var(--j-line-strong); text-underline-offset:4px; }
+.bl-head .bl-built a:hover { color:var(--j-accent); text-decoration-color:var(--j-accent); }
+.j-footer-built { margin-top:12px; font-size:.9rem; max-width:28em; line-height:1.55; }
 .bl-filter { display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--j-line-strong); margin-bottom:28px; width:fit-content; max-width:100%; }
 .bl-filter a { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 16px; font-size:.9rem; border-right:1px solid var(--j-line-strong); border-bottom:1px solid var(--j-line-strong); margin:0 -1px -1px 0; }
 .bl-filter a span { font-size:.75rem; color:var(--j-muted); font-variant-numeric:tabular-nums; }

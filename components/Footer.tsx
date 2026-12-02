@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { linkedInUrl, site } from "@/lib/site";
+import { FooterGrokCredit } from "./GrokBotReferral";
 import { FooterIdentity } from "./SkinPicker";
 
 export function Footer() {
@@ -11,6 +12,7 @@ export function Footer() {
           <p className="display j-footer-mark">Maurice Garcia</p>
           <p>Experience Engineer, creative technologist and independent builder.</p>
           <p className="j-muted">© {new Date().getFullYear()} Maurice Garcia</p>
+          <FooterGrokCredit />
         </div>
         <nav aria-label="Footer">
           <p className="eyebrow">Read &amp; follow</p>
