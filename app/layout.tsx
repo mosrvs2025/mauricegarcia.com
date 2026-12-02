@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo_Black, DM_Sans, Fraunces, IBM_Plex_Sans, Instrument_Sans, Manrope, Public_Sans, Saira_Condensed, Space_Grotesk } from "next/font/google";
 import { ActionTracker } from "@/components/ActionTracker";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@/components/Analytics";
 import { EngagementTracker } from "@/components/EngagementTracker";
 import { Footer } from "@/components/Footer";
@@ -51,7 +53,7 @@ export const metadata: Metadata = {
   description: site.description,
   alternates: {
     canonical: "./",
-    types: { "application/rss+xml": [{ url: "/writing/rss.xml", title: "Maurice Garcia: writing" }, { url: "/updates/rss.xml", title: "Maurice Garcia: updates" }] },
+    types: { "application/rss+xml": [{ url: "/writing/rss.xml", title: "Maurice Garcia: writing" }, { url: "/updates/rss.xml", title: "Maurice Garcia: updates" }, { url: "/build-log/feed.xml", title: "Maurice Garcia: build log" }], "application/feed+json": [{ url: "/build-log/feed.json", title: "Maurice Garcia: build log (JSON Feed)" }] },
   },
   openGraph: { title: site.title, description: site.description, url: "./", siteName: site.name, locale: "en_US", type: "website" },
   twitter: { card: "summary_large_image", title: site.title, description: site.description },
@@ -72,6 +74,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <IntroOverlay />
         <a href="#main" className="skip-link">Skip to content</a>
         <Analytics />
+        <VercelAnalytics />
+        <SpeedInsights />
         <ActionTracker />
         <EngagementTracker />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldScript(personLd()) }} />
