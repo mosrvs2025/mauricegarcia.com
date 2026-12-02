@@ -41,15 +41,18 @@ export function buildEntry(args: Record<string, string[]>, today = new Date().to
 }
 
 function main() {
-  const file = path.join(process.cwd(), "content", BUILD_LOG_FILE);
+  const contentDir = process.env.CONTENT_DIR || path.join(process.cwd(), "content");
+  const file = path.join(contentDir, BUILD_LOG_FILE);
   let entry: BuildLogEntry;
   try { entry = buildEntry(parseArgs(process.argv.slice(2))); }
   catch (e) { console.error(`${(e as Error).message}\n\nStatuses: ${STATUSES.join(", ")}. Link kinds: ${LINK_KINDS.join(", ")}.`); process.exit(1); }
-  const next = [entry, ...loadBuildLog()].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)); // stable: the new entry stays first within its date
-  const problems = buildLogProblems(next);
+  let existing: BuildLogEntry[];
+  try { existing = loadBuildLog(contentDir); } catch (e) { console.error((e as Error).message); process.exit(1); }
+  const next = [entry, ...existing].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)); // stable: the new entry stays first within its date
+  const problems = buildLogProblems(next, contentDir);
   if (problems.length) { console.error("Refusing to add the entry:\n" + problems.map((p) => `  - ${p}`).join("\n")); process.exit(1); }
   fs.writeFileSync(file, JSON.stringify(next, null, 2) + "\n");
-  console.log(`Added "${entry.id}" (${entry.date}) to content/${BUILD_LOG_FILE}. Review the diff, then commit.`);
+  console.log(`Added "${entry.id}" (${entry.date}) to ${path.relative(process.cwd(), file) || file}. Review the diff, then commit.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename ?? "")) main();

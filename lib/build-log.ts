@@ -38,25 +38,42 @@ export function sourceRepos(contentDir = process.env.CONTENT_DIR || path.join(pr
   return { publicRepos, otherRepos };
 }
 
+/** Host and path as the browser will resolve them: lower-case, no trailing dots, percent-decoded, repeated slashes collapsed. Null for malformed escapes. */
+function normalized(u: URL): { host: string; path: string } | null {
+  const host = u.hostname.toLowerCase().replace(/\.+$/, "");
+  let path: string;
+  try { path = decodeURIComponent(u.pathname); } catch { return null; }
+  return { host, path: path.replace(/\/{2,}/g, "/") };
+}
+
+const isHost = (host: string, name: string) => host === name || host.endsWith(`.${name}`);
+/** GitHub hosts that serve a repository's content; each names the repository in its path. */
+const GITHUB_HOSTS = new Set(["github.com", "www.github.com", "gist.github.com", "raw.githubusercontent.com", "codeload.github.com", "api.github.com"]);
+
 /** Returns a problem description, or null when the URL may be published on the Build Log. */
 export function linkProblem(url: string, repos = sourceRepos()): string | null {
   let u: URL;
   try { u = new URL(url); } catch { return "not a valid URL"; }
   if (u.protocol !== "https:") return "must be https";
   if (u.username || u.password) return "must not contain credentials";
-  const host = u.hostname.toLowerCase();
-  if (host === "discord.gg" || host.endsWith(".discord.gg") || ((host === "discord.com" || host.endsWith(".discord.com") || host === "discordapp.com") && /^\/invite\b/i.test(u.pathname))) return "Discord invite links are never published";
-  if (host === "github.com" || host === "www.github.com") {
-    const [owner, repo] = u.pathname.split("/").filter(Boolean);
+  const n = normalized(u);
+  if (!n) return "has malformed percent-encoding in its path";
+  const { host, path } = n;
+  if (isHost(host, "discord.gg") || isHost(host, "discord.new") || ((isHost(host, "discord.com") || isHost(host, "discordapp.com")) && /^\/invites?(\/|$)/i.test(path))) return "Discord invite links are never published";
+  if (GITHUB_HOSTS.has(host)) {
+    const segs = path.split("/").filter(Boolean);
+    const [owner, repo] = host === "api.github.com" ? (segs[0]?.toLowerCase() === "repos" ? segs.slice(1) : []) : segs;
     if (owner?.toLowerCase() === site.githubHandle.toLowerCase() && repo) {
-      const key = `${owner}/${repo}`.toLowerCase();
+      const key = `${owner}/${repo.replace(/\.git$/i, "")}`.toLowerCase();
       if (!repos.publicRepos.has(key)) return repos.otherRepos.has(key) ? "repository is not public" : "repository is not verified public in content/sources.json";
     }
   }
   return null;
 }
 
-const httpsUrl = z.string().url().max(300);
+/** https only and no embedded credentials: the schema's own guarantee, so a `javascript:` or `http:` URL can never be loaded or rendered. */
+export const isPublishableUrl = (s: string) => { try { const u = new URL(s); return u.protocol === "https:" && !u.username && !u.password; } catch { return false; } };
+const httpsUrl = z.string().url().max(300).refine(isPublishableUrl, "must be an https:// URL without credentials");
 export const linkSchema = z.object({ label: z.string().trim().min(1).max(60), url: httpsUrl, kind: z.enum(LINK_KINDS) }).strict();
 export const entrySchema = z.object({
   id: z.string().regex(ID, "id must be a lowercase slug").max(80),

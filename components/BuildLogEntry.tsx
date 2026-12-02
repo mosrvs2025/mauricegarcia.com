@@ -1,5 +1,5 @@
 import type { BuildLogEntry as Entry } from "@/lib/build-log";
-import { KIND_LABELS, STATUS_LABELS, hostOf, trackAttrs } from "@/lib/build-log";
+import { KIND_LABELS, STATUS_LABELS, hostOf, isPublishableUrl, trackAttrs } from "@/lib/build-log";
 import { BuildLogCopy } from "./BuildLogCopy";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -11,6 +11,7 @@ export const StatusStamp = ({ status }: { status: Entry["status"] }) => <span cl
 
 export function BuildLogRow({ entry, number }: { entry: Entry; number: number }) {
   const d = parts(entry.date);
+  const links = entry.links.filter((l) => isPublishableUrl(l.url)); // defence in depth: the schema already refuses anything but https
   return (
     <li className="bl-entry" id={entry.id}>
       <div className="bl-date">
@@ -25,9 +26,9 @@ export function BuildLogRow({ entry, number }: { entry: Entry; number: number })
           // eslint-disable-next-line @next/next/no-img-element
           <figure className="bl-figure"><img src={entry.image} alt={entry.imageAlt ?? ""} loading="lazy" /></figure>
         )}
-        {entry.links.length > 0 && (
+        {links.length > 0 && (
           <ul className="bl-links" aria-label={`Links for ${entry.title}`}>
-            {entry.links.map((l) => (
+            {links.map((l) => (
               <li key={l.url + l.label}>
                 <a className="bl-link" href={l.url} rel="noopener noreferrer" {...trackAttrs(entry, l)}>
                   <span className="bl-kind">{KIND_LABELS[l.kind]}</span>

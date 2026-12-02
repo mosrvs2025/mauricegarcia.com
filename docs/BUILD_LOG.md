@@ -8,9 +8,9 @@ A public, dated ledger of what is being built, at [`/build-log`](https://www.mau
 
 Rules, enforced by `npm run content:validate` and `tests/build-log.test.ts`:
 
-- Unique ids, newest first, every link https.
-- No Discord invite links (`discord.gg`, `discord.com/invite`).
-- A `github.com/mosrvs2025/<repo>` link must be a repository that `content/sources.json` lists as public (or this site's own repository). Private source stays out.
+- Unique ids, newest first. Every link is `https:` with no embedded credentials; the schema refuses `javascript:`, `data:` and `http:` outright, so they cannot load or render.
+- No Discord invite links: `discord.gg`, `discord.new`, and `/invite` or `/invites` on `discord.com` or `discordapp.com`, including their subdomains.
+- A link into a `mosrvs2025/<repo>` repository, on `github.com`, `gist.github.com`, `raw.githubusercontent.com`, `codeload.github.com` or `api.github.com/repos/…`, must be a repository that `content/sources.json` lists as public (or this site's own repository). Private source stays out. Hosts and paths are normalised before the check (trailing dots, percent-encoding, repeated slashes, `.git`), so those spellings do not get around it. A gist under the owner's account is refused too, because a gist is not a listed repository.
 - State only what is verified and published. Say plainly when something is unfinished (use `preview`, `prototype` or `experiment`). No invented counts, users, revenue or screenshots.
 
 ## Adding an entry
@@ -22,7 +22,7 @@ npm run buildlog:add -- --project "Ultimate Android" --title "Ultimate 2.48.0: E
   --tag android --tag release
 ```
 
-`--link kind=label=url` and `--tag` repeat. `--date` defaults to today, `--id` to a slug of the title; `--image /build-log/file.png --image-alt "…"` is optional. The script validates the whole log and refuses private repositories, non-https URLs and invite links; it writes nothing if validation fails. Review the diff, run `npm run verify`, and open a PR.
+`--link kind=label=url` and `--tag` repeat. `--date` defaults to today, `--id` to a slug of the title; `--image /build-log/file.png --image-alt "…"` is optional. The script validates the whole log and refuses private repositories, non-https URLs and invite links; it writes nothing if validation fails. `CONTENT_DIR` (when set) is both read and written, so the script can be pointed at a scratch directory. Review the diff, run `npm run verify`, and open a PR.
 
 ## Analytics
 
