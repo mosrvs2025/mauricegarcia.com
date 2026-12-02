@@ -145,11 +145,21 @@ export function trackAttrs(e: BuildLogEntry, l: BuildLogLink) {
 export const FEED_PATH = "/build-log/feed.xml";
 export const JSON_FEED_PATH = "/build-log/feed.json";
 
+/** One plain-text line per link ("Live: Try it - https://…"), for feed readers that show text only. */
+export const linkLines = (e: BuildLogEntry) => e.links.map((l) => `${KIND_LABELS[l.kind]}: ${l.label} - ${l.url}`);
+const withLinks = (e: BuildLogEntry) => [e.summary, ...(e.links.length ? ["", ...linkLines(e)] : [])].join("\n");
+/** Link kinds that make a good JSON Feed `external_url`: somewhere to try or get the thing, in the entry's own order. */
+const EXTERNAL_KINDS: readonly BuildLogLinkKind[] = ["live", "preview", "release"];
+
 export function feedItems(entries: BuildLogEntry[]): FeedItem[] {
-  return entries.map((e) => ({ id: entryUrl(e.id), title: `${e.project}: ${e.title}`, url: entryUrl(e.id), summary: e.summary, date: entryDate(e), categories: [e.project, STATUS_LABELS[e.status], ...e.tags] }));
+  return entries.map((e) => ({ id: entryUrl(e.id), title: `${e.project}: ${e.title}`, url: entryUrl(e.id), summary: withLinks(e), date: entryDate(e), categories: [e.project, STATUS_LABELS[e.status], ...e.tags] }));
 }
 
-/** JSON Feed 1.1 (https://www.jsonfeed.org/version/1.1/). `_links` is a custom extension carrying each entry's links. */
+/**
+ * JSON Feed 1.1 (https://www.jsonfeed.org/version/1.1/). Each item's `content_text` ends with its links as plain text and
+ * `external_url` is its first live, preview or release link. `_build_log` is a custom-object extension (documented in
+ * docs/BUILD_LOG.md, read by the Ultron Discord bot): { project, status, links: [{ label, url, kind }] }.
+ */
 export function jsonFeed(entries: BuildLogEntry[]) {
   return {
     version: "https://jsonfeed.org/version/1.1",
@@ -159,10 +169,14 @@ export function jsonFeed(entries: BuildLogEntry[]) {
     description: "A dated log of what I'm building, with links to the live demos, previews, releases and source.",
     language: "en-US",
     authors: [{ name: site.name, url: site.url }],
-    items: entries.map((e) => ({
-      id: entryUrl(e.id), url: entryUrl(e.id), title: `${e.project}: ${e.title}`, content_text: e.summary, date_published: entryDate(e), tags: [e.project, ...e.tags],
-      ...(e.image ? { image: abs(e.image) } : {}),
-      _links: e.links,
-    })),
+    items: entries.map((e) => {
+      const external = e.links.find((l) => EXTERNAL_KINDS.includes(l.kind));
+      return {
+        id: entryUrl(e.id), url: entryUrl(e.id), ...(external ? { external_url: external.url } : {}),
+        title: `${e.project}: ${e.title}`, content_text: withLinks(e), date_published: entryDate(e), tags: [e.project, ...e.tags],
+        ...(e.image ? { image: abs(e.image) } : {}),
+        _build_log: { project: e.project, status: e.status, links: e.links.map((l) => ({ label: l.label, url: l.url, kind: l.kind })) },
+      };
+    }),
   };
 }

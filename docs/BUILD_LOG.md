@@ -1,6 +1,6 @@
 # Build log
 
-A public, dated ledger of what is being built, at [`/build-log`](https://www.mauricegarcia.com/build-log). Data lives in `content/build-log.json` (newest first). Feeds: `/build-log/feed.xml` (RSS) and `/build-log/feed.json` (JSON Feed 1.1; each item carries its links in `_links`).
+A public, dated ledger of what is being built, at [`/build-log`](https://www.mauricegarcia.com/build-log). Data lives in `content/build-log.json` (newest first). Feeds: `/build-log/feed.xml` (RSS 2.0) and `/build-log/feed.json` (JSON Feed 1.1). Both carry each entry's links; see [Feeds](#feeds).
 
 ## Entry shape
 
@@ -12,6 +12,43 @@ Rules, enforced by `npm run content:validate` and `tests/build-log.test.ts`:
 - No Discord invite links: `discord.gg`, `discord.new`, and `/invite` or `/invites` on `discord.com` or `discordapp.com`, including their subdomains.
 - A link into a `mosrvs2025/<repo>` repository, on `github.com`, `gist.github.com`, `raw.githubusercontent.com`, `codeload.github.com` or `api.github.com/repos/…`, must be a repository that `content/sources.json` lists as public (or this site's own repository). Private source stays out. Hosts and paths are normalised before the check (trailing dots, percent-encoding, repeated slashes, `.git`), so those spellings do not get around it. A gist under the owner's account is refused too, because a gist is not a listed repository.
 - State only what is verified and published. Say plainly when something is unfinished (use `preview`, `prototype` or `experiment`). No invented counts, users, revenue or screenshots.
+
+## Feeds
+
+Both are generated from `content/build-log.json` by `lib/build-log.ts` (`feedItems`, `jsonFeed`). An item's `id` and `url` are the entry's permalink, `https://www.mauricegarcia.com/build-log#<entry-id>`, and never change for an entry.
+
+**RSS** (`/build-log/feed.xml`): `<description>` is the summary, then a blank line, then one plain-text line per link.
+
+**JSON Feed 1.1** (`/build-log/feed.json`), per item:
+
+| Field | Value |
+| --- | --- |
+| `id`, `url` | `https://www.mauricegarcia.com/build-log#<entry-id>` |
+| `external_url` | URL of the entry's first `live`, `preview` or `release` link, in entry order. Omitted when there is none (for example an entry with only `repo` or `pr` links). |
+| `title` | `<project>: <title>` |
+| `content_text` | The summary; when the entry has links, then an empty line and one line per link, in entry order. |
+| `date_published` | `<date>T12:00:00Z` |
+| `tags` | `[<project>, ...tags]` |
+| `image` | Absolute URL, only when the entry has an image. |
+| `_build_log` | The custom extension object below. |
+
+Link line format (RSS and `content_text`): `<Kind label>: <label> - <url>`, where the kind label is `Live`, `Preview`, `Source` (kind `repo`), `Release`, `Screenshot` or `Pull request`.
+
+`_build_log` is an object (JSON Feed extensions must be objects) and is always present:
+
+```json
+{
+  "project": "Ultimate Android",
+  "status": "shipped",
+  "links": [{ "label": "Release v2.48.0", "url": "https://github.com/…", "kind": "release" }]
+}
+```
+
+- `project`: string, the entry's project name (not a slug).
+- `status`: one of `shipped`, `in-progress`, `prototype`, `preview`, `experiment`.
+- `links`: array, possibly empty, in entry order. Each element is exactly `{ "label": string, "url": string, "kind": string }`; `url` is always `https:` and `kind` is one of `live`, `preview`, `repo`, `release`, `screenshot`, `pr`.
+
+The Ultron Discord bot reads `_build_log`. Adding a field is backwards compatible; renaming or removing one is not, so change this table, `jsonFeed()` and `tests/build-log.test.ts` together. The earlier array-valued `_links` field no longer exists.
 
 ## Adding an entry
 

@@ -126,17 +126,42 @@ test("RSS feed lists every entry with its anchor URL, newest first", () => {
   assert.ok(xml.indexOf(entries[0].id) < xml.indexOf(entries[entries.length - 1].id));
 });
 
-test("JSON Feed 1.1 items carry id, url, title, content_text, date_published, tags and _links", () => {
+test("RSS descriptions carry each entry's links as plain text", () => {
+  const xml = rss({ title: "t", description: "d", path: FEED_PATH, link: "/build-log", items: feedItems(entries) });
+  const withLinks = entries.filter((e) => e.links.length > 0);
+  assert.ok(withLinks.length > 0);
+  for (const e of withLinks) {
+    const block = xml.slice(xml.indexOf(`<guid isPermaLink="false">${`https://www.mauricegarcia.com/build-log#${e.id}`}</guid>`));
+    const desc = block.slice(block.indexOf("<description>"), block.indexOf("</description>"));
+    for (const l of e.links) assert.ok(desc.includes(l.url.replace(/&/g, "&amp;")), `${e.id}: ${l.url} missing from its RSS description`);
+    assert.doesNotMatch(desc, /&lt;a |<a /, "plain text, no markup");
+  }
+  const one = feedItems([entrySchema.parse({ ...good, summary: "Sum.", links: [{ label: "Try it", url: "https://example.com/a?x=1&y=2", kind: "live" }] })])[0];
+  assert.equal(one.summary, "Sum.\n\nLive: Try it - https://example.com/a?x=1&y=2");
+  assert.equal(feedItems([entrySchema.parse(good)])[0].summary, "S", "no links, no trailing lines");
+});
+
+test("JSON Feed 1.1 items carry id, url, title, content_text with links, external_url and the _build_log object", () => {
   const f = jsonFeed(entries);
   assert.equal(f.version, "https://jsonfeed.org/version/1.1");
   assert.equal(f.items.length, entries.length);
   for (const [i, it] of f.items.entries()) {
-    assert.equal(it.url, `https://www.mauricegarcia.com/build-log#${entries[i].id}`);
+    const e = entries[i];
+    assert.equal(it.url, `https://www.mauricegarcia.com/build-log#${e.id}`);
     assert.equal(it.id, it.url);
     assert.ok(it.title && it.content_text && Array.isArray(it.tags));
     assert.match(it.date_published, /^\d{4}-\d{2}-\d{2}T12:00:00Z$/);
-    assert.deepEqual(it._links, entries[i].links);
+    assert.ok(!("_links" in it), "the array-valued _links extension is gone");
+    assert.deepEqual(it._build_log, { project: e.project, status: e.status, links: e.links.map(({ label, url, kind }) => ({ label, url, kind })) });
+    assert.ok(!Array.isArray(it._build_log), "extensions are objects");
+    assert.ok(it.content_text.startsWith(e.summary));
+    for (const l of e.links) assert.ok(it.content_text.split("\n").some((line) => line.endsWith(l.url)), `${e.id}: ${l.url} is a line of content_text`);
+    const first = e.links.find((l) => ["live", "preview", "release"].includes(l.kind));
+    assert.equal((it as { external_url?: string }).external_url, first?.url);
   }
+  const ordered = entrySchema.parse({ ...good, links: [{ label: "Src", url: "https://example.com/src", kind: "repo" }, { label: "R", url: "https://example.com/r", kind: "release" }, { label: "L", url: "https://example.com/l", kind: "live" }] });
+  assert.equal((jsonFeed([ordered]).items[0] as { external_url?: string }).external_url, "https://example.com/r", "first live/preview/release link in entry order");
+  assert.equal("external_url" in jsonFeed([entrySchema.parse({ ...good, links: [{ label: "Src", url: "https://example.com/src", kind: "repo" }] })]).items[0], false);
 });
 
 test("seed content states no unverified claims and keeps private repositories and invites out", () => {
