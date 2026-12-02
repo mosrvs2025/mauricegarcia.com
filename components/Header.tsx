@@ -6,12 +6,13 @@ import { ContactActions } from "./ContactActions";
 import { InstagramPortrait } from "./InstagramPortrait";
 import { SkinPicker, SkinRuntime } from "./SkinPicker";
 
-type Icon = "projects" | "products" | "learn" | "updates" | "writing" | "about" | "work" | "hello";
+type Icon = "projects" | "products" | "learn" | "updates" | "buildlog" | "writing" | "about" | "work" | "hello";
 const links: { href: string; label: string; icon: Icon }[] = [
   { href: "/projects", label: "Projects", icon: "projects" },
   { href: "/products", label: "Products", icon: "products" },
   { href: "/learn", label: "Learn", icon: "learn" },
   { href: "/updates", label: "Updates", icon: "updates" },
+  { href: "/build-log", label: "Build log", icon: "buildlog" },
   { href: "/writing", label: "Writing", icon: "writing" },
   { href: "/about", label: "About", icon: "about" },
   { href: "/services", label: "Work with me", icon: "work" },
@@ -22,6 +23,7 @@ const PATHS: Record<Icon, string> = {
   products: "M6 8.5 12 5l6 3.5v7L12 19l-6-3.5z M12 19V12 M6 8.5 12 12l6-3.5",
   learn: "M3 6.5 12 3l9 3.5-9 3.5z M7 8.6v5.2c0 1.6 2.2 3.2 5 3.2s5-1.6 5-3.2V8.6 M21 6.5V12",
   updates: "M3 12h4l2.5-6 5 12 2.5-6h4",
+  buildlog: "M5 3.5h14v17H5z M9 8h6 M9 12h6 M9 16h4",
   writing: "M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4",
   about: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5",
   work: "M3.5 8h17v11h-17z M9 8V5.5h6V8 M3.5 13h17",

@@ -21,6 +21,7 @@ import { InstagramPortrait } from "@/components/InstagramPortrait";
 import { SecretShelf, SecretShelfTrigger } from "@/components/SecretShelf";
 import { HeroWork } from "@/components/HeroWork";
 import { DepthDrift } from "@/components/DepthDrift";
+import { BuildLogStrip } from "@/components/BuildLogStrip";
 
 // The animated grid is decorative: load it after the page is interactive so it never delays first paint.
 const HeroField = dynamic(() => import("@/components/HeroField").then((m) => m.HeroField));
@@ -207,6 +208,8 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+
+      <BuildLogStrip />
 
       {updates.length > 0 && (
         <section className="studio-wrap j-section" aria-labelledby="updates-h">

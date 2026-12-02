@@ -576,3 +576,56 @@ html[data-float-clear] .play-dock:not(:focus-within):not(:has(.play-bar, [data-n
 .us-shots img { display:block; width:100%; height:auto; border-radius:20px; border:2px solid var(--j-line-strong); box-shadow:0 22px 40px -20px rgba(0,0,0,.65); background:var(--j-bg); }
 .us-shots figcaption { padding-top:8px; font-size:.74rem; letter-spacing:.04em; text-transform:uppercase; color:var(--j-muted); text-align:center; }
 @media (max-width:900px) { .us-grid { grid-template-columns:1fr; } .us-shots li { width:clamp(140px,40vw,190px); } }
+
+/* Build log: a machine-shop ledger. Ruled rows, a date gutter, a status stamp on the right. Square corners, tokens only. */
+.bl-head .bl-count { margin-top:18px; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; color:var(--j-muted); font-variant-numeric:tabular-nums lining-nums; }
+.bl-filter { display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--j-line-strong); margin-bottom:28px; width:fit-content; max-width:100%; }
+.bl-filter a { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:8px 16px; font-size:.9rem; border-right:1px solid var(--j-line-strong); border-bottom:1px solid var(--j-line-strong); margin:0 -1px -1px 0; }
+.bl-filter a span { font-size:.75rem; color:var(--j-muted); font-variant-numeric:tabular-nums; }
+.bl-filter a:hover { color:var(--j-accent); }
+.bl-filter a[aria-current="page"] { background:var(--j-text); color:var(--j-bg); font-weight:700; text-decoration:underline; text-underline-offset:5px; }
+.bl-filter a[aria-current="page"] span { color:inherit; }
+.bl-ledger { list-style:none; margin:0; padding:0; border-top:3px solid var(--j-accent); }
+.bl-entry { display:grid; grid-template-columns:128px minmax(0,1fr) 148px; gap:12px 32px; padding:30px 0 30px 14px; border-bottom:1px solid var(--j-line-strong); scroll-margin-top:96px; position:relative; }
+.bl-entry::before { content:""; position:absolute; left:0; top:30px; bottom:30px; width:4px; background:transparent; }
+.bl-entry:target::before { background:var(--j-accent); }
+.bl-entry:target { background:color-mix(in srgb, var(--j-accent) 7%, transparent); }
+.bl-date { display:flex; flex-direction:column; gap:6px; align-items:flex-start; min-width:0; }
+.bl-date time { display:flex; flex-direction:column; line-height:1; }
+.bl-day { font-family:var(--font-num, var(--font-display)); font-size:3.2rem; font-weight:600; font-variant-numeric:tabular-nums lining-nums; color:var(--j-accent); }
+.bl-month { font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--j-muted); margin-top:6px; }
+.bl-no { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--j-muted); font-variant-numeric:tabular-nums; border-top:1px solid var(--j-line-strong); padding-top:6px; margin-top:6px; }
+.bl-body { min-width:0; }
+.bl-project { font-size:.75rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--j-muted); }
+.bl-title { font-size:clamp(1.35rem,2.4vw,1.85rem); line-height:1.18; margin-top:6px; overflow-wrap:anywhere; }
+.bl-summary { color:var(--j-muted); line-height:1.65; margin-top:10px; max-width:42em; overflow-wrap:anywhere; }
+.bl-figure { margin:16px 0 0; border:1px solid var(--j-line-strong); max-width:560px; } .bl-figure img { display:block; width:100%; height:auto; }
+.bl-links { list-style:none; margin:18px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.bl-link { display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; min-height:44px; padding:8px 12px; border:1px solid var(--j-line-strong); max-width:100%; overflow-wrap:anywhere; }
+.bl-link:hover { border-color:var(--j-accent); } .bl-link:hover .bl-label { color:var(--j-accent); }
+.bl-kind { font-size:.66rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--j-muted); }
+.bl-label { font-weight:600; } .bl-host { font-size:.8rem; color:var(--j-muted); }
+.bl-tags { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:14px; font-size:.8rem; color:var(--j-muted); }
+.bl-side { display:flex; flex-direction:column; align-items:flex-end; gap:14px; min-width:0; }
+.bl-status { display:inline-block; padding:4px 10px; border:2px solid var(--j-text); font-size:.7rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap; color:var(--j-text); }
+.bl-status[data-status="shipped"] { background:var(--j-text); color:var(--j-bg); }
+.bl-status:not([data-status="shipped"]) { border-style:dashed; }
+.bl-perma { display:flex; align-items:center; gap:10px; font-size:.8rem; color:var(--j-muted); }
+.bl-perma a { display:inline-grid; place-items:center; min-width:44px; min-height:44px; font-size:1.1rem; color:var(--j-muted); } .bl-perma a:hover, .bl-copy:hover { color:var(--j-accent); }
+.bl-copy { font:inherit; font-size:.8rem; background:none; border:1px solid var(--j-line-strong); color:var(--j-text); padding:0 12px; min-height:44px; cursor:pointer; }
+.bl-strip { list-style:none; margin:0; padding:0; border-top:3px solid var(--j-accent); }
+.bl-strip li { display:grid; grid-template-columns:140px minmax(0,1fr) auto; gap:8px 24px; align-items:center; padding:18px 0; border-bottom:1px solid var(--j-line-strong); }
+.bl-strip time { font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; color:var(--j-muted); font-variant-numeric:tabular-nums; }
+.bl-strip-title { font-size:1.25rem; line-height:1.25; overflow-wrap:anywhere; } .bl-strip-title:hover { color:var(--j-accent); }
+@media (max-width:860px) {
+  .bl-entry { grid-template-columns:minmax(0,1fr) auto; padding-block:24px; }
+  .bl-date { grid-column:1; flex-direction:row; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  .bl-date time { flex-direction:row; align-items:baseline; gap:10px; } .bl-day { font-size:2.2rem; } .bl-month { margin-top:0; }
+  .bl-no { border-top:0; padding-top:0; margin-top:0; }
+  .bl-side { grid-column:2; grid-row:1; align-items:flex-end; }
+  .bl-body { grid-column:1 / -1; }
+  .bl-entry::before { top:24px; bottom:24px; }
+  .bl-strip li { grid-template-columns:minmax(0,1fr) auto; } .bl-strip time { grid-column:1 / -1; }
+}
+@media (max-width:480px) { .bl-side { flex-direction:column; } .bl-filter a { padding-inline:12px; } }
+@media (prefers-reduced-motion:no-preference) { .bl-link { transition:border-color .15s; } }
