@@ -139,7 +139,8 @@ html[data-skin="arcade"] body::after { content:""; position:fixed; inset:0; poin
 @media (prefers-reduced-motion:reduce) { html[data-skin] body::after { display:none; } }
 .skin-desktop { display:block; }
 .j-skin-short { display:none; }
-@media (max-width:1180px) { .j-skin-label { display:none; } .j-skin-short { display:inline; } .j-skin > button { padding:10px 14px; } }
+/* The header only has room for the short label ("Identity"; the current name stays in its accessible name), at every width. */
+.j-skin-label { display:none; } .j-skin-short { display:inline; } .j-skin > button { padding:10px 14px; }
 @media (max-width:760px) { .skin-desktop { display:none; } .j-id { grid-template-columns:auto 1fr; } .j-id kbd, .j-skin-kbd { display:none; } .j-id-prev { width:96px; } }
 .j-skin-more { margin:0; padding-top:6px; border-top:1px solid var(--j-line); } .j-skin-more a { color:var(--j-muted); font-size:.85rem; text-decoration:underline; text-underline-offset:4px; } .j-skin-more a:hover { color:var(--j-accent); }
 html[data-skin="terminal"] .j-title { font-size:clamp(1.9rem,4.4vw,3.7rem); line-height:1.12; }

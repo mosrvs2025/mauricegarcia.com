@@ -318,7 +318,7 @@ html[data-skin="open-case"] .cx .cx-copy:active, html[data-skin="open-case"] .cx
   html[data-skin="open-case"] .brand { flex-direction:column; gap:0; }
   html[data-skin="open-case"] .brand-name { display:none; }
   html[data-skin="open-case"] .desktop-nav { display:flex; flex-direction:column; gap:10px; font-size:.74rem; }
-  html[data-skin="open-case"] .desktop-nav a, html[data-skin="open-case"] .nav-cta { display:grid; place-items:center; gap:4px; min-height:60px; padding:9px 6px; border-radius:18px; text-align:center; line-height:1.15; background:var(--j-surface); color:var(--j-muted); border:1px solid var(--j-soft-accent); box-shadow:var(--sw-raise-sm); font-size:.74rem; font-weight:600; }
+  html[data-skin="open-case"] .desktop-nav a, html[data-skin="open-case"] .nav-cta { display:grid; place-items:center; gap:4px; min-height:60px; padding:9px 3px; border-radius:18px; text-align:center; line-height:1.15; background:var(--j-surface); color:var(--j-muted); border:1px solid var(--j-soft-accent); box-shadow:var(--sw-raise-sm); font-size:.74rem; font-weight:600; }
   html[data-skin="open-case"] .nav-icon { display:block; width:22px; height:22px; }
   html[data-skin="open-case"] .desktop-nav a:hover, html[data-skin="open-case"] .nav-cta:hover { color:var(--j-text); transform:translateY(-2px); }
   /* Active: pressed into the rail, accent ink and a heavier label, so it never relies on shadow alone. */
@@ -339,7 +339,7 @@ html[data-skin="open-case"] .cx .cx-copy:active, html[data-skin="open-case"] .cx
   html[data-skin="open-case"] .site-header { position:sticky; top:10px; z-index:50; background:transparent; padding-inline:10px; }
   html[data-skin="open-case"] .nav-bar { width:auto; max-width:1280px; margin:10px auto 0; padding:0 14px 0 10px; border-radius:26px; background:var(--j-surface); border:1px solid var(--j-soft-accent); box-shadow:var(--sw-raise); height:72px; gap:16px; }
   html[data-skin="open-case"] .desktop-nav { gap:6px; font-size:.82rem; }
-  html[data-skin="open-case"] .desktop-nav a { padding:8px 10px; border-radius:14px; }
+  html[data-skin="open-case"] .desktop-nav a { padding:8px; border-radius:14px; }
   html[data-skin="open-case"] .desktop-nav a[aria-current] { box-shadow:var(--sw-press); color:var(--j-accent); font-weight:700; }
   html[data-skin="open-case"] .nav-cta { padding:8px 14px; }
   html[data-skin="open-case"] .menu-toggle { border-radius:999px; padding:0 16px; }
@@ -447,6 +447,17 @@ html[data-skin="open-case"] .rv-pre.rv-in { opacity:1; transform:none; transitio
   html[data-skin="rogue-instrument"] .home-title em { -webkit-text-fill-color:CanvasText; background:none; }
   html[data-skin="open-case"] :focus-visible { outline:3px solid Highlight; }
 }
+
+/* Header, 1100px and up: the eight links, the identity pill and "Say hello" share one line and no label wraps. Gaps and type scale with
+   the viewport (tightest at 1100, the normal values from 1440), so nothing overflows sideways. SOFTWORKS' rail keeps its labels on one line too. Below 1100px the existing tablet and menu rules apply unchanged. */
+@media (min-width:1100px) {
+  .desktop-nav a, .nav-cta { white-space:nowrap; }
+  html:not([data-skin="open-case"]) .nav-bar { gap:clamp(12px, calc(12px + (100vw - 1100px) * .07), 36px); }
+  html:not([data-skin="open-case"]) .desktop-nav { gap:clamp(8px, calc(8px + (100vw - 1100px) * .053), 26px); font-size:clamp(.78rem, calc(.78rem + (100vw - 1100px) * .00026), .875rem); }
+  html:not([data-skin="open-case"]) .nav-cta { padding-inline:clamp(12px, calc(12px + (100vw - 1100px) * .024), 20px); }
+  html[data-skin="rogue-instrument"] .desktop-nav { font-size:clamp(.72rem, calc(.72rem + (100vw - 1100px) * .00024), .8rem); letter-spacing:clamp(.03em, calc(.03em + (100vw - 1100px) * .0002), .1em); }
+}
+@media (min-width:1100px) and (max-width:1279px) { html[data-skin="rogue-instrument"] .brand-name { display:none; } }
 
 /* Tablet widths: brand, six links, the switcher and Say hello on one row (the identities' rails take over above 1100px). */
 @media (min-width:761px) and (max-width:920px) {

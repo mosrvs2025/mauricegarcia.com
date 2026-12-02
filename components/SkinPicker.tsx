@@ -108,7 +108,7 @@ export function SkinPicker({ mobile = false }: { mobile?: boolean }) {
     <div className={`j-skin${mobile ? " j-skin-mobile" : ""}`}>
       <button ref={btn} type="button" aria-expanded={open} aria-controls={menuId} aria-keyshortcuts={mobile ? undefined : "Alt+Shift+S"} onClick={() => setOpen(!open)} data-track="identity_menu">
         <span className="j-skin-dots" aria-hidden="true">{current.swatch.map((c) => <i key={c} style={{ background: c }} />)}</span>
-        <span className="j-skin-label">Identity: {current.name}</span><span className="j-skin-short">Identity</span>
+        <span className="j-skin-label">Identity: {current.name}</span><span className="j-skin-short">Identity<span className="cx-status">: {current.name}</span></span>
       </button>
       {open && (
         <div className="j-skin-menu" id={menuId} ref={menu} role="group" aria-label="Choose a site identity">
