@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Keep the portfolio current
 
-Preserve the live demos, interactive project presentation, media previews and site styles. When adding a public-repository project, also add its verified repository and branch to `content/sources.json`; the portfolio test checks coverage. Do not infer deployed functionality from commits. After a visitor-visible feature ships, check the matching project's demo link, capabilities, limitations and screenshots/video, following `docs/AGENT_SNIPPET.md`. Private source repositories remain excluded from automated imports.
+Preserve the live demos, interactive project presentation, media previews and site styles. When adding a public-repository project, also add its verified repository and branch to `content/sources.json`; the portfolio test checks coverage. Do not infer deployed functionality from commits. After a visitor-visible feature ships, check the matching project's demo link, capabilities, limitations and screenshots/video, following `docs/AGENT_SNIPPET.md`. Private source repositories remain excluded from automated imports. After a visitor-visible release or launch, add a Build Log entry with `npm run buildlog:add` (see `docs/BUILD_LOG.md`); it refuses private repository and Discord invite links.
 
 ## Design system
 
