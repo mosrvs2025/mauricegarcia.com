@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo_Black, DM_Sans, Fraunces, IBM_Plex_Sans, Instrument_Sans, Manrope, Public_Sans, Saira_Condensed, Space_Grotesk } from "next/font/google";
 import { ActionTracker } from "@/components/ActionTracker";
-import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@/components/Analytics";
 import { EngagementTracker } from "@/components/EngagementTracker";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { IntroOverlay } from "@/components/IntroOverlay";
+import { VercelTelemetry } from "@/components/VercelTelemetry";
 import { PageTransition } from "@/components/PageTransition";
 import { Playground } from "@/components/play/Playground";
 import { ContactRail } from "@/components/ContactActions";
@@ -74,8 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <IntroOverlay />
         <a href="#main" className="skip-link">Skip to content</a>
         <Analytics />
-        <VercelAnalytics />
-        <SpeedInsights />
+        <VercelTelemetry />
         <ActionTracker />
         <EngagementTracker />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldScript(personLd()) }} />
