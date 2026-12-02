@@ -1,0 +1,21 @@
+{
+  "id": "upd-9b2a3f8a5d9e",
+  "slug": "2026-12-01-ultimate-3-merged-pull-requests-2026-12-01-to-2026-12-01",
+  "title": "Ultimate+: 3 merged pull requests, 2026-12-01 to 2026-12-01",
+  "summary": "3 merged pull requests were completed between 2026-12-01 and 2026-12-01.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "Battery Intelligence 2.47.1: port Gemini's best pieces; docs: PROJECTSTATUS after the battery bake-off; [Claude] Battery Intelligence v1 (2.47.0)",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-01T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-01",
+    "importedAt": "2026-12-02T04:21:57.553Z"
+  }
+}
