@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BuildLogRow } from "@/components/BuildLogEntry";
 import { FEED_PATH, JSON_FEED_PATH, filterByProject, loadBuildLog, projectsOf, slugify } from "@/lib/build-log";
+import { BuildLogGrokCredit } from "@/components/GrokBotReferral";
 import { formatDate } from "@/lib/content/query";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default async function BuildLogPage({ searchParams }: { searchParams: Pro
           <a className="j-link j-arrow" href={FEED_PATH} data-track="feed_click" data-vercel-event="feed_click" data-track-feed="build-log-rss">RSS feed</a>
           <a className="j-link j-arrow" href={JSON_FEED_PATH} data-track="feed_click" data-vercel-event="feed_click" data-track-feed="build-log-json">JSON feed</a>
         </p>
+        <BuildLogGrokCredit />
       </header>
       <section className="j-section" style={{ paddingTop: 24 }} aria-label="Entries">
         <nav className="bl-filter" aria-label="Filter by project">

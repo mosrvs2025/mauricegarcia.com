@@ -6,6 +6,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import BuildLogPage from "../app/build-log/page";
 import { BuildLogRow } from "../components/BuildLogEntry";
 import { loadBuildLog, projectsOf, entrySchema } from "../lib/build-log";
+import { Footer } from "../components/Footer";
+import { site } from "../lib/site";
 
 const entries = loadBuildLog();
 const read = (f: string) => fs.readFileSync(path.join(process.cwd(), f), "utf8");
@@ -97,4 +99,34 @@ test("Neo-Pop: Build Log text never takes the pink accent on the yellow ground (
   const rule = /(html\[data-skin="pop"\] \.bl-day[^{]*)\{\s*color:var\(--j-text\);\s*\}/.exec(skins);
   assert.ok(rule, "pop overrides the day numeral colour");
   for (const sel of [".bl-day", ".bl-strip-title:hover", ".bl-filter a:hover", ".bl-link:hover .bl-label", ".bl-perma a:hover", ".bl-copy:hover"]) assert.ok(rule![1].includes(`html[data-skin="pop"] ${sel}`), sel);
+});
+
+
+test("the build log credits Grok Bot with an honest, labelled referral link", async () => {
+  const html = await page();
+  assert.match(html, /class="bl-built"/);
+  assert.match(html, /Built with Grok Bot/);
+  assert.match(html, /Try Grok Bot — first 2 weeks free \(referral link\)/);
+  const open = html.indexOf('class="bl-built"');
+  const close = html.indexOf("</p>", open);
+  const credit = html.slice(open, close);
+  assert.ok(credit.includes(`href="${site.grokBotReferralUrl}"`), "uses the site referral URL");
+  assert.ok(credit.includes('rel="sponsored noopener"'), "labelled as a sponsored referral");
+  assert.ok(credit.includes('target="_blank"'));
+  assert.doesNotMatch(html, /usage reset|free usage|you get|your reward|credit after/i);
+});
+
+test("the footer carries a muted Grok Bot referral with the same offer and attributes", () => {
+  const html = renderToStaticMarkup(Footer());
+  assert.match(html, /class="j-muted j-footer-built"/);
+  assert.match(html, /Built with /);
+  assert.match(html, /first 2 weeks free \(referral link\)/);
+  assert.ok(html.includes(`<a href="${site.grokBotReferralUrl}" rel="sponsored noopener" target="_blank">Grok Bot</a>`));
+  assert.equal(site.grokBotReferralUrl, "https://grok.com/refer/bot?code=HSKSRKHDDH5D");
+  assert.doesNotMatch(html, /usage reset|free usage|you get|your reward/i);
+});
+
+test("Neo-Pop referral hover uses ink, not the faint pink accent", () => {
+  const skins = read("app/skins.css");
+  assert.match(skins, /html\[data-skin="pop"\] \.bl-built a:hover, html\[data-skin="pop"\] \.j-footer-built a:hover \{ color:var\(--j-text\);/);
 });

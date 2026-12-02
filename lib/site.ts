@@ -17,6 +17,8 @@ export const site = {
   /** The mixed-reality hub (REALMBREAK) on its own subdomain. Linked from the site, never mixed into this host's sitemap. */
   hubUrl: "https://mr.mauricegarcia.com",
   pipelineUrl: "https://pl.donhowardconstruction.com/",
+  /** Public Grok Bot referral. A friend's first two weeks are free. Never mention the referrer's reward in UI copy. */
+  grokBotReferralUrl: "https://grok.com/refer/bot?code=HSKSRKHDDH5D",
 } as const;
 // Location is intentionally omitted until the owner resolves the California / Salt Lake City conflict.
 

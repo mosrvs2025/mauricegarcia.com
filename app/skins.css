@@ -151,3 +151,4 @@ html[data-skin="paper"] .wd-num, html[data-skin="paper"] .wd-go, html[data-skin=
 /* Build log on Neo-Pop: the pink accent is 2.34:1 on the yellow ground, so its text uses (and, on hover, underlines) the ink colour. */
 html[data-skin="pop"] .bl-day, html[data-skin="pop"] .bl-strip-title:hover, html[data-skin="pop"] .bl-filter a:hover, html[data-skin="pop"] .bl-link:hover .bl-label, html[data-skin="pop"] .bl-perma a:hover, html[data-skin="pop"] .bl-copy:hover { color:var(--j-text); }
 html[data-skin="pop"] :is(.bl-strip-title, .bl-filter a, .bl-perma a, .bl-copy):hover, html[data-skin="pop"] .bl-link:hover .bl-label { text-decoration:underline; text-underline-offset:4px; }
+html[data-skin="pop"] .bl-built a:hover, html[data-skin="pop"] .j-footer-built a:hover { color:var(--j-text); text-decoration-color:var(--j-text); }
