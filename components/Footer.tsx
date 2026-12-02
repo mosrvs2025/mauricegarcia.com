@@ -21,6 +21,7 @@ export function Footer() {
             <li><Link href="/learn">Learn</Link> · <a href="/learn/rss.xml" data-track="feed_click" data-track-feed="learn">RSS</a></li>
             <li><Link href="/writing">Writing</Link> · <a href="/writing/rss.xml" data-track="feed_click" data-track-feed="writing">RSS</a></li>
             <li><Link href="/updates">Updates</Link> · <a href="/updates/rss.xml" data-track="feed_click" data-track-feed="updates">RSS</a></li>
+            <li><Link href="/build-log">Build log</Link> · <a href="/build-log/feed.xml" data-track="feed_click" data-vercel-event="feed_click" data-track-feed="build-log-rss">RSS</a> · <a href="/build-log/feed.json" data-track="feed_click" data-vercel-event="feed_click" data-track-feed="build-log-json">JSON</a></li>
             <li><Link href="/now">Now</Link></li>
           </ul>
         </nav>

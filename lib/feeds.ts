@@ -6,7 +6,7 @@ const clean = (s: string) => esc(s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u0
 
 export type FeedItem = { id: string; title: string; url: string; summary: string; date: string; categories?: string[] };
 
-export function rss(opts: { title: string; description: string; path: string; items: FeedItem[] }): string {
+export function rss(opts: { title: string; description: string; path: string; /** Channel page URL path; defaults to the feed path minus rss.xml. */ link?: string; items: FeedItem[] }): string {
   const items = opts.items.map((i) => `    <item>
       <title>${clean(i.title)}</title>
       <link>${clean(i.url)}</link>
@@ -19,7 +19,7 @@ export function rss(opts: { title: string; description: string; path: string; it
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${clean(opts.title)}</title>
-    <link>${abs(opts.path.replace(/rss\.xml$/, ""))}</link>
+    <link>${abs(opts.link ?? opts.path.replace(/rss\.xml$/, ""))}</link>
     <description>${clean(opts.description)}</description>
     <language>en-us</language>
     <managingEditor>${site.email} (${site.name})</managingEditor>

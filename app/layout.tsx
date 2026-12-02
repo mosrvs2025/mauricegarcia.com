@@ -6,6 +6,7 @@ import { EngagementTracker } from "@/components/EngagementTracker";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { IntroOverlay } from "@/components/IntroOverlay";
+import { VercelTelemetry } from "@/components/VercelTelemetry";
 import { PageTransition } from "@/components/PageTransition";
 import { Playground } from "@/components/play/Playground";
 import { ContactRail } from "@/components/ContactActions";
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
   description: site.description,
   alternates: {
     canonical: "./",
-    types: { "application/rss+xml": [{ url: "/writing/rss.xml", title: "Maurice Garcia: writing" }, { url: "/updates/rss.xml", title: "Maurice Garcia: updates" }] },
+    types: { "application/rss+xml": [{ url: "/writing/rss.xml", title: "Maurice Garcia: writing" }, { url: "/updates/rss.xml", title: "Maurice Garcia: updates" }, { url: "/build-log/feed.xml", title: "Maurice Garcia: build log" }], "application/feed+json": [{ url: "/build-log/feed.json", title: "Maurice Garcia: build log (JSON Feed)" }] },
   },
   openGraph: { title: site.title, description: site.description, url: "./", siteName: site.name, locale: "en_US", type: "website" },
   twitter: { card: "summary_large_image", title: site.title, description: site.description },
@@ -72,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <IntroOverlay />
         <a href="#main" className="skip-link">Skip to content</a>
         <Analytics />
+        <VercelTelemetry />
         <ActionTracker />
         <EngagementTracker />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldScript(personLd()) }} />

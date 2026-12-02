@@ -34,6 +34,7 @@ const mainPages = (): [string, string, string][] => [
   ["Products", "/products", "Live fraud-prevention demos (RiskReplay, LeadFirewall, DisputeDeck, RefundRadar, Is This Bullshit?) and upcoming tools."],
   ["Now", "/now", "What he is focused on at the moment."],
   ["Updates", "/updates", "Short notes on how the projects are going."],
+  ["Build log", "/build-log", "A dated log of what he is building, with links to live demos, previews and releases. Feeds: /build-log/feed.xml (RSS) and /build-log/feed.json (JSON Feed)."],
   ["Writing", "/writing", "Essays, tutorials and reflections."],
   ["Learn", "/learn", "Practical lessons on building with AI."],
   ["Services", "/services", "Custom software, websites, AI pilots and coaching, all by custom quote."],

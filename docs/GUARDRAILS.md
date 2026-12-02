@@ -7,6 +7,7 @@ Automated checks that stop careless edits, by any agent or person, from undoing 
 | Positioning, custom-quote pricing, featured projects, features not removed | `tests/guardrails.test.ts` |
 | Private/draft content absent from public output | `npm run leak-check` (CI, production build) |
 | Content schema and disclosure rules | `npm run content:validate` |
+| Build Log data: schema, newest first, https only, no private repos or Discord invites | `npm run content:validate`, `tests/build-log.test.ts`, `docs/BUILD_LOG.md` |
 | No secrets in tracked files | `npm run guard:secrets` |
 | No private repo or client names | `npm run guard:names` (salted hashes in `scripts/private-names.json`) |
 | Contact flow and email safety (message and email required, name optional) | `scripts/contact.test.cjs`, `tests/redesign.test.ts` |

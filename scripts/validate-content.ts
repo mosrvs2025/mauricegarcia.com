@@ -1,3 +1,4 @@
+import { BuildLogError } from "../lib/build-log";
 import { ContentError, validateAll } from "../lib/content/load";
 
 try {
@@ -8,6 +9,6 @@ try {
   }
   console.log("Content validation passed.");
 } catch (e) {
-  if (e instanceof ContentError) { console.error(e.message); process.exit(1); }
+  if (e instanceof ContentError || e instanceof BuildLogError) { console.error(e.message); process.exit(1); }
   throw e;
 }

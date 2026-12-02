@@ -7,6 +7,7 @@ import {
   type Candidate, type Lesson, type Now, type Post, type Project, type Source, type SyncStatus, type Update,
 } from "./schemas";
 import { readingMinutes } from "./markdown";
+import { validateBuildLog } from "../build-log";
 
 export const CONTENT_DIR = process.env.CONTENT_DIR || path.join(process.cwd(), "content");
 
@@ -121,5 +122,6 @@ export function validateAll(): string[] {
     if (slugs.has(s) && slugs.get(s) !== p.id) problems.push(`project slug ${s} used by ${slugs.get(s)} and ${p.id}`);
     slugs.set(s, p.id);
   }
+  problems.push(...validateBuildLog(CONTENT_DIR));
   return problems;
 }
