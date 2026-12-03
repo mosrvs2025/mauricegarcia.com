@@ -1,0 +1,21 @@
+{
+  "id": "upd-6acf7495005c",
+  "slug": "2026-12-02-ultimate-1-merged-pull-request-2026-12-02-to-2026-12-02",
+  "title": "Ultimate+: 1 merged pull request, 2026-12-02 to 2026-12-02",
+  "summary": "1 merged pull request was completed between 2026-12-02 and 2026-12-02.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "2.48.0: Octopus Home step 1, reliable cameras",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-02T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-02",
+    "importedAt": "2026-12-03T04:54:53.360Z"
+  }
+}

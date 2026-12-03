@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-realmbreak",
+  "eventId": "digest:src-realmbreak:2026-12-02",
+  "eventAt": "2026-12-02T23:59:59.000Z",
+  "title": "REALMBREAK: 1 merged pull request, 2026-12-02 to 2026-12-02",
+  "summary": "1 merged pull request was completed between 2026-12-02 and 2026-12-02.",
+  "changed": "Add GA4 alongside Vercel Analytics",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-03T04:54:53.360Z",
+    "contentHash": "407f8862f90e1c2de65d9bedd1b9fb08"
+  }
+}

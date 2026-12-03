@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-02",
+  "eventAt": "2026-12-02T23:59:59.000Z",
+  "title": "Ultimate+: 1 merged pull request, 2026-12-02 to 2026-12-02",
+  "summary": "1 merged pull request was completed between 2026-12-02 and 2026-12-02.",
+  "changed": "2.48.0: Octopus Home step 1, reliable cameras",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-03T04:54:53.360Z",
+    "contentHash": "aab98b102e51bc9790f779bf88fe5e84"
+  }
+}
