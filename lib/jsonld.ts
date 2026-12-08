@@ -1,11 +1,11 @@
-import { abs, linkedInUrl, site, youtubeChannelUrl } from "./site";
+import { abs, linkedInUrl, site } from "./site";
 import type { Project } from "./content/schemas";
 
 const PERSON_ID = abs("/#person");
 const WEBSITE_ID = abs("/#website");
 
-/** Every profile the site itself links to, plus GitHub. LinkedIn and YouTube appear only when the owner has configured them. */
-export const profileLinks = (): string[] => [...new Set([site.github, site.instagram, site.x, site.youtubeChannel, site.linktree, linkedInUrl(), youtubeChannelUrl()].filter((u): u is string => Boolean(u)))];
+/** The owner's verified public profiles (their own pages link back to this site). LinkedIn appears only when the owner configures it. */
+export const profileLinks = (): string[] => [...new Set([site.github, site.instagram, site.x, site.youtubeChannel, site.linktree, linkedInUrl()].filter((u): u is string => Boolean(u)))];
 
 /** Rendered once, in the root layout, so every page carries the same entity and nothing is duplicated per page. */
 export const personLd = () => ({
@@ -18,7 +18,7 @@ export const personLd = () => ({
   familyName: "Garcia",
   alternateName: ["Maurice Alexander Garcia", "Maurice A. Garcia", "Moe Garcia"],
   jobTitle: "Experience Engineer",
-  disambiguatingDescription: "Experience Engineer and independent builder behind mauricegarcia.com, Ultron, Aetheris and the Mo Services and Servers Machine Room.",
+  disambiguatingDescription: "Experience Engineer and independent builder behind mauricegarcia.com and projects such as Ultron.",
   description: "Experience Engineer, creative technologist and independent builder working across AI, software, automation, interactive experiences, games, Android and experimental technology.",
   knowsAbout: ["Artificial intelligence", "Software engineering", "Automation", "Interactive experiences", "Game development", "Android development"],
   url: site.url,

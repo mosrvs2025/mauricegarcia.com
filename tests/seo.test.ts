@@ -93,7 +93,7 @@ test("JSON-LD: one Person with sameAs, one WebSite, a ProfilePage that points at
   for (const url of ["https://x.com/itstherealmoe", "https://www.youtube.com/channel/UCI71g4kouajh1ouKhBghN9g", "https://linktr.ee/itstherealmoe"]) assert.ok(person.sameAs.includes(url));
   assert.equal(new Set(person.sameAs).size, person.sameAs.length);
   assert.ok(person.sameAs.every((url) => url.startsWith("https://")));
-  assert.equal(person.disambiguatingDescription, "Experience Engineer and independent builder behind mauricegarcia.com, Ultron, Aetheris and the Mo Services and Servers Machine Room.");
+  assert.equal(person.disambiguatingDescription, "Experience Engineer and independent builder behind mauricegarcia.com and projects such as Ultron.");
   assert.deepEqual(web.alternateName, ["Maurice Garcia, Experience Engineer", "Maurice Alexander Garcia"]);
   assert.equal(web["@type"], "WebSite");
   assert.deepEqual(web.author, { "@id": person["@id"] });

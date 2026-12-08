@@ -2,7 +2,7 @@
 
 Canonical entity home: https://www.mauricegarcia.com (the apex redirects to it). Every profile and every outside mention should link there.
 
-Searches for plain "Maurice Garcia" are dominated by a Cedars-Sinai urologist, so the target phrases are **"Maurice Alexander Garcia"** and **"Maurice Garcia Experience Engineer"**. No domain purchases.
+Searches for plain "Maurice Garcia" are dominated by other, far better-known people with that name, so the target phrases are **"Maurice Alexander Garcia"** and **"Maurice Garcia Experience Engineer"**. No domain purchases.
 
 | Step | Likely help |
 |---|---|

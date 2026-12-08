@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "About",
   description: "Maurice Garcia is an Experience Engineer, creative technologist and independent builder working across AI, software, automation, interactive experiences, games, Android and experimental technology.",
   alternates: { canonical: "/about" },
-  openGraph: { type: "profile", firstName: "Maurice", lastName: "Garcia", username: "itstherealmoe", title: "About Maurice Alexander Garcia (Maurice Garcia)", url: "/about" },
+  openGraph: { type: "profile", firstName: "Maurice", lastName: "Garcia", username: "itstherealmoe", title: "About Maurice Alexander Garcia (Maurice Garcia)", url: "/about", description: "Maurice Alexander Garcia (Maurice Garcia) is an Experience Engineer, creative technologist and independent builder.", siteName: site.name, locale: "en_US" },
 };
 
 const photos = [
