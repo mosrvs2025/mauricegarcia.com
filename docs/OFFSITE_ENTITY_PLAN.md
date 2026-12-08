@@ -1,14 +1,15 @@
 # Off-site plan: one Maurice Garcia, one home
 
-All mentions and profiles should point to https://www.mauricegarcia.com (the canonical entity home).
+Canonical entity home: https://www.mauricegarcia.com (the apex redirects to it). Every profile and every outside mention should link there.
 
-| Step | Owner | Likely help |
-|---|---|---|
-| Same name ("Maurice Garcia"), photo (/images/maurice.jpg) and one-line bio ("Experience Engineer and independent builder") on X, YouTube, Instagram, GitHub, Linktree, each linking to mauricegarcia.com | Maurice | High, and fast |
-| Rename X display name from "Mo" to "Maurice Garcia" (or "Maurice Garcia · Experience Engineer"); same on the YouTube channel | Maurice | High |
-| Fill GitHub profile: name, bio, website, X link | Maurice | Medium |
-| Create a LinkedIn profile "Maurice Garcia, Experience Engineer" with mauricegarcia.com in Contact info, then set NEXT_PUBLIC_LINKEDIN_URL | Maurice | High |
-| 3 to 5 outside mentions that link to the site (guest post, podcast, project directory, Product Hunt, dev.to/Hashnode bio) | Maurice | Medium to high, slow |
-| Wikidata item | Maurice | Low until independent coverage exists; likely not eligible yet |
-| Claim the Google knowledge panel | Maurice | Only possible once a panel appears |
-| More distinctive brand phrase "Maurice Garcia, Experience Engineer" used consistently | Maurice | Medium |
+Searches for plain "Maurice Garcia" are dominated by a Cedars-Sinai urologist, so the target phrases are **"Maurice Alexander Garcia"** and **"Maurice Garcia Experience Engineer"**. No domain purchases.
+
+| Step | Likely help |
+|---|---|
+| Use the full name "Maurice Alexander Garcia" plus "Experience Engineer" in the display name or headline on X, YouTube, Instagram, GitHub and Linktree, with the same photo (/images/maurice.jpg) and bio, each linking to mauricegarcia.com | High, and fast |
+| Rename X from "Mo" and the YouTube channel from "Mo" | High |
+| Fill the GitHub profile: name, bio, website, X link | Medium |
+| LinkedIn profile "Maurice Alexander Garcia, Experience Engineer" with mauricegarcia.com in Contact info, then set NEXT_PUBLIC_LINKEDIN_URL | High |
+| 3 to 5 outside mentions that link to the site and use the full name (guest post, podcast, directories, Product Hunt, dev.to or Hashnode bio) | Medium to high, slow |
+| Wikidata item | Low until independent coverage exists; probably not eligible yet |
+| Claim the Google knowledge panel | Only possible once one appears |

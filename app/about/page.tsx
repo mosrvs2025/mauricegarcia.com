@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "About",
   description: "Maurice Garcia is an Experience Engineer, creative technologist and independent builder working across AI, software, automation, interactive experiences, games, Android and experimental technology.",
   alternates: { canonical: "/about" },
-  openGraph: { type: "profile", firstName: "Maurice", lastName: "Garcia", username: "itstherealmoe", title: "About Maurice Garcia", url: "/about" },
+  openGraph: { type: "profile", firstName: "Maurice", lastName: "Garcia", username: "itstherealmoe", title: "About Maurice Alexander Garcia (Maurice Garcia)", url: "/about" },
 };
 
 const photos = [
@@ -26,7 +26,7 @@ export default function AboutPage() {
         <div className="j-about">
           <Image src={site.photo} alt="Maurice Garcia, outdoor portrait" width={600} height={750} sizes="(max-width:760px) 80vw, 360px" priority />
           <div className="j-prose">
-            <p>Maurice Garcia (Maurice Alexander Garcia, @itstherealmoe) is an Experience Engineer, creative technologist and independent builder. This is his official website, and his public profiles on GitHub, Instagram, X and YouTube are linked at the bottom of this page.</p>
+            <p>Maurice Alexander Garcia (Maurice Garcia, also known as Moe, @itstherealmoe) is an Experience Engineer, creative technologist and independent builder. This is his official website, and his public profiles on GitHub, Instagram, X and YouTube are linked at the bottom of this page.</p>
             <p>I&apos;m Maurice Garcia: an Experience Engineer, creative technologist and independent builder. I work across AI, software, automation, interactive experiences, games, Android and experimental technology, and the through-line is turning ambitious ideas into things that actually run.</p>
             <p>That means two kinds of work side by side. Practical products with a clear user and a business case, and experiments, games and worlds built to see what&apos;s possible. Each one teaches me something the other can&apos;t. The <Link href="/projects">projects page</Link> shows both, and says honestly how finished each one is.</p>
             <h2>Where this is going</h2>

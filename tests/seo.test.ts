@@ -89,12 +89,12 @@ test("JSON-LD: one Person with sameAs, one WebSite, a ProfilePage that points at
   assert.equal(person.url, "https://www.mauricegarcia.com");
   assert.ok(person.image.startsWith("https://www.mauricegarcia.com/"));
   assert.ok(person.sameAs.includes("https://github.com/mosrvs2025") && person.sameAs.includes("https://instagram.com/itstherealmoe"));
-  assert.deepEqual(person.alternateName, ["Maurice A. Garcia", "Maurice Alexander Garcia"]);
+  assert.deepEqual(person.alternateName, ["Maurice Alexander Garcia", "Maurice A. Garcia", "Moe Garcia"]);
   for (const url of ["https://x.com/itstherealmoe", "https://www.youtube.com/channel/UCI71g4kouajh1ouKhBghN9g", "https://linktr.ee/itstherealmoe"]) assert.ok(person.sameAs.includes(url));
   assert.equal(new Set(person.sameAs).size, person.sameAs.length);
   assert.ok(person.sameAs.every((url) => url.startsWith("https://")));
   assert.equal(person.disambiguatingDescription, "Experience Engineer and independent builder behind mauricegarcia.com, Ultron, Aetheris and the Mo Services and Servers Machine Room.");
-  assert.equal(web.alternateName, "Maurice Garcia, Experience Engineer");
+  assert.deepEqual(web.alternateName, ["Maurice Garcia, Experience Engineer", "Maurice Alexander Garcia"]);
   assert.equal(web["@type"], "WebSite");
   assert.deepEqual(web.author, { "@id": person["@id"] });
   assert.equal(profile["@type"], "ProfilePage");
@@ -102,7 +102,7 @@ test("JSON-LD: one Person with sameAs, one WebSite, a ProfilePage that points at
   const layout = read("app/layout.tsx"), about = read("app/about/page.tsx");
   assert.equal((layout.match(/personLd\(\)/g) ?? []).length, 1);
   assert.ok(!about.includes("personLd"), "the About page must reference the Person, not repeat it");
-  assert.match(about, /Maurice Garcia \(Maurice Alexander Garcia, @itstherealmoe\) is an Experience Engineer, creative technologist and independent builder\./);
+  assert.match(about, /Maurice Alexander Garcia \(Maurice Garcia, also known as Moe, @itstherealmoe\) is an Experience Engineer, creative technologist and independent builder\./);
   assert.match(about, /rel="me"/);
 });
 
