@@ -60,6 +60,8 @@ test("llms.txt follows llmstxt.org and links the required places", () => {
   assert.match(t, /^## Key projects$/m);
   assert.doesNotMatch(t + llmsFullTxt(), /\$\s?\d/, "no prices");
   assert.match(t, /custom quote only/i);
+  assert.ok(t.includes("https://x.com/itstherealmoe"));
+  assert.match(t, /do not merge him with them/i);
 });
 
 test("llms-full.txt carries every listed project with its maturity and limitations", () => {
@@ -87,6 +89,12 @@ test("JSON-LD: one Person with sameAs, one WebSite, a ProfilePage that points at
   assert.equal(person.url, "https://www.mauricegarcia.com");
   assert.ok(person.image.startsWith("https://www.mauricegarcia.com/"));
   assert.ok(person.sameAs.includes("https://github.com/mosrvs2025") && person.sameAs.includes("https://instagram.com/itstherealmoe"));
+  assert.deepEqual(person.alternateName, ["Maurice A. Garcia", "Maurice Alexander Garcia"]);
+  for (const url of ["https://x.com/itstherealmoe", "https://www.youtube.com/channel/UCI71g4kouajh1ouKhBghN9g", "https://linktr.ee/itstherealmoe"]) assert.ok(person.sameAs.includes(url));
+  assert.equal(new Set(person.sameAs).size, person.sameAs.length);
+  assert.ok(person.sameAs.every((url) => url.startsWith("https://")));
+  assert.equal(person.disambiguatingDescription, "Experience Engineer and independent builder behind mauricegarcia.com, Ultron, Aetheris and the Mo Services and Servers Machine Room.");
+  assert.equal(web.alternateName, "Maurice Garcia, Experience Engineer");
   assert.equal(web["@type"], "WebSite");
   assert.deepEqual(web.author, { "@id": person["@id"] });
   assert.equal(profile["@type"], "ProfilePage");
@@ -94,6 +102,8 @@ test("JSON-LD: one Person with sameAs, one WebSite, a ProfilePage that points at
   const layout = read("app/layout.tsx"), about = read("app/about/page.tsx");
   assert.equal((layout.match(/personLd\(\)/g) ?? []).length, 1);
   assert.ok(!about.includes("personLd"), "the About page must reference the Person, not repeat it");
+  assert.match(about, /Maurice Garcia \(Maurice Alexander Garcia, @itstherealmoe\) is an Experience Engineer, creative technologist and independent builder\./);
+  assert.match(about, /rel="me"/);
 });
 
 test("project JSON-LD: types follow the project file, maturity passes through, demos read as software", () => {

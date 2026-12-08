@@ -12,6 +12,10 @@ export const site = {
   githubHandle: "mosrvs2025",
   instagram: "https://instagram.com/itstherealmoe",
   instagramHandle: "itstherealmoe",
+  x: "https://x.com/itstherealmoe",
+  xHandle: "itstherealmoe",
+  youtubeChannel: "https://www.youtube.com/channel/UCI71g4kouajh1ouKhBghN9g",
+  linktree: "https://linktr.ee/itstherealmoe",
   instagramPhoto: "/images/maurice-instagram.jpg",
   photo: "/images/maurice.jpg",
   /** The mixed-reality hub (REALMBREAK) on its own subdomain. Linked from the site, never mixed into this host's sitemap. */
