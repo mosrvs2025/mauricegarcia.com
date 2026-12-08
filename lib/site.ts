@@ -1,8 +1,8 @@
 export const site = {
   name: "Maurice Garcia",
-  title: "Maurice Garcia: Experience Engineer, creative technologist, independent builder",
+  title: "Maurice Garcia (Maurice Alexander Garcia): Experience Engineer and independent builder",
   description:
-    "Maurice Garcia is an Experience Engineer and independent builder working across AI, software, automation, interactive experiences, games, Android and experimental technology. See what he has built, learn to build with AI, or work with him.",
+    "Maurice Garcia (Maurice Alexander Garcia, also known as Moe) is an Experience Engineer and independent builder working across AI, software, automation, interactive experiences, games, Android and experimental technology. See what he has built, learn to build with AI, or work with him.",
   // The single canonical origin. Production serves www (the apex 308-redirects to it), so every canonical tag,
   // OG/Twitter URL, sitemap entry, JSON-LD id and llms.txt link is built from this constant. It is deliberately
   // not overridable by an environment variable: a stale NEXT_PUBLIC_SITE_URL must never reintroduce the apex.
@@ -12,6 +12,10 @@ export const site = {
   githubHandle: "mosrvs2025",
   instagram: "https://instagram.com/itstherealmoe",
   instagramHandle: "itstherealmoe",
+  x: "https://x.com/itstherealmoe",
+  xHandle: "itstherealmoe",
+  youtubeChannel: "https://www.youtube.com/channel/UCI71g4kouajh1ouKhBghN9g",
+  linktree: "https://linktr.ee/itstherealmoe",
   instagramPhoto: "/images/maurice-instagram.jpg",
   photo: "/images/maurice.jpg",
   /** The mixed-reality hub (REALMBREAK) on its own subdomain. Linked from the site, never mixed into this host's sitemap. */
