@@ -1,0 +1,21 @@
+{
+  "id": "upd-e810b5ded8e1",
+  "slug": "2026-12-08-ultimate-1-merged-pull-request-2026-12-08-to-2026-12-08",
+  "title": "Ultimate+: 1 merged pull request, 2026-12-08 to 2026-12-08",
+  "summary": "1 merged pull request was completed between 2026-12-08 and 2026-12-08.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "Edge gestures 2.49.0: battery-light One Hand Operation+ replacement",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-08T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-08",
+    "importedAt": "2026-12-09T00:42:30.569Z"
+  }
+}
