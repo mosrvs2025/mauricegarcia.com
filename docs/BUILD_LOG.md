@@ -67,3 +67,19 @@ npm run buildlog:add -- --project "Ultimate Android" --title "Ultimate 2.48.0: E
 - Vercel Web Analytics and Speed Insights are mounted in `app/layout.tsx` (cookieless, aggregate).
 - Every outbound link on `/build-log` carries `data-track="outbound_click"` plus `data-track-project`, `-entry`, `-kind`, `-host`, and `data-vercel-event="build_log_click"`. `ActionTracker` sends the GA4 event and, when `data-vercel-event` is set, the same string parameters as a Vercel custom event (`trackVercel` in `lib/analytics.ts`, also gated by Do Not Track and GPC). Build the attributes with `trackAttrs()` in `lib/build-log.ts`; do not hand-write them.
 - Feed links send `feed_click` with a `feed` parameter. No names, emails or message text are ever sent.
+
+## When work ships (keep the log, and Discord, current)
+
+The Ultron bot in Mo's Lab polls `/build-log/feed.json` every ~15 minutes and posts each new entry to `#build-log` (oldest first, at most 5 per run). **Nothing posts unless an entry is merged here**, so the log going stale is what makes Discord go quiet. (Dec 1 to Dec 9, 2026 nothing was added, and on top of that the Ultron database move on Dec 5 dropped the channel setting, see below.)
+
+Whenever public work ships (a release, a live site or game, a feature of a public product), add an entry in the same session:
+
+```bash
+npm run buildlog:ship -- --project "…" --title "…" --summary "…" --status shipped --link live="Open it=https://…" --tag …
+```
+
+`buildlog:ship` takes the same arguments as `buildlog:add`, validates, runs the tests, opens a PR and turns on auto-merge. Use `buildlog:add` instead if you want to review the diff or batch several entries. Do not log private repos, private dashboards, personal matters or anything about people who have not agreed to be named; the validator already refuses private repo links, non-https URLs and Discord invites.
+
+`npm run buildlog:gaps` lists public releases from the last 7 days (`--days N`, `--strict` to fail) that have no entry. Run it after a release. It cannot see apps, sites or games without GitHub releases, so those need an entry by hand.
+
+If the feed is current but `#build-log` is silent, check Ultron: `ultron.guild_settings.build_log_channel_id` must be set for the server (re-run `/buildlog setup` after any database move or restore) and `ultron.bot_state` key `build_log_poll` should show a recent `ok: true`.

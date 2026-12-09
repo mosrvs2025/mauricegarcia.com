@@ -101,7 +101,7 @@ test("a repository that sources.json marks private is refused", () => {
 
 test("project filter and helpers", () => {
   const projects = projectsOf(entries);
-  assert.ok(projects.some((p) => p.slug === "ultimate-android" && p.count === 3));
+  assert.ok(projects.some((p) => p.slug === "ultimate-android" && p.count >= 3));
   assert.equal(slugify("Found Map"), "found-map");
   assert.ok(filterByProject(entries, "found-map").every((e) => e.project === "Found Map"));
   assert.equal(filterByProject(entries, undefined).length, entries.length);
@@ -180,7 +180,7 @@ test("seed content states no unverified claims and keeps private repositories an
     assert.ok(own.length > 0, project);
     for (const e of own) if (e.links.some((l) => l.kind === "repo")) for (const l of e.links.filter((x) => x.kind === "repo")) assert.equal(linkProblem(l.url), null, `${e.id}: ${l.url}`);
   }
-  const aetheris = entries.find((e) => e.project === "Aetheris")!;
+  const aetheris = entries.find((e) => e.id === "aetheris-early-preview")!; // the seed entry; newer Aetheris entries may be shipped
   assert.equal(aetheris.status, "preview"); assert.match(aetheris.summary, /unfinished/i);
   for (const p of ["Aetheris", "Ultron"]) assert.equal(entries.filter((e) => e.project === p).flatMap((e) => e.links).filter((l) => l.kind === "repo").length, 0, `${p} has no public source link`);
 });

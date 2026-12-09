@@ -1,5 +1,197 @@
 [
   {
+    "id": "seven-skies-first-playable-version",
+    "date": "2026-12-09",
+    "project": "Seven Skies",
+    "title": "Seven Skies: first playable version",
+    "summary": "A short sky-walk for two characters tied by a glowing thread. Drag to walk, stroll in step with the bead to pack cloud bridges over gaps, and tap close or apart to slingshot across. Made for phones. The first version: abilities and puzzles come later.",
+    "status": "preview",
+    "links": [
+      {
+        "label": "Play Seven Skies",
+        "url": "https://mosrvs.com/seven-skies/",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "game",
+      "mobile",
+      "first-version"
+    ]
+  },
+  {
+    "id": "home-screen-styles-sketch-bubbles-shelves-v2-50-0",
+    "date": "2026-12-09",
+    "project": "Ultimate Android",
+    "title": "Home screen styles: Sketch, Bubbles, Shelves (v2.50.0)",
+    "summary": "Draw a letter on the home screen and matching apps bloom out, roam a honeycomb of app bubbles, or browse apps auto-sorted onto shelves. Pinch to compare every home style live with your own apps.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Release v2.50.0",
+        "url": "https://github.com/mosrvs2025/ultimate-android/releases/tag/v2.50.0",
+        "kind": "release"
+      }
+    ],
+    "tags": [
+      "android",
+      "release"
+    ]
+  },
+  {
+    "id": "edge-gestures-v2-49-0",
+    "date": "2026-12-08",
+    "project": "Ultimate Android",
+    "title": "Edge gestures (v2.49.0)",
+    "summary": "A battery-light replacement for one-hand mode. Thin handles on the screen edges turn a swipe, or a swipe and hold, into 24 possible actions, with a see-through goo that stretches to your thumb. Adds a Quick tools card. No new permissions.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Release v2.49.0",
+        "url": "https://github.com/mosrvs2025/ultimate-android/releases/tag/v2.49.0",
+        "kind": "release"
+      }
+    ],
+    "tags": [
+      "android",
+      "release"
+    ]
+  },
+  {
+    "id": "aetheris-sign-in-with-a-username",
+    "date": "2026-12-07",
+    "project": "Aetheris",
+    "title": "Aetheris: sign in with a username",
+    "summary": "You can now sign up and sign in to Aetheris with just a username and password, no email. A sign-in bug that bounced people back to the start was fixed, along with a round of mobile fixes to birth-date entry and reading navigation.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Open Aetheris",
+        "url": "https://aetheris.mosrvs.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "web-app",
+      "accounts"
+    ]
+  },
+  {
+    "id": "ultron-public-site-with-three-looks-plus-oracle-round-two",
+    "date": "2026-12-06",
+    "project": "Ultron",
+    "title": "Ultron: public site with three looks, plus Oracle round two",
+    "summary": "Ultron now has a public home page with three swappable looks: Sunlit Workbench, Brass Reading Table and Lantern Switchboard. The Oracle also added horoscope and numerology commands and an optional AI reflection on a reading that stays off until a server admin enables it.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Ultron",
+        "url": "https://ultron.mosrvs.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "discord-bot",
+      "oracle"
+    ]
+  },
+  {
+    "id": "mosrvs-com-is-live-the-machine-room",
+    "date": "2026-12-05",
+    "project": "mosrvs",
+    "title": "mosrvs.com is live: the Machine Room",
+    "summary": "The front page for mosrvs is a small mechanical toy. Plug cables into the patchbay to power five little machines, then poke everything. A mildly incompetent maintenance robot called Bit supervises. Built with no framework and no backend.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Visit mosrvs.com",
+        "url": "https://mosrvs.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "site",
+      "interactive"
+    ]
+  },
+  {
+    "id": "ultron-oracle-tarot-draws-and-a-daily-omen",
+    "date": "2026-12-05",
+    "project": "Ultron",
+    "title": "Ultron Oracle: tarot draws and a daily omen",
+    "summary": "The Discord bot learned tarot: draw a card or a three-card spread from a 78-card deck with rendered card art, get a private daily omen, or set up a shared daily draw for a server.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Ultron",
+        "url": "https://ultron.mosrvs.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "discord-bot",
+      "tarot"
+    ]
+  },
+  {
+    "id": "aetheris-real-natal-wheel-and-open-sign-up",
+    "date": "2026-12-04",
+    "project": "Aetheris",
+    "title": "Aetheris: real natal wheel and open sign-up",
+    "summary": "The natal chart is now a real wheel drawn from a computed ephemeris: sign ring, houses, ascendant, planets and aspects, with birth time and place search. Privacy and terms pages are up and sign-up with Google or email is open.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Open Aetheris",
+        "url": "https://aetheris.mosrvs.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "web-app",
+      "natal-chart"
+    ]
+  },
+  {
+    "id": "aetheris-deep-bond-is-live",
+    "date": "2026-12-04",
+    "project": "Aetheris",
+    "title": "Aetheris Deep Bond is live",
+    "summary": "Two people can now link up through a one-time invite, choose what they share, and explore a shared Conjunction Chamber reading. Birth data stays in each person's private vault, and bond tiers are earned, not bought.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Open Aetheris",
+        "url": "https://aetheris.mosrvs.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "web-app",
+      "bonds"
+    ]
+  },
+  {
+    "id": "aetheris-worlds-five-switchable-looks",
+    "date": "2026-12-03",
+    "project": "Aetheris",
+    "title": "Aetheris Worlds: five switchable looks",
+    "summary": "Aetheris, the esoteric observatory of astrology, numerology and tarot, now has five visual worlds you can switch between live. Astral Dioramas is the default look.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Open Aetheris",
+        "url": "https://aetheris.mosrvs.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "web-app",
+      "astrology",
+      "three-js"
+    ]
+  },
+  {
     "id": "celestial-almanac-for-the-elsewhere",
     "date": "2026-12-01",
     "project": "Found Map",
