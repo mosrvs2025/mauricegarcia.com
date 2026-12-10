@@ -1,5 +1,23 @@
 [
   {
+    "id": "seven-skies-v1-4",
+    "date": "2026-12-10",
+    "project": "Seven Skies",
+    "title": "Seven Skies v1.4",
+    "summary": "New in Seven Skies v1.4: first-level flow fixes (lanterns, glowing path, idle nudges), in-step pace and standing slingshot review fixes, and jumping discovered at a small early gap.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Play",
+        "url": "https://mosrvs.com/seven-skies/",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "game"
+    ]
+  },
+  {
     "id": "seven-skies-first-playable-version",
     "date": "2026-12-09",
     "project": "Seven Skies",
