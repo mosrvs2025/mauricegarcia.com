@@ -3,9 +3,9 @@
   "projectId": "prj-ultimate",
   "eventId": "digest:src-ultimate:2026-11-10",
   "eventAt": "2026-11-10T23:59:59.000Z",
-  "title": "Ultimate+: 3 merged pull requests, 2026-11-10 to 2026-11-10",
-  "summary": "3 merged pull requests were completed between 2026-11-10 and 2026-11-10.",
-  "changed": "1.98.0 (build 115): fixes from the screen recording feedback; 1.97.1 (build 114): deeper Health screen, orb upgrades, in-app update install…; 1.95.0 (build 111): AR camera, Studio fixes, suggestions you can turn down",
+  "title": "Ultimate+: 2 merged pull requests, 2026-11-10 to 2026-11-10",
+  "summary": "2 merged pull requests were completed between 2026-11-10 and 2026-11-10.",
+  "changed": "1.98.0 (build 115): fixes from the screen recording feedback; 1.97.1 (build 114): deeper Health screen, orb upgrades, in-app update install…",
   "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
   "status": "in-progress",
   "state": "draft",
@@ -16,7 +16,7 @@
   },
   "provenance": {
     "origin": "sync",
-    "importedAt": "2026-12-10T04:06:22.389Z",
-    "contentHash": "4af6ef7e24010120a6e00eecadae94b3"
+    "importedAt": "2026-12-10T19:35:04.719Z",
+    "contentHash": "fcd870d36f03ac2ec434a77e55489b7c"
   }
 }
