@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-09",
+  "eventAt": "2026-12-09T23:59:59.000Z",
+  "title": "Ultimate+: 2 merged pull requests, 2026-12-09 to 2026-12-09",
+  "summary": "2 merged pull requests were completed between 2026-12-09 and 2026-12-09.",
+  "changed": "2.50.0: Sketch, Bubbles, Shelves, and pinch for styles; 2.49.1: launcher date follows the real clock",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-10T04:06:22.389Z",
+    "contentHash": "e8cb89754d08947bd60e061c45ea1675"
+  }
+}

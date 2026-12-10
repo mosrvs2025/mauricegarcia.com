@@ -1,0 +1,21 @@
+{
+  "id": "upd-27f5d96ae88a",
+  "slug": "2026-12-09-ultimate-2-merged-pull-requests-2026-12-09-to-2026-12-09",
+  "title": "Ultimate+: 2 merged pull requests, 2026-12-09 to 2026-12-09",
+  "summary": "2 merged pull requests were completed between 2026-12-09 and 2026-12-09.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "2.50.0: Sketch, Bubbles, Shelves, and pinch for styles; 2.49.1: launcher date follows the real clock",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-09T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-09",
+    "importedAt": "2026-12-10T04:06:22.389Z"
+  }
+}
