@@ -9,9 +9,9 @@ export function Footer() {
     <footer className="j-footer">
       <div className="studio-wrap j-footer-grid">
         <div>
-          <p className="display j-footer-mark">Maurice Garcia</p>
+          <p className="display j-footer-mark">{site.name}</p>
           <p>Experience Engineer, creative technologist and independent builder.</p>
-          <p className="j-muted">© {new Date().getFullYear()} Maurice Garcia</p>
+          <p className="j-muted">© {new Date().getFullYear()} {site.name}</p>
           <FooterGrokCredit />
         </div>
         <nav aria-label="Footer">
@@ -45,7 +45,7 @@ export function Footer() {
             <li><Link href="/connect">Contact form</Link></li>
             <li><a href={site.github}>GitHub</a></li>
             <li><a href={site.instagram}>Instagram</a></li>
-            {linkedin ? <li><a href={linkedin}>LinkedIn</a></li> : null}
+            {linkedin ? <li><a href={linkedin} rel="me">LinkedIn</a></li> : null}
           </ul>
         </nav>
       </div>

@@ -38,13 +38,14 @@ If a demo breaks, remove `links.demo`; the schema then requires the project to d
 ## The featured set, and why
 
 **Products**
-- **Ultron** (prototype, `order: 1`): a Discord bot and Next.js dashboard for community operations and build intelligence (ShipPulse, Constellation, Questlines, Forge, `/council`, incident replay). It leads Selected work on the home page. The source repository is private and is not linked. There is no public demo, so it stays a prototype. Its screenshots are from a development dashboard that uses synthetic project data, and every caption says so.
+- **Pipeline CRM** (production, `order: 1`): the strongest proof of real-world use, a system a real business runs on. It leads Selected work. High business value. No screenshots, because it is a client's private system.
+- **Ultron** (beta, `order: 2`): a Discord bot and Next.js dashboard for community operations and build intelligence (ShipPulse, Constellation, Questlines, Forge, `/council`, incident replay). Second in Selected work. The public site is https://ultron.mosrvs.com. The source repository is private and is not linked. Its screenshots are from a development dashboard that uses synthetic project data, and every caption says so.
+- **Aetheris** (beta, `order: 3`): an on-device observatory at https://aetheris.mosrvs.com. Third in Selected work. The project page is written from that public site's own description. No repository is linked and no screenshots are published on the page.
 - **Ultimate+** (prototype, `order: 5`): the broadest piece of engineering here, one Android app with a growing set of on-device tools (video, storage, notification history, rules, terminal and SSH, privacy insights, a watch app, local AI), no ads, no analytics, no accounts, and an offline edition with no internet permission. It remains the home-page case-file spotlight. Still labelled prototype because it has not been independently built and run for this site; promote it once there's a verified build. Its screenshots are the repository's own simulated renders with sample data, and every caption says so.
-- **Pipeline CRM** (production): the strongest proof of real-world use, a system a real business runs on. High business value. No screenshots, because it is a client's private system.
 - **ThriftScout** (beta): a live no-card pilot on its own domain with real accounts; the clearest example of a product with a market. Payments are not live, and the page says so.
 
 **Experiences**
-- **REALMBREAK** (prototype, featured): a WebXR mixed-reality fight with a hosted build at mr.mauricegarcia.com/realmbreak, plus the mixed-reality hub. Second in Selected work. Still a prototype because it has not yet been tested on a physical headset.
+- **REALMBREAK** (prototype, featured): a WebXR mixed-reality fight with a hosted build at mr.mauricegarcia.com/realmbreak, plus the mixed-reality hub. It has its own case file on the home page and is no longer in the Selected work trio. Still a prototype because it has not yet been tested on a physical headset.
 - **Thornwild**, **Lineage**, **Mosslight**: ambitious playable work with public demos that load. Thornwild stays featured, but no longer leads the home-page reel.
 
 **Labs**

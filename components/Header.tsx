@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { site } from "@/lib/site";
 import { ContactActions } from "./ContactActions";
 import { InstagramPortrait } from "./InstagramPortrait";
 import { SkinPicker, SkinRuntime } from "./SkinPicker";
@@ -79,9 +80,9 @@ export function Header() {
       <div className="studio-wrap nav-bar">
         <div className="brand-cluster">
           <InstagramPortrait size="nav" />
-          <Link href="/" className="brand" aria-label="Maurice Garcia, home">
+          <Link href="/" className="brand" aria-label={`${site.name}, home`}>
             <span className="brand-mark" aria-hidden="true">mg<span className="bm-star">✳</span><i className="bm-dot" /></span>
-            <span className="brand-name">MAURICE<br />GARCIA</span>
+            <span className="brand-name">MAURICE<br />MOE</span>
           </Link>
         </div>
         <nav ref={nav} className="desktop-nav" aria-label="Main" onMouseLeave={rest} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) rest(); }}>

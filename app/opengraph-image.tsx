@@ -1,6 +1,7 @@
 import { ogImage, ogSize } from "@/lib/og";
+import { site } from "@/lib/site";
 
-export const alt = "Maurice Garcia, Experience Engineer: useful products and unexpected worlds";
+export const alt = `${site.name}, Experience Engineer: useful products and unexpected worlds`;
 export const size = ogSize;
 export const contentType = "image/png";
 

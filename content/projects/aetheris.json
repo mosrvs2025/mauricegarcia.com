@@ -1,0 +1,68 @@
+{
+  "id": "prj-aetheris",
+  "slug": "aetheris",
+  "title": "Aetheris",
+  "tagline": "An on-device observatory of star identities, numerology, tarot, runes, I Ching and earned bonds.",
+  "status": "published",
+  "visibility": "public",
+  "tier": "featured",
+  "order": 3,
+  "themes": [
+    "curiosity"
+  ],
+  "stateNote": "Public site checked 2026-12-11. This page uses that site's own title, description and shell. No public repository is linked, and no screenshots are published here.",
+  "problem": "Aetheris is a private, playable celestial universe of symbols, as its public site describes it: star identities, numerology, tarot, runes, I Ching and earned bonds, kept on the device.",
+  "audience": "Anyone who wants a private, in-browser observatory for those symbols.",
+  "contribution": "Aetheris is my project. This page describes the public site at aetheris.mosrvs.com, checked 2026-12-11, and does not link a repository.",
+  "worksToday": [
+    "The live site opens at aetheris.mosrvs.com.",
+    "Its own description names star identities, numerology, tarot, runes, I Ching and earned bonds.",
+    "The page says the observatory stays on the device and that nothing is sent anywhere.",
+    "The shell names Lens, Discover, Universe, Oracle and Bonds."
+  ],
+  "limitations": [
+    "Written from the live site's title, description and shell on 2026-12-11, not from a public repository or a full walkthrough of every screen.",
+    "No screenshots are published on this page.",
+    "It needs JavaScript. Without it, the page says it is an on-device observatory and nothing is sent anywhere."
+  ],
+  "links": {
+    "demo": "https://aetheris.mosrvs.com",
+    "other": [
+      {
+        "label": "Open Aetheris",
+        "url": "https://aetheris.mosrvs.com"
+      }
+    ]
+  },
+  "repoVisibility": "none",
+  "ai": {
+    "assisted": "unknown"
+  },
+  "media": [],
+  "dates": {
+    "reviewed": "2026-12-11"
+  },
+  "evidence": [
+    {
+      "label": "Public Aetheris site, checked 2026-12-11",
+      "url": "https://aetheris.mosrvs.com",
+      "kind": "demo",
+      "verifiedAt": "2026-12-11"
+    }
+  ],
+  "involve": {
+    "headline": "Curious about an on-device observatory?",
+    "asks": [
+      "The live site is the demo. If you want something in this spirit built, say hello."
+    ],
+    "intent": "hello"
+  },
+  "formerSlugs": [],
+  "maturity": "beta",
+  "track": "products",
+  "openTo": [],
+  "disclosure": {
+    "basis": "public-demo-only",
+    "note": "Written from the public site at aetheris.mosrvs.com, checked 2026-12-11: its title, description and visible shell. No repository is linked."
+  }
+}

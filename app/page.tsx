@@ -20,6 +20,7 @@ import Image from "next/image";
 import { InstagramPortrait } from "@/components/InstagramPortrait";
 import { SecretShelf, SecretShelfTrigger } from "@/components/SecretShelf";
 import { HeroWork } from "@/components/HeroWork";
+import { OpenToRoles } from "@/components/OpenToRoles";
 import { DepthDrift } from "@/components/DepthDrift";
 import { BuildLogStrip } from "@/components/BuildLogStrip";
 
@@ -36,7 +37,7 @@ export default function HomePage() {
   const ticker = all.map((p) => ({ slug: p.slug, title: p.title, theme: p.themes[0], playable: !!p.links.demo }));
   const spotlight = projectBySlug("ultimate");
   const hub = projectBySlug("realmbreak");
-  const showcase = ["ultron", "realmbreak", "ultimate"].flatMap((slug) => { const p = all.find((p) => p.slug === slug); return p ? [toCard(p)] : []; });
+  const showcase = ["pipeline-crm", "ultron", "aetheris"].flatMap((slug) => { const p = all.find((p) => p.slug === slug); return p ? [toCard(p)] : []; });
   const lead = showcase[0];
   return (
     <div className="home-page">
@@ -61,7 +62,7 @@ export default function HomePage() {
             <div className="home-byline">
               <InstagramPortrait size="hero" />
               <div>
-                <p className="eyebrow">Maurice Garcia / Experience Engineer</p>
+                <p className="eyebrow">Maurice Moe / Experience Engineer</p>
                 <a className="home-ig-handle" href={site.instagram} target="_blank" rel="noopener noreferrer">@{site.instagramHandle}</a>
                 <SecretShelfTrigger />
               </div>
@@ -85,7 +86,7 @@ export default function HomePage() {
               <span className="hv hv-manual">Do not build<br /><em>normal.</em></span>
             </h1>
             <div className="hero-copy">
-              <p className="lede">I&apos;m Maurice Garcia, an experience engineer. After a decade in fraud prevention, I now build practical software, strange digital worlds, and experiments you can actually try.</p>
+              <p className="lede">I&apos;m Maurice Moe, an experience engineer. After a decade in fraud prevention, I now build practical software, strange digital worlds, and experiments you can actually try.</p>
               <div className="j-actions">
                 <Link href="#case-files" className="btn btn-fill j-shine j-pressable">Explore the work <span aria-hidden="true">↘</span></Link>
                 <Link href="/connect" className="j-link j-arrow">Let&apos;s build something</Link>
@@ -103,6 +104,8 @@ export default function HomePage() {
         </div>
         <DepthDrift target=".home-opening" />
       </section>
+
+      <OpenToRoles />
 
       <Ticker items={ticker} />
 
@@ -189,7 +192,7 @@ export default function HomePage() {
       </section>
 
       <WorldDoors worlds={(["experiences", "products", "labs"] as const).map((track) => {
-        const shown = new Set([...showcase.map((c) => c.slug), ...(spotlight ? [spotlight.slug] : [])]);
+        const shown = new Set([...showcase.map((c) => c.slug), ...(spotlight ? [spotlight.slug] : []), ...(hub ? [hub.slug] : [])]);
         const rest = [...featuredByTrack(track), ...projectsByTrack(track).filter((p) => p.tier !== "featured")].filter((p) => !shown.has(p.slug));
         return { track, lead: { experiences: "Games and worlds built to be played.", products: "Software built around real problems.", labs: "Experiments that follow an interesting question." }[track], total: projectsByTrack(track).length, projects: rest.map(toCard) };
       })} />

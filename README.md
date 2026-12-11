@@ -1,6 +1,6 @@
 # mauricegarcia.com
 
-Maurice Garcia's identity, portfolio, innovation lab and business platform. Maurice is an Experience Engineer, creative technologist and independent builder. The site holds his projects in three tracks, a Learn section, short updates, writing, a Now page, seven whole-site styles, a playable version of the site, and ways to work together.
+Maurice Moe's identity, portfolio, innovation lab and business platform. Maurice is an Experience Engineer, creative technologist and independent builder. The public brand is Maurice Moe; the domain stays mauricegarcia.com. The site holds his projects in three tracks, a Learn section, short updates, writing, a Now page, seven whole-site styles, a playable version of the site, and ways to work together.
 
 Next.js (App Router), React, TypeScript and Tailwind v4. No database and no animation library: content is files in this repository, and the motion is CSS.
 

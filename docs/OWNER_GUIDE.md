@@ -127,7 +127,7 @@ If Google Analytics is configured (it already was), the site sends only aggregat
 ## Cutover checklist (needs you)
 
 1. Review the preview deployment; approve or edit proposed content.
-2. Resolve the location conflict (California vs Salt Lake City). Location is omitted site-wide until then.
+2. Location is Southern California (Greater LA / Long Beach / Camarillo). Do not publish a street address or phone number.
 3. Confirm the contact flow on the preview with `RESEND_API_KEY` set (send yourself one).
 4. Set the studio variables; sign in and publish a test update, then roll it back.
 5. Merge to `main`; Vercel deploys. Redirects: `/contact`→`/connect`, `/work`→`/projects/pipeline-crm`. Do not touch DNS/MX.

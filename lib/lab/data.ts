@@ -1,4 +1,5 @@
 import { featuredProjects, formatDate, listedProjects, listedUpdates, projectById, shownNow, MATURITY_LABELS } from "../content/query";
+import { site } from "../site";
 
 export type LabProject = { slug: string; title: string; tagline: string; stateLabel: string; image?: { src: string; alt: string }; demo?: string; last?: string; theme: string };
 export type LabUpdate = { slug: string; title: string; summary: string; date: string; project?: string };
@@ -10,7 +11,7 @@ export function labData(): LabData {
   const toP = (p: (typeof all)[number]): LabProject => ({ slug: p.slug, title: p.title, tagline: p.tagline, stateLabel: MATURITY_LABELS[p.maturity], image: p.media[0] ? { src: p.media[0].src, alt: p.media[0].alt } : undefined, demo: p.links.demo, last: p.dates.lastChange, theme: p.themes[0] });
   const now = shownNow();
   return {
-    name: "Maurice Garcia",
+    name: site.name,
     headline: ["I build", "useful tools,", "playful worlds,", "and experiments", "worth trying."],
     intro: "This is where I keep what I make and how it's going. Try the things, read the notes, and tell me what you think.",
     projects: featuredProjects().map(toP),

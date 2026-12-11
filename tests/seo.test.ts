@@ -53,7 +53,9 @@ test("sitemap lists only www URLs, includes the REALMBREAK project page, and nev
 test("llms.txt follows llmstxt.org and links the required places", () => {
   const t = llmsTxt();
   const lines = t.split("\n");
-  assert.equal(lines[0], "# Maurice Garcia");
+  assert.equal(lines[0], "# Maurice Moe");
+  assert.equal(site.name, "Maurice Moe");
+  assert.ok(t.includes("https://www.linkedin.com/in/maurice-garcia-099736146/"));
   assert.match(lines[2], /^> /);
   assert.equal(lines.filter((l) => l.startsWith("# ")).length, 1, "exactly one H1");
   for (const url of ["https://github.com/mosrvs2025", "https://mr.mauricegarcia.com", "https://www.mauricegarcia.com/about", "https://www.mauricegarcia.com/projects", "https://www.mauricegarcia.com/projects/realmbreak", "https://www.mauricegarcia.com/llms-full.txt"]) assert.ok(t.includes(url), `llms.txt lacks ${url}`);
@@ -89,12 +91,22 @@ test("JSON-LD: one Person with sameAs, one WebSite, a ProfilePage that points at
   assert.equal(person.url, "https://www.mauricegarcia.com");
   assert.ok(person.image.startsWith("https://www.mauricegarcia.com/"));
   assert.ok(person.sameAs.includes("https://github.com/mosrvs2025") && person.sameAs.includes("https://instagram.com/itstherealmoe"));
-  assert.deepEqual(person.alternateName, ["Maurice Alexander Garcia", "Maurice A. Garcia", "Moe Garcia"]);
+  assert.deepEqual(person.alternateName, ["Maurice Garcia", "Moe"]);
+  assert.equal("additionalName" in person, false);
+  assert.equal(person.name, "Maurice Moe");
+  assert.ok(person.sameAs.includes("https://www.linkedin.com/in/maurice-garcia-099736146/"));
+  assert.equal(person.homeLocation.name, site.location);
+  assert.equal("streetAddress" in person.homeLocation.address, false);
+  assert.match(site.description, /Maurice Moe/);
+  assert.match(site.description, /fraud prevention/);
+  assert.match(site.description, /AML/);
+  assert.match(site.description, /AI/);
+  assert.doesNotMatch(site.title + site.description, /Alexander|Utah|Salt Lake/);
   for (const url of ["https://x.com/itstherealmoe", "https://www.youtube.com/channel/UCI71g4kouajh1ouKhBghN9g", "https://linktr.ee/itstherealmoe"]) assert.ok(person.sameAs.includes(url));
   assert.equal(new Set(person.sameAs).size, person.sameAs.length);
   assert.ok(person.sameAs.every((url) => url.startsWith("https://")));
-  assert.equal(person.disambiguatingDescription, "Experience Engineer and independent builder behind mauricegarcia.com and projects such as Ultron.");
-  assert.deepEqual(web.alternateName, ["Maurice Garcia, Experience Engineer", "Maurice Alexander Garcia"]);
+  assert.equal(person.disambiguatingDescription, "Maurice Moe, Experience Engineer and independent builder behind mauricegarcia.com, with 9+ years in fraud prevention and AML and software such as Ultron.");
+  assert.deepEqual(web.alternateName, ["Maurice Garcia", "Maurice Garcia, Experience Engineer"]);
   assert.equal(web["@type"], "WebSite");
   assert.deepEqual(web.author, { "@id": person["@id"] });
   assert.equal(profile["@type"], "ProfilePage");
@@ -102,7 +114,10 @@ test("JSON-LD: one Person with sameAs, one WebSite, a ProfilePage that points at
   const layout = read("app/layout.tsx"), about = read("app/about/page.tsx");
   assert.equal((layout.match(/personLd\(\)/g) ?? []).length, 1);
   assert.ok(!about.includes("personLd"), "the About page must reference the Person, not repeat it");
-  assert.match(about, /Maurice Alexander Garcia \(Maurice Garcia, also known as Moe, @itstherealmoe\) is an Experience Engineer, creative technologist and independent builder\./);
+  assert.match(about, /Maurice Moe \(Maurice Garcia, also known as Moe, @itstherealmoe\) is an Experience Engineer, creative technologist and independent builder\./);
+  assert.match(about, /9\+ years as a Fraud Prevention Specialist at Galileo Financial Technologies/);
+  assert.match(about, /open to full-time roles/i);
+  assert.doesNotMatch(about, /Alexander|Salt Lake|Utah|resume\.pdf/);
   assert.match(about, /rel="me"/);
 });
 

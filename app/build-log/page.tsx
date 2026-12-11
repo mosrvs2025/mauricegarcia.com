@@ -4,11 +4,12 @@ import { BuildLogRow } from "@/components/BuildLogEntry";
 import { FEED_PATH, JSON_FEED_PATH, filterByProject, loadBuildLog, projectsOf, slugify } from "@/lib/build-log";
 import { BuildLogGrokCredit } from "@/components/GrokBotReferral";
 import { formatDate } from "@/lib/content/query";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Build log",
-  description: "A dated log of what Maurice Garcia is building: what shipped, what is in preview, and where to try or inspect each one.",
-  alternates: { canonical: "/build-log", types: { "application/rss+xml": [{ url: FEED_PATH, title: "Maurice Garcia: build log" }], "application/feed+json": [{ url: JSON_FEED_PATH, title: "Maurice Garcia: build log (JSON Feed)" }] } },
+  description: `A dated log of what ${site.name} is building: what shipped, what is in preview, and where to try or inspect each one.`,
+  alternates: { canonical: "/build-log", types: { "application/rss+xml": [{ url: FEED_PATH, title: `${site.name}: build log` }], "application/feed+json": [{ url: JSON_FEED_PATH, title: `${site.name}: build log (JSON Feed)` }] } },
 };
 
 export default async function BuildLogPage({ searchParams }: { searchParams: Promise<{ project?: string | string[] }> }) {

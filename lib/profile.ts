@@ -8,6 +8,7 @@ export type Stat = { value: string; label: string; status: "confirmed" | "pendin
 export const career = {
   headline: "A decade in fintech. Now building what's next.",
   story: [
+    "Background: 9+ years as a Fraud Prevention Specialist at Galileo Financial Technologies: fraud investigations, SAR preparation, and AML/BSA support. Bilingual in English and Spanish. Based in Southern California (Greater LA, Long Beach and Camarillo).",
     "For more than ten years I worked in fintech, where software has to be right, secure and fast, and where a mistake costs real money.",
     "That's where I sharpened my skills in AI and automation: turning slow, manual, error-prone work into systems that run on their own. Now I bring that discipline to everything I build, from business software to games.",
   ],

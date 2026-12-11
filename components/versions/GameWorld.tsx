@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { site } from "@/lib/site";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 export type Level = {
@@ -87,7 +88,7 @@ export function GameWorld({ worlds }: { worlds: World[] }) {
       <div className="gv-sky" aria-hidden="true" />
       <header className="gv-hud">
         <div>
-          <p className="gv-kicker">Maurice Garcia · Experience Engineer</p>
+          <p className="gv-kicker">{site.name} · Experience Engineer</p>
           <h1 className="gv-title">Choose your level</h1>
           <p className="gv-sub">Every project is a level. Walk the map with <kbd>↑</kbd><kbd>↓</kbd> or <kbd>W</kbd><kbd>S</kbd>, or tap a level. Tap it again to jump in.</p>
         </div>
