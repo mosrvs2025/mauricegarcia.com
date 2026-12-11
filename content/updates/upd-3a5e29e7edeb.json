@@ -1,10 +1,10 @@
 {
   "id": "upd-3a5e29e7edeb",
   "slug": "2026-11-11-ultimate-3-merged-pull-requests-2026-11-11-to-2026-11-11",
-  "title": "Ultimate+: 3 merged pull requests, 2026-11-11 to 2026-11-11",
-  "summary": "3 merged pull requests were completed between 2026-11-11 and 2026-11-11.",
+  "title": "Ultimate+: 1 merged pull request, 2026-11-11 to 2026-11-11",
+  "summary": "1 merged pull request was completed between 2026-11-11 and 2026-11-11.",
   "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
-  "body": "Room scan: 3D room scanning, measuring, object labels and room memory…; 2.0.0 (build 118): fix Studio preview not playing right after import; 1.100.0 (build 117): Studio layers and cut pauses, tappable Days chips",
+  "body": "Room scan: 3D room scanning, measuring, object labels and room memory…",
   "kind": "progress",
   "projectId": "prj-ultimate",
   "status": "draft",
@@ -16,6 +16,6 @@
     "origin": "sync",
     "sourceId": "src-ultimate",
     "eventId": "digest:src-ultimate:2026-11-11",
-    "importedAt": "2026-11-16T09:33:57.562Z"
+    "importedAt": "2026-12-11T10:11:17.302Z"
   }
 }

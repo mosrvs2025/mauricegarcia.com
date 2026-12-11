@@ -1,0 +1,21 @@
+{
+  "id": "upd-7d7b654fdca3",
+  "slug": "2026-12-10-ultimate-6-merged-pull-requests-2026-12-10-to-2026-12-10",
+  "title": "Ultimate+: 6 merged pull requests, 2026-12-10 to 2026-12-10",
+  "summary": "6 merged pull requests were completed between 2026-12-10 and 2026-12-10.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "2.55.0: My cameras as device cards (one state per card, ask to start,…; 2.54.0: device remotes (live camera in the card, lit flashlight toggle, ring,…; 2.53.1: octopus and devices back on the Mesh screen; show my code / scan a…; 2.53.0: easy cameras (scan to pair, live preview, grid) on phones, the watch…; 2.52.0: Desktop home style with widgets and an A-Z drawer, animated pinch",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-10T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-10",
+    "importedAt": "2026-12-11T10:11:17.302Z"
+  }
+}
