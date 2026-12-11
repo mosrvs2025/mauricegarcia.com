@@ -532,6 +532,14 @@ html[data-float-clear] .play-dock:not(:focus-within):not(:has(.play-bar, [data-n
 .ig-portrait:hover .ig-portrait-glow, .ig-portrait:focus-visible .ig-portrait-glow { opacity: 1; }
 @keyframes ig-spin { to { transform: rotate(1turn); } }
 
+.open-roles { border-block: 1px solid var(--j-line); background: var(--j-surface); color: var(--j-text); }
+.open-roles-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding-block: 10px; }
+.open-roles-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; max-width: 72ch; }
+.open-roles-copy .eyebrow, .open-roles-copy p, .open-roles-links { margin: 0; }
+.open-roles-copy .eyebrow { color: var(--j-muted); }
+.open-roles-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.open-roles-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--j-link); }
+
 .home-byline { display: flex; align-items: center; gap: 16px; }
 .home-byline .eyebrow { margin: 0; }
 .home-ig-handle {

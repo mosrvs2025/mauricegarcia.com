@@ -6,6 +6,7 @@ import { Proposed, StateTag, UpdateItem } from "@/components/ProjectParts";
 import { formatDate, projectBySlug, shownProjects, CHANNEL_LABELS, MATURITY_HELP, MATURITY_LABELS, THEME_LABELS, TRACK_LABELS, updatesForProject, postsForProject } from "@/lib/content/query";
 import { isListed, isProposed } from "@/lib/content/visibility";
 import { ldScript, projectLd } from "@/lib/jsonld";
+import { site } from "@/lib/site";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => shownProjects().map((p) => ({ slug: p.slug }));
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: p.title, description: p.tagline,
     alternates: { canonical: `/projects/${p.slug}` },
     robots: isListed(p) ? undefined : { index: false, follow: false },
-    openGraph: { title: `${p.title} · Maurice Garcia`, description: p.tagline, type: "article", url: `/projects/${p.slug}` },
+    openGraph: { title: `${p.title} · ${site.name}`, description: p.tagline, type: "article", url: `/projects/${p.slug}` },
     twitter: { card: "summary_large_image", title: p.title, description: p.tagline },
   };
 }

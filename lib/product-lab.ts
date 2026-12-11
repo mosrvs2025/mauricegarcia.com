@@ -131,9 +131,9 @@ export const productLabLd = (items: { product: LabProduct; demo: string | null }
   "@type": "CollectionPage",
   "@id": abs("/products#page"),
   url: abs("/products"),
-  name: "Products — Maurice Garcia",
+  name: "Products — Maurice Moe",
   description:
-    "Live fraud-prevention tools and upcoming product work from Maurice Garcia, after a decade in fraud prevention at Galileo.",
+    "Live fraud-prevention tools and upcoming product work from Maurice Moe, after a decade in fraud prevention at Galileo.",
   inLanguage: "en-US",
   isPartOf: { "@id": abs("/#website") },
   author: { "@id": abs("/#person") },
@@ -163,4 +163,4 @@ export const softwareApplicationLd = (product: LabProduct, demo: string | null) 
 });
 
 export const PRODUCTS_PAGE_DESCRIPTION =
-  "Live demos of fraud-prevention tools from Maurice Garcia, after ten years at Galileo: RiskReplay, LeadFirewall, DisputeDeck, RefundRadar, Is This Bullshit?, ScopeCanvas, CaseCanvas, and AgentLatch.";
+  "Live demos of fraud-prevention tools from Maurice Moe, after ten years at Galileo: RiskReplay, LeadFirewall, DisputeDeck, RefundRadar, Is This Bullshit?, ScopeCanvas, CaseCanvas, and AgentLatch.";

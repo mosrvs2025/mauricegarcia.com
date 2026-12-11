@@ -163,7 +163,7 @@ export function feedItems(entries: BuildLogEntry[]): FeedItem[] {
 export function jsonFeed(entries: BuildLogEntry[]) {
   return {
     version: "https://jsonfeed.org/version/1.1",
-    title: "Maurice Garcia: build log",
+    title: `${site.name}: build log`,
     home_page_url: abs("/build-log"),
     feed_url: abs(JSON_FEED_PATH),
     description: "A dated log of what I'm building, with links to the live demos, previews, releases and source.",

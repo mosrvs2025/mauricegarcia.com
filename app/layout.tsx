@@ -48,11 +48,11 @@ export const viewport: Viewport = { themeColor: skinMeta(DEFAULT_SKIN).themeColo
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: "%s · Maurice Garcia" },
+  title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
   alternates: {
     canonical: "./",
-    types: { "application/rss+xml": [{ url: "/writing/rss.xml", title: "Maurice Garcia: writing" }, { url: "/updates/rss.xml", title: "Maurice Garcia: updates" }, { url: "/build-log/feed.xml", title: "Maurice Garcia: build log" }], "application/feed+json": [{ url: "/build-log/feed.json", title: "Maurice Garcia: build log (JSON Feed)" }] },
+    types: { "application/rss+xml": [{ url: "/writing/rss.xml", title: `${site.name}: writing` }, { url: "/updates/rss.xml", title: `${site.name}: updates` }, { url: "/build-log/feed.xml", title: `${site.name}: build log` }], "application/feed+json": [{ url: "/build-log/feed.json", title: `${site.name}: build log (JSON Feed)` }] },
   },
   openGraph: { title: site.title, description: site.description, url: "./", siteName: site.name, locale: "en_US", type: "website" },
   twitter: { card: "summary_large_image", title: site.title, description: site.description },

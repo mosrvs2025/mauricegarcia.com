@@ -39,7 +39,7 @@ for my $pi (0..$#pages) {
   my $pid=add("");
   push @kids,$pid;
   my @ops=("BT","/F1 11 Tf","14 TL","1 0 0 1 54 738 Tm");
-  push @ops, "(".esc("Maurice Garcia | $title").") Tj","T*";
+  push @ops, "(".esc("Maurice Moe | $title").") Tj","T*";
   push @ops, "/F1 9 Tf","(".esc("mauricegarcia.com  page ".($pi+1)." / $n").") Tj","T*","T*";
   if ($pi==0) {
     push @ops,"/F1 18 Tf","(".esc($title).") Tj","T*","/F1 11 Tf","(".esc($sub).") Tj","T*","T*";

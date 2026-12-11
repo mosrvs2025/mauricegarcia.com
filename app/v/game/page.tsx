@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { GameWorld, type Level } from "@/components/versions/GameWorld";
 import { toCard } from "@/lib/content/cards";
 import { MATURITY_HELP, TRACK_LABELS, projectsByTrack } from "@/lib/content/query";
+import { site } from "@/lib/site";
 import "./game.css";
 
 export const metadata: Metadata = {
   title: "Level select",
-  description: "Maurice Garcia's portfolio as a game: every project is a level on the map.",
+  description: `${site.name}'s portfolio as a game: every project is a level on the map.`,
   alternates: { canonical: "/v/game" },
 };
 

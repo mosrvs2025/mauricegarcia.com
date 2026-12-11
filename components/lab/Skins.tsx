@@ -17,7 +17,7 @@ function Paper({ d }: { d: LabData }) {
     <div className="sk-paper">
       <header className="pp-mast"><span>Vol. 1</span><h2 className="display">The Workshop Journal</h2><span>{d.today}</span></header>
       <section className="pp-hero">
-        <div><p className="pp-kicker">Maurice Garcia</p>
+        <div><p className="pp-kicker">{d.name}</p>
           <h1 className="display">{d.headline.join(" ")}</h1>
           <p className="pp-lede">{d.intro}</p><p className="pp-cta"><CTA /></p></div>
         <aside className="pp-aside"><p className="pp-kicker">By the numbers</p>
@@ -97,7 +97,7 @@ function Swiss({ d }: { d: LabData }) {
   return (
     <div className="sk-swiss">
       <div className="sw-lines" aria-hidden="true">{Array.from({ length: 12 }).map((_, i) => <i key={i} />)}</div>
-      <header className="sw-top"><span>Maurice Garcia</span><span>Workshop / Journal</span><span>{d.today}</span><span>({d.stats.all}) projects</span></header>
+      <header className="sw-top"><span>{d.name}</span><span>Workshop / Journal</span><span>{d.today}</span><span>({d.stats.all}) projects</span></header>
       <section className="sw-hero"><h1>{d.headline.map((w) => <span key={w}>{w}</span>)}</h1><div className="sw-block" aria-hidden="true" /><p>{d.intro}</p><p className="sw-cta"><CTA /></p></section>
       <section className="sw-index"><h2>Index</h2>
         <ol>{d.projects.map((p, i) => <li key={p.slug}><Link href={`/projects/${p.slug}`}><span className="n">{String(i + 1).padStart(2, "0")}</span><span className="t">{p.title}</span><span className="d">{p.tagline}</span><span className="s">{p.stateLabel}</span></Link></li>)}</ol></section>

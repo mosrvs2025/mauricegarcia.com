@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { site } from "./site";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -38,7 +39,7 @@ export function ogImage({ kicker, title, subtitle, seed, accent = OG_ACCENTS.def
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 24, color: "#4B5254" }}>
             {badge ? <div style={{ display: "flex", padding: "8px 18px", borderRadius: 999, border: `2px solid ${accent}`, color: accent, fontWeight: 700 }}>{badge}</div> : null}
-            <div style={{ display: "flex" }}>{badge ? "Maurice Garcia · mauricegarcia.com" : "Maurice Garcia · Experience Engineer · mauricegarcia.com"}</div>
+            <div style={{ display: "flex" }}>{badge ? `${site.name} · mauricegarcia.com` : `${site.name} · Experience Engineer · mauricegarcia.com`}</div>
           </div>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", width: cols * (cell + gap), gap, alignContent: "center", marginLeft: 20, transform: "rotate(-8deg)" }}>

@@ -1,6 +1,7 @@
 import { ogImage, ogSize } from "@/lib/og";
+import { site } from "@/lib/site";
 
-export const alt = "Maurice Garcia's portfolio as a level-select game";
+export const alt = `${site.name}'s portfolio as a level-select game`;
 export const size = ogSize;
 export const contentType = "image/png";
 

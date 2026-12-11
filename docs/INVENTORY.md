@@ -50,5 +50,5 @@ Demos below were confirmed to load on 2026-10-29. Hosted URLs were only linked w
 ## Known gaps
 
 - GitHub access here was read-only for public repositories; private READMEs, commits and PRs were not opened, so private claims (THRIFTSCOUT's pilot, StoreOS, StoryBoard, etc.) are neither verified nor published.
-- Location: the profile README says Salt Lake City, the old site said California. Omitted site-wide.
+- Location: resolved to Southern California (Greater LA / Long Beach / Camarillo). No street address is published.
 - Existing portraits are reused as supplied; I couldn't verify who took them or their rights.

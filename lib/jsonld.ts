@@ -4,7 +4,7 @@ import type { Project } from "./content/schemas";
 const PERSON_ID = abs("/#person");
 const WEBSITE_ID = abs("/#website");
 
-/** The owner's verified public profiles (their own pages link back to this site). LinkedIn appears only when the owner configures it. */
+/** The owner's verified public profiles (their own pages link back to this site). LinkedIn is the confirmed profile unless an env URL overrides it. */
 export const profileLinks = (): string[] => [...new Set([site.github, site.instagram, site.x, site.youtubeChannel, site.linktree, linkedInUrl()].filter((u): u is string => Boolean(u)))];
 
 /** Rendered once, in the root layout, so every page carries the same entity and nothing is duplicated per page. */
@@ -14,13 +14,13 @@ export const personLd = () => ({
   "@id": PERSON_ID,
   name: site.name,
   givenName: "Maurice",
-  additionalName: "Alexander",
   familyName: "Garcia",
-  alternateName: ["Maurice Alexander Garcia", "Maurice A. Garcia", "Moe Garcia"],
+  alternateName: ["Maurice Garcia", "Moe"],
   jobTitle: "Experience Engineer",
-  disambiguatingDescription: "Experience Engineer and independent builder behind mauricegarcia.com and projects such as Ultron.",
-  description: "Experience Engineer, creative technologist and independent builder working across AI, software, automation, interactive experiences, games, Android and experimental technology.",
-  knowsAbout: ["Artificial intelligence", "Software engineering", "Automation", "Interactive experiences", "Game development", "Android development"],
+  disambiguatingDescription: "Maurice Moe, Experience Engineer and independent builder behind mauricegarcia.com, with 9+ years in fraud prevention and AML and software such as Ultron.",
+  description: "Experience Engineer and independent builder with 9+ years as a Fraud Prevention Specialist at Galileo Financial Technologies (fraud investigations, SAR preparation, AML/BSA support; bilingual English/Spanish), now building AI, software, automation and interactive work.",
+  knowsAbout: ["Fraud prevention", "Anti-money laundering", "Artificial intelligence", "Software engineering", "Automation", "Interactive experiences", "Game development", "Android development"],
+  homeLocation: { "@type": "Place", name: site.location, address: { "@type": "PostalAddress", addressRegion: "CA", addressCountry: "US" } },
   url: site.url,
   email: site.email,
   image: abs(site.photo),
@@ -33,7 +33,7 @@ export const websiteLd = () => ({
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   name: site.name,
-  alternateName: ["Maurice Garcia, Experience Engineer", "Maurice Alexander Garcia"],
+  alternateName: ["Maurice Garcia", "Maurice Garcia, Experience Engineer"],
   url: site.url,
   description: site.description,
   inLanguage: "en-US",

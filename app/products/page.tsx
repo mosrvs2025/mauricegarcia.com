@@ -11,7 +11,7 @@ import {
   upcomingLabProducts,
   type LabProduct,
 } from "@/lib/product-lab";
-import { abs } from "@/lib/site";
+import { abs, site } from "@/lib/site";
 
 export const revalidate = 3600;
 
@@ -20,14 +20,14 @@ export const metadata: Metadata = {
   description: PRODUCTS_PAGE_DESCRIPTION,
   alternates: { canonical: "/products" },
   openGraph: {
-    title: "Products · Maurice Garcia",
+    title: `Products · ${site.name}`,
     description: PRODUCTS_PAGE_DESCRIPTION,
     url: abs("/products"),
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Products · Maurice Garcia",
+    title: `Products · ${site.name}`,
     description: PRODUCTS_PAGE_DESCRIPTION,
   },
   keywords: [
@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     "transaction replay",
     "scam checker",
     "Galileo",
+    "Maurice Moe",
     "Maurice Garcia",
   ],
 };

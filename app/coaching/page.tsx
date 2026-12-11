@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "AI tools & coding coaching",
-  description: "Practical one-to-one coaching with Maurice Garcia. Learn tools like Claude Code, work on your own project, and leave with clear next steps.",
+  description: "Practical one-to-one coaching with Maurice Moe. Learn tools like Claude Code, work on your own project, and leave with clear next steps.",
 };
 
 export default function CoachingPage() {

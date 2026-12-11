@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   const { owner, visitor } = contactEmails(inquiry);
   try {
     const resend = new Resend(key);
-    const from = process.env.CONTACT_FROM_EMAIL?.trim() || "Maurice Garcia <noreply@mauricegarcia.com>";
+    const from = process.env.CONTACT_FROM_EMAIL?.trim() || "Maurice Moe <noreply@mauricegarcia.com>";
     const { error } = await resend.emails.send({ from, to: contactEmail, replyTo: inquiry.email, ...owner });
     if (error) return NextResponse.json({ error: "Email could not be sent. Please try again or email Maurice directly." }, { status: 502 });
     // Once the owner notification is accepted, never invite a duplicate submission

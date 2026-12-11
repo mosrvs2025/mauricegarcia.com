@@ -6,7 +6,7 @@
   "status": "published",
   "visibility": "public",
   "tier": "featured",
-  "order": 1,
+  "order": 2,
   "themes": [
     "practical",
     "creative-tools"
@@ -32,11 +32,11 @@
     "This page is written from my description of the build and those screenshots, not from a public repository."
   ],
   "links": {
-    "demo": "https://ultron-moslab.vercel.app",
+    "demo": "https://ultron.mosrvs.com",
     "other": [
       {
         "label": "Open the dashboard",
-        "url": "https://ultron-moslab.vercel.app"
+        "url": "https://ultron.mosrvs.com"
       }
     ]
   },
@@ -86,10 +86,10 @@
   },
   "evidence": [
     {
-      "label": "Live Ultron dashboard (Discord login, checked 2026-11-20)",
-      "url": "https://ultron-moslab.vercel.app",
+      "label": "Live Ultron site (checked 2026-12-11)",
+      "url": "https://ultron.mosrvs.com",
       "kind": "demo",
-      "verifiedAt": "2026-11-20"
+      "verifiedAt": "2026-12-11"
     },
     {
       "label": "Dashboard screenshots on this project page (synthetic test data, captured 2026-11-17)",
@@ -131,7 +131,7 @@
         "why": "The dashboard is live on Vercel with Discord login. The bot worker runs on Northflank, and Postgres is on Neon, so the web app never holds the bot token."
       }
     ],
-    "outcome": "Ultron is the first project in Selected work on this site. The dashboard is live on Vercel, the bot worker is hosted on Northflank, and the database is Postgres on Neon.",
+    "outcome": "Ultron sits in Selected work on this site, after Pipeline CRM. The public site is ultron.mosrvs.com. The dashboard is live on Vercel, the bot worker is hosted on Northflank, and the database is Postgres on Neon.",
     "source": "the project details above, as documented by the owner on 2026-11-17 and updated 2026-11-20, plus the screenshots and live dashboard on this page."
   }
 }
