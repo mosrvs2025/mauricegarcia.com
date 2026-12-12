@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-11",
+  "eventAt": "2026-12-11T23:59:59.000Z",
+  "title": "Ultimate+: 5 merged pull requests, 2026-12-11 to 2026-12-11",
+  "summary": "5 merged pull requests were completed between 2026-12-11 and 2026-12-11.",
+  "changed": "2.60.0: smaller audio; 2.59.0: Today page and Devices card; 2.58.0: Ink comes alive; 2.57.0: Hologram for folding phones; 2.56.0: device hub, sharp live video with zoom, flashlight while streaming,…",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-12T03:19:23.857Z",
+    "contentHash": "24559c1eab8d83bc29b64e30ceecb0fe"
+  }
+}

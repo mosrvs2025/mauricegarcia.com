@@ -3,9 +3,9 @@
   "projectId": "prj-ultimate",
   "eventId": "digest:src-ultimate:2026-11-12",
   "eventAt": "2026-11-12T23:59:59.000Z",
-  "title": "Ultimate+: 6 merged pull requests, 2026-11-12 to 2026-11-12",
-  "summary": "6 merged pull requests were completed between 2026-11-12 and 2026-11-12.",
-  "changed": "2.6.0: Mark wall and wall surfaces, safer merging, fewer wall labels, Checkup…; 2.5.0: room scan sees plain walls and keeps sizes; Home cards route correctly;…; Workouts in the Health screen: camera rep counting and a log, 2.4.0; Room scan 2.3.1: fixes from the fourth device recording; Room scan 2.3.0: no wipe on Add, tighter merging, kept ceiling height, new…",
+  "title": "Ultimate+: 4 merged pull requests, 2026-11-12 to 2026-11-12",
+  "summary": "4 merged pull requests were completed between 2026-11-12 and 2026-11-12.",
+  "changed": "2.6.0: Mark wall and wall surfaces, safer merging, fewer wall labels, Checkup…; 2.5.0: room scan sees plain walls and keeps sizes; Home cards route correctly;…; Workouts in the Health screen: camera rep counting and a log, 2.4.0; Room scan 2.3.1: fixes from the fourth device recording",
   "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
   "status": "in-progress",
   "state": "draft",
@@ -16,7 +16,7 @@
   },
   "provenance": {
     "origin": "sync",
-    "importedAt": "2026-11-16T09:33:57.562Z",
-    "contentHash": "02d07154ca5237419c932897805164d1"
+    "importedAt": "2026-12-12T03:19:23.857Z",
+    "contentHash": "7054d1854ea35e94738e5016485045c5"
   }
 }

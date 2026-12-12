@@ -1,0 +1,21 @@
+{
+  "id": "upd-b86e4eff7846",
+  "slug": "2026-12-11-ultimate-5-merged-pull-requests-2026-12-11-to-2026-12-11",
+  "title": "Ultimate+: 5 merged pull requests, 2026-12-11 to 2026-12-11",
+  "summary": "5 merged pull requests were completed between 2026-12-11 and 2026-12-11.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "2.60.0: smaller audio; 2.59.0: Today page and Devices card; 2.58.0: Ink comes alive; 2.57.0: Hologram for folding phones; 2.56.0: device hub, sharp live video with zoom, flashlight while streaming,…",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-11T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-11",
+    "importedAt": "2026-12-12T03:19:23.857Z"
+  }
+}

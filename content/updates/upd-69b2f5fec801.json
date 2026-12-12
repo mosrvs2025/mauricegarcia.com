@@ -1,0 +1,26 @@
+{
+  "id": "upd-69b2f5fec801",
+  "slug": "2026-12-11-ultimate-2-60-0",
+  "title": "Ultimate 2.60.0",
+  "summary": "d2143ab20357ef4678fe3e4f87197860b3e6121fc1342591993bf7b8086bfd7d",
+  "whyCare": "[Needs review] Say why this release matters to a visitor.",
+  "kind": "release",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-11T22:03:08.000Z",
+  "tags": [],
+  "evidence": [
+    {
+      "label": "The release",
+      "url": "https://github.com/mosrvs2025/ultimate-android/releases/tag/v2.60.0",
+      "kind": "release"
+    }
+  ],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "release:mosrvs2025_ultimate-android:478891633",
+    "importedAt": "2026-12-12T03:19:23.857Z"
+  }
+}
