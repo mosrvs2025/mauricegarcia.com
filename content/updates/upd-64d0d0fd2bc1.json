@@ -1,0 +1,21 @@
+{
+  "id": "upd-64d0d0fd2bc1",
+  "slug": "2026-12-12-ultimate-1-merged-pull-request-2026-12-12-to-2026-12-12",
+  "title": "Ultimate+: 1 merged pull request, 2026-12-12 to 2026-12-12",
+  "summary": "1 merged pull request was completed between 2026-12-12 and 2026-12-12.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "2.61.0: widgets on any Desktop page, a search bar, and the overview",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-12T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-12",
+    "importedAt": "2026-12-13T08:32:51.942Z"
+  }
+}

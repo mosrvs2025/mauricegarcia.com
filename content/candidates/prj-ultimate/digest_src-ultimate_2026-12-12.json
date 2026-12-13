@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-12",
+  "eventAt": "2026-12-12T23:59:59.000Z",
+  "title": "Ultimate+: 1 merged pull request, 2026-12-12 to 2026-12-12",
+  "summary": "1 merged pull request was completed between 2026-12-12 and 2026-12-12.",
+  "changed": "2.61.0: widgets on any Desktop page, a search bar, and the overview",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-13T08:32:51.942Z",
+    "contentHash": "233c0f487105b52a6219c713330670e2"
+  }
+}

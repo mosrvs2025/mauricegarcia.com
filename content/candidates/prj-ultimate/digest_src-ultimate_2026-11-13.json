@@ -3,9 +3,9 @@
   "projectId": "prj-ultimate",
   "eventId": "digest:src-ultimate:2026-11-13",
   "eventAt": "2026-11-13T23:59:59.000Z",
-  "title": "Ultimate+: 7 merged pull requests, 2026-11-13 to 2026-11-13",
-  "summary": "7 merged pull requests were completed between 2026-11-13 and 2026-11-13.",
-  "changed": "2.10.0: Octopus Mesh devices help each other; Apps you could drop; update-flow…; 2.12.0: consolidated platform release (mesh 2.10, Movement and fusion 2.11,…; 2.8.1: the usage report stops reporting what is already fixed; 2.8.0: fix rotation closing World Scan; GPS drift correction; flat-memory long…; 2.7.1: Squeeze delete-original, World Scan combined placement, calibrated GPS…",
+  "title": "Ultimate+: 3 merged pull requests, 2026-11-13 to 2026-11-13",
+  "summary": "3 merged pull requests were completed between 2026-11-13 and 2026-11-13.",
+  "changed": "2.10.0: Octopus Mesh devices help each other; Apps you could drop; update-flow…; 2.12.0: consolidated platform release (mesh 2.10, Movement and fusion 2.11,…; 2.8.1: the usage report stops reporting what is already fixed",
   "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
   "status": "in-progress",
   "state": "draft",
@@ -16,7 +16,7 @@
   },
   "provenance": {
     "origin": "sync",
-    "importedAt": "2026-11-16T09:33:57.562Z",
-    "contentHash": "64e956a8bb70158eeb8d69d47967d643"
+    "importedAt": "2026-12-13T08:32:51.942Z",
+    "contentHash": "160bf529fbb2647c9e57a1ae1151562b"
   }
 }
