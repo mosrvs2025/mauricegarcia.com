@@ -1,5 +1,23 @@
 [
   {
+    "id": "ultron-gets-a-rich-discord-ui-and-a-new-showcase-site",
+    "date": "2026-12-14",
+    "project": "Ultron",
+    "title": "Ultron gets a rich Discord UI and a new showcase site",
+    "summary": "/help is now an image-rich hub with category buttons, and record, Live Ears, consent, tarot and cost replies are branded cards with working buttons. ultron.mosrvs.com got hand-inked art, animated Discord demos and a tarot card fan.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Visit",
+        "url": "https://ultron.mosrvs.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "discord"
+    ]
+  },
+  {
     "id": "ultron-self-serve-voice-consent",
     "date": "2026-12-14",
     "project": "Ultron",
