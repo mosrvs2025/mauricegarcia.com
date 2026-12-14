@@ -1,5 +1,24 @@
 [
   {
+    "id": "ultron-live-ears-and-a-pluggable-speech-to-text-router",
+    "date": "2026-12-14",
+    "project": "Ultron",
+    "title": "Ultron: Live Ears and a pluggable speech-to-text router",
+    "summary": "Voice transcription now runs through a router that tries several speech-to-text providers within a monthly budget, with free local Whisper as the default. Live Ears adds opt-in live transcription, live questions about the call and short clips. Only people who opt in are recorded.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Ultron",
+        "url": "https://ultron.mosrvs.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "discord-bot",
+      "voice"
+    ]
+  },
+  {
     "id": "seven-skies-v1-4",
     "date": "2026-12-10",
     "project": "Seven Skies",
