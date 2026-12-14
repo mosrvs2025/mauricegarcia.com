@@ -1,5 +1,24 @@
 [
   {
+    "id": "ultron-self-serve-voice-consent",
+    "date": "2026-12-14",
+    "project": "Ultron",
+    "title": "Ultron: self-serve voice consent",
+    "summary": "Anyone in a server can now opt in or out of Ultron voice recording and Live Ears on their own with /consent or a pinned button panel. The choice is saved per server, applied automatically when a recording starts, and opting out removes their audio right away.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Ultron",
+        "url": "https://ultron.mosrvs.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "discord-bot",
+      "voice"
+    ]
+  },
+  {
     "id": "ultron-live-ears-and-a-pluggable-speech-to-text-router",
     "date": "2026-12-14",
     "project": "Ultron",
