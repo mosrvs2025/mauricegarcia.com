@@ -1,5 +1,24 @@
 [
   {
+    "id": "magic-you-json-export-v2-64-0",
+    "date": "2026-12-15",
+    "project": "Ultimate Android",
+    "title": "Magic You + JSON export (v2.64.0)",
+    "summary": "The You tab got glowing drag-to-set orb dials, a breathing chakra figure you can rate by touch, a rising-light save animation and a weekly constellation. Export everything, or any section, as JSON with a Copy for AI header.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Pull request #112",
+        "url": "https://github.com/mosrvs2025/ultimate-android/pull/112",
+        "kind": "pr"
+      }
+    ],
+    "tags": [
+      "android",
+      "you"
+    ]
+  },
+  {
     "id": "you-v1-v2-63-0",
     "date": "2026-12-15",
     "project": "Ultimate Android",
