@@ -1,5 +1,23 @@
 [
   {
+    "id": "squeeze-web-v2-smoother-more-playful-compression",
+    "date": "2026-12-15",
+    "project": "Ultimate",
+    "title": "Squeeze web v2: smoother, more playful compression",
+    "summary": "Squeeze web v2: liquid progress meter with glowing head, gliding byte readouts, a done-screen landing moment, tactile buttons, and full reduced-motion support, plus review fixes for cancel, storage and accessibility. Tested in Chromium and Firefox, including a 568 MB file. Safari untested.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Squeeze",
+        "url": "https://ultimate-web-five.vercel.app/squeeze",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "web"
+    ]
+  },
+  {
     "id": "members-can-opt-in-to-voice-recording-from-the-web",
     "date": "2026-12-15",
     "project": "Ultron",
