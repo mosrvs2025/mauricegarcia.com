@@ -1,5 +1,23 @@
 [
   {
+    "id": "members-can-opt-in-to-voice-recording-from-the-web",
+    "date": "2026-12-15",
+    "project": "Ultron",
+    "title": "Members can opt in to voice recording from the web",
+    "summary": "A new web page lets Discord members opt in or out of voice recording per server and delete their own stored audio and transcripts. Opt-out is immediate; only opted-in people are ever recorded.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Open the consent page",
+        "url": "https://ultron.mosrvs.com/consent",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "discord"
+    ]
+  },
+  {
     "id": "magic-you-json-export-v2-64-0",
     "date": "2026-12-15",
     "project": "Ultimate Android",
