@@ -77,7 +77,7 @@ test("llms-full.txt carries every listed project with its maturity and limitatio
 
 test("the llms bio only repeats claims that are on the site already", () => {
   const about = read("app/about/page.tsx").replace(/&apos;/g, "'") + read("lib/profile.ts");
-  for (const claim of ["turning ambitious ideas into things that actually run", "not selling hours", "for more than ten years", "licensing, partnerships and backing", "AI coding assistants", "slow, manual, error-prone work"]) {
+  for (const claim of ["turning ambitious ideas into things that actually run", "not selling hours", "for over a decade", "licensing, partnerships and backing", "AI coding assistants", "slow, manual, error-prone work"]) {
     assert.ok(about.toLowerCase().includes(claim.toLowerCase()), `site content no longer says: ${claim}`);
   }
   assert.match(bio.join(" "), /Experience Engineer, creative technologist and independent builder/);
@@ -105,7 +105,7 @@ test("JSON-LD: one Person with sameAs, one WebSite, a ProfilePage that points at
   for (const url of ["https://x.com/itstherealmoe", "https://www.youtube.com/channel/UCI71g4kouajh1ouKhBghN9g", "https://linktr.ee/itstherealmoe"]) assert.ok(person.sameAs.includes(url));
   assert.equal(new Set(person.sameAs).size, person.sameAs.length);
   assert.ok(person.sameAs.every((url) => url.startsWith("https://")));
-  assert.equal(person.disambiguatingDescription, "Maurice Moe, Experience Engineer and independent builder behind mauricegarcia.com, with 9+ years in fraud prevention and AML and software such as Ultron.");
+  assert.equal(person.disambiguatingDescription, "Maurice Moe, Experience Engineer and independent builder behind mauricegarcia.com, with over a decade in fraud prevention and AML and software such as Ultron.");
   assert.deepEqual(web.alternateName, ["Maurice Garcia", "Maurice Garcia, Experience Engineer"]);
   assert.equal(web["@type"], "WebSite");
   assert.deepEqual(web.author, { "@id": person["@id"] });
@@ -115,7 +115,7 @@ test("JSON-LD: one Person with sameAs, one WebSite, a ProfilePage that points at
   assert.equal((layout.match(/personLd\(\)/g) ?? []).length, 1);
   assert.ok(!about.includes("personLd"), "the About page must reference the Person, not repeat it");
   assert.match(about, /Maurice Moe \(Maurice Garcia, also known as Moe, @itstherealmoe\) is an Experience Engineer, creative technologist and independent builder\./);
-  assert.match(about, /9\+ years as a Fraud Prevention Specialist at Galileo Financial Technologies/);
+  assert.match(about, /Over a decade as a Fraud Prevention Specialist at Galileo Financial Technologies/);
   assert.match(about, /open to full-time roles/i);
   assert.doesNotMatch(about, /Alexander|Salt Lake|Utah|resume\.pdf/);
   assert.match(about, /rel="me"/);

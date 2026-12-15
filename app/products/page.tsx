@@ -100,7 +100,7 @@ export default async function ProductsPage() {
       <header className="j-page-head">
         <p className="eyebrow">Products</p>
         <h1 className="display">Fraud-prevention tools you can try today</h1>
-        <p className="lede">After <strong>9+ years in fraud prevention at Galileo</strong>, I&apos;m turning that judgment into software you can open and test. These demos use synthetic data, so you can see how a rule, a lead, a dispute, or a refund looks under pressure without touching a live book of business.</p>
+        <p className="lede">After <strong>over a decade in fraud prevention at Galileo</strong>, I&apos;m turning that judgment into software you can open and test. These demos use synthetic data, so you can see how a rule, a lead, a dispute, or a refund looks under pressure without touching a live book of business.</p>
         <p className="j-actions">
           <Link className="btn btn-fill j-shine" href="/connect">Talk about a tool</Link>
           <Link className="j-link j-arrow" href="/projects">See the rest of the work</Link>

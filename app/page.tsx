@@ -86,7 +86,7 @@ export default function HomePage() {
               <span className="hv hv-manual">Do not build<br /><em>normal.</em></span>
             </h1>
             <div className="hero-copy">
-              <p className="lede">I&apos;m Maurice Moe, an experience engineer. After a decade in fraud prevention, I now build practical software, strange digital worlds, and experiments you can actually try.</p>
+              <p className="lede">I&apos;m Maurice Moe, an experience engineer. After over a decade in fraud prevention, I now build practical software, strange digital worlds, and experiments you can actually try.</p>
               <div className="j-actions">
                 <Link href="#case-files" className="btn btn-fill j-shine j-pressable">Explore the work <span aria-hidden="true">↘</span></Link>
                 <Link href="/connect" className="j-link j-arrow">Let&apos;s build something</Link>

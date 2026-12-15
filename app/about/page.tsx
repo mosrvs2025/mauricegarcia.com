@@ -7,9 +7,9 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Maurice Moe is an Experience Engineer and independent builder with 9+ years in fraud prevention and AML at Galileo, now building AI and software. Open to full-time roles. Greater LA / Long Beach.",
+  description: "Maurice Moe is an Experience Engineer and independent builder with over a decade in fraud prevention and AML at Galileo, now building AI and software. Open to full-time roles. Greater LA / Long Beach.",
   alternates: { canonical: "/about" },
-  openGraph: { type: "profile", firstName: "Maurice", lastName: "Garcia", username: "itstherealmoe", title: "About Maurice Moe", url: "/about", description: "Maurice Moe is an Experience Engineer and independent builder with 9+ years in fraud prevention and AML, now building AI and software. Open to full-time roles.", siteName: site.name, locale: "en_US" },
+  openGraph: { type: "profile", firstName: "Maurice", lastName: "Garcia", username: "itstherealmoe", title: "About Maurice Moe", url: "/about", description: "Maurice Moe is an Experience Engineer and independent builder with over a decade in fraud prevention and AML, now building AI and software. Open to full-time roles.", siteName: site.name, locale: "en_US" },
 };
 
 const photos = [
@@ -30,7 +30,7 @@ export default function AboutPage() {
             <p>I&apos;m Maurice Moe: an Experience Engineer, creative technologist and independent builder. I work across AI, software, automation, interactive experiences, games, Android and experimental technology, and the through-line is turning ambitious ideas into things that actually run.</p>
             <p>That means two kinds of work side by side. Practical products with a clear user and a business case, and experiments, games and worlds built to see what&apos;s possible. Each one teaches me something the other can&apos;t. The <Link href="/projects">projects page</Link> shows both, and says honestly how finished each one is.</p>
             <h2>Background</h2>
-            <p>9+ years as a Fraud Prevention Specialist at Galileo Financial Technologies: fraud investigations, SAR preparation, and AML/BSA support. Bilingual in English and Spanish. Based in Southern California (Greater LA, Long Beach and Camarillo).</p>
+            <p>Over a decade as a Fraud Prevention Specialist at Galileo Financial Technologies: fraud investigations, SAR preparation, and AML/BSA support. Bilingual in English and Spanish. Based in Southern California (Greater LA, Long Beach and Camarillo).</p>
             <h2>Where this is going</h2>
             <p>My long-term focus is building products that scale, not selling hours. Along the way I take on custom builds, consulting and teaching, and I&apos;m open to licensing, partnerships and backing for the products I&apos;m building.</p>
             <p>I&apos;m also open to full-time roles in fraud prevention, AML, AI operations and operations, in Greater LA / Long Beach or remote.</p>
