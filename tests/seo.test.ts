@@ -91,7 +91,7 @@ test("JSON-LD: one Person with sameAs, one WebSite, a ProfilePage that points at
   assert.equal(person.url, "https://www.mauricegarcia.com");
   assert.ok(person.image.startsWith("https://www.mauricegarcia.com/"));
   assert.ok(person.sameAs.includes("https://github.com/mosrvs2025") && person.sameAs.includes("https://instagram.com/itstherealmoe"));
-  assert.deepEqual(person.alternateName, ["Maurice Garcia", "Moe"]);
+  assert.deepEqual(person.alternateName, ["Maurice Garcia", "Maurice Alexander Garcia", "Maurice A. Garcia", "Moe Garcia", "Moe"]);
   assert.equal("additionalName" in person, false);
   assert.equal(person.name, "Maurice Moe");
   assert.ok(person.sameAs.includes("https://www.linkedin.com/in/maurice-garcia-099736146/"));

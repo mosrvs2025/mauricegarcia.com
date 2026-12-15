@@ -15,7 +15,7 @@ export default function NowPage() {
         <h1 className="display">What I'm focused on</h1>
         {now ? (
           <p className="j-meta" style={{ marginTop: 18 }}>
-            {now.reviewedBy === "owner" ? <span>Last reviewed by me on <time dateTime={now.reviewedAt}>{formatDate(now.reviewedAt)}</time></span> : <span>Drafted {formatDate(now.reviewedAt)}, not yet reviewed by me</span>}
+            {now.reviewedBy === "owner" ? <span>Last reviewed by me on <time dateTime={now.reviewedAt}>{formatDate(now.reviewedAt)}</time></span> : <span>Updated <time dateTime={now.reviewedAt}>{formatDate(now.reviewedAt)}</time></span>}
             {isProposed(now) && <Proposed />}
           </p>
         ) : null}

@@ -15,7 +15,7 @@ export const personLd = () => ({
   name: site.name,
   givenName: "Maurice",
   familyName: "Garcia",
-  alternateName: ["Maurice Garcia", "Moe"],
+  alternateName: ["Maurice Garcia", "Maurice Alexander Garcia", "Maurice A. Garcia", "Moe Garcia", "Moe"],
   jobTitle: "Experience Engineer",
   disambiguatingDescription: "Maurice Moe, Experience Engineer and independent builder behind mauricegarcia.com, with 9+ years in fraud prevention and AML and software such as Ultron.",
   description: "Experience Engineer and independent builder with 9+ years as a Fraud Prevention Specialist at Galileo Financial Technologies (fraud investigations, SAR preparation, AML/BSA support; bilingual English/Spanish), now building AI, software, automation and interactive work.",

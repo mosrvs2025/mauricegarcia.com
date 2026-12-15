@@ -45,6 +45,8 @@ export function Footer() {
             <li><Link href="/connect">Contact form</Link></li>
             <li><a href={site.github}>GitHub</a></li>
             <li><a href={site.instagram}>Instagram</a></li>
+            <li><a href={site.x}>X</a></li>
+            <li><a href={site.youtubeChannel}>YouTube</a></li>
             {linkedin ? <li><a href={linkedin} rel="me">LinkedIn</a></li> : null}
           </ul>
         </nav>
