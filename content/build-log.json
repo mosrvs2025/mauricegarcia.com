@@ -1,5 +1,28 @@
 [
   {
+    "id": "brand-refresh-cleaner-mobile-and-fresher-now",
+    "date": "2026-12-15",
+    "project": "mauricegarcia.com",
+    "title": "Brand refresh: cleaner mobile and fresher Now",
+    "summary": "The Now section describes the latest Ultron, Ultimate+ and Seven Skies work. The empty Coming soon section on Products is hidden, the footer links X and YouTube, and on phones the Playground button is a small corner button that stays out of the text.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Visit the site",
+        "url": "https://www.mauricegarcia.com",
+        "kind": "live"
+      },
+      {
+        "label": "Pull request #46",
+        "url": "https://github.com/mosrvs2025/mauricegarcia.com/pull/46",
+        "kind": "pr"
+      }
+    ],
+    "tags": [
+      "site"
+    ]
+  },
+  {
     "id": "ultron-gets-a-rich-discord-ui-and-a-new-showcase-site",
     "date": "2026-12-14",
     "project": "Ultron",
