@@ -1,5 +1,24 @@
 [
   {
+    "id": "you-v1-v2-63-0",
+    "date": "2026-12-15",
+    "project": "Ultimate Android",
+    "title": "You v1 (v2.63.0)",
+    "summary": "A new You tab for logging how you're doing: one-tap mood or a full check-in with Mental, Emotional, Physical and Spiritual dials, and a chakra view one tap away. Entries are encrypted on the phone, with Health Connect sleep and heart data beside them. No new permissions.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Pull request #111",
+        "url": "https://github.com/mosrvs2025/ultimate-android/pull/111",
+        "kind": "pr"
+      }
+    ],
+    "tags": [
+      "android",
+      "you"
+    ]
+  },
+  {
     "id": "declutter-v1-v2-62-0",
     "date": "2026-12-15",
     "project": "Ultimate Android",
