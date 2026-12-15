@@ -1,5 +1,24 @@
 [
   {
+    "id": "declutter-v1-v2-62-0",
+    "date": "2026-12-15",
+    "project": "Ultimate Android",
+    "title": "Declutter v1 (v2.62.0)",
+    "summary": "Declutter merges Apps to drop and Pluck's Cleanup into one review screen with two piles: Not used, and Ultimate already does this. Swipe app cards to keep, remove or decide later, then confirm each removal on Android's uninstall screen. No new permissions.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Pull request #110",
+        "url": "https://github.com/mosrvs2025/ultimate-android/pull/110",
+        "kind": "pr"
+      }
+    ],
+    "tags": [
+      "android",
+      "declutter"
+    ]
+  },
+  {
     "id": "brand-refresh-cleaner-mobile-and-fresher-now",
     "date": "2026-12-15",
     "project": "mauricegarcia.com",
