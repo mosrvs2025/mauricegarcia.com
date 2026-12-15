@@ -243,7 +243,7 @@ export default function HomePage() {
             <p className="eyebrow" id="focus-h">Current focus</p>
             <blockquote style={{ marginTop: 14 }}>{now.focus}</blockquote>
             <p className="j-meta">
-              {now.reviewedBy === "owner" ? <span>Last reviewed {formatDate(now.reviewedAt)}</span> : <span>Not yet reviewed by me</span>}
+              {now.reviewedBy === "owner" ? <span>Last reviewed {formatDate(now.reviewedAt)}</span> : <span>Updated {formatDate(now.reviewedAt)}</span>}
               {isProposed(now) && <Proposed />}
               <Link className="j-link" href="/now">More on the Now page</Link>
             </p>

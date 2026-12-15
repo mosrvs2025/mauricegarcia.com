@@ -126,7 +126,7 @@ export function Playground() {
       <div className="play-dock" data-play role="group" aria-label="Playground">
         {!entered ? (
           min ? (
-            <button type="button" className="play-fab" onClick={() => minimise(false)} aria-label="Show the Enter the Playground card">
+            <button type="button" className="play-fab" onClick={() => minimise(false)} aria-label="Show the Enter the Playground card" title="Playground">
               <span className="play-spark" aria-hidden="true">✦</span><span className="play-fab-text">Playground</span>
             </button>
           ) : (

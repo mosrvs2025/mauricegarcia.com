@@ -33,7 +33,7 @@ const mainPages = (): [string, string, string][] => [
   ["Home", "/", "Overview and featured work."],
   ["About", "/about", "Who Maurice is, how he works and who he would like to hear from."],
   ["Projects", "/projects", "Every project, each with an honest maturity label (production, beta, prototype or concept)."],
-  ["Products", "/products", "Live fraud-prevention demos (RiskReplay, LeadFirewall, DisputeDeck, RefundRadar, Is This Bullshit?) and upcoming tools."],
+  ["Products", "/products", "Live fraud-prevention demos (RiskReplay, LeadFirewall, DisputeDeck, RefundRadar, Is This Bullshit?, ScopeCanvas, CaseCanvas, and AgentLatch)."],
   ["Now", "/now", "What he is focused on at the moment."],
   ["Updates", "/updates", "Short notes on how the projects are going."],
   ["Build log", "/build-log", "A dated log of what he is building, with links to live demos, previews and releases. Feeds: /build-log/feed.xml (RSS) and /build-log/feed.json (JSON Feed)."],

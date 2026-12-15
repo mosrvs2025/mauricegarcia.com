@@ -465,8 +465,8 @@ main:focus { outline:none; }
 /*
  * Floating controls. The Playground pill/card is the only floating control left (contact moved into the navigation
  * and, on phones, the fixed Email/Copy rail: see .cx-rail in identities.css, which also lifts --float-bottom above it).
- * FloatGuard fades the Playground out while content marked data-float-clear (the hero curiosity row, the Selected work
- * header and selector) is in the bottom band of the screen. Anything with focus or an active Playground stays visible.
+ * FloatGuard fades the Playground out while a primary action row (.j-actions, .actions) or content marked
+ * data-float-clear (the hero curiosity row, the Selected work header and selector) is in the bottom band of the screen. Anything with focus or an active Playground stays visible.
  */
 :root { --float-inset: 16px; --float-bottom: max(var(--float-inset), env(safe-area-inset-bottom)); }
 .play-dock { transition:opacity .18s ease, transform .18s ease; }

@@ -30,6 +30,14 @@
   /* Opened on purpose: the card sits a little higher than the pill so it clears the bottom edge (and, on phones, the contact rail). */
   .play-dock:has(.play-entry) { bottom:calc(var(--float-bottom, 16px) + 56px); }
 }
+@media (max-width:760px) {
+  /* On phones, tuck the minimised Playground pill into a compact 44x44 corner button on the right so it does not cover left-aligned prose or buttons. */
+  .play-dock { left:auto; right:12px; align-items:flex-end; max-width:calc(100vw - 24px); }
+  .play-fab { width:44px; min-width:44px; height:44px; padding:0; justify-content:center; opacity:.9; }
+  .play-fab:hover, .play-fab:focus-visible { opacity:1; }
+  .play-fab-text { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .play-picker { left:auto; right:0; }
+}
 @media (max-width:560px) { .play-name, .play-sep { display:none; } .play-who { padding-right:0; } .play-entry { max-width:min(270px,calc(100vw - 32px)); } }
 @media (pointer:coarse) { .play-btn, .play-fab, .play-weapon { min-height:44px; } .play-bar { padding-left:12px; } }
 @media (prefers-reduced-motion:reduce) { .play-cd { animation:none; display:none; } }
