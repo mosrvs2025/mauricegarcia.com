@@ -2,7 +2,7 @@ export const site = {
   name: "Maurice Moe",
   title: "Maurice Moe: Experience Engineer, fraud prevention and AI",
   description:
-    "Maurice Moe is an Experience Engineer and independent builder with 9+ years in fraud prevention and AML at Galileo, now building AI and software. Greater LA / Long Beach.",
+    "Maurice Moe is an Experience Engineer and independent builder with over a decade in fraud prevention and AML at Galileo, now building AI and software. Greater LA / Long Beach.",
   // The single canonical origin. Production serves www (the apex 308-redirects to it), so every canonical tag,
   // OG/Twitter URL, sitemap entry, JSON-LD id and llms.txt link is built from this constant. It is deliberately
   // not overridable by an environment variable: a stale NEXT_PUBLIC_SITE_URL must never reintroduce the apex.
