@@ -1,5 +1,21 @@
 [
   {
+    "id": "ultron-recording-crash-fix-and-clearer-review-page",
+    "date": "2026-12-16",
+    "project": "Ultron",
+    "title": "Ultron recording crash fix and clearer review page",
+    "summary": "Ultron stays online when recording processing fails: retries stop after 3 attempts and low memory fails cleanly instead of crashing. The dashboard runs closer to its database, and recording pages show real progress, auto-refresh, and put recap and transcript first.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Open Ultron",
+        "url": "https://ultron.mosrvs.com",
+        "kind": "live"
+      }
+    ],
+    "tags": []
+  },
+  {
     "id": "squeeze-web-v2-smoother-more-playful-compression",
     "date": "2026-12-15",
     "project": "Ultimate",
