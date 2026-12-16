@@ -1,5 +1,29 @@
 [
   {
+    "id": "no-black-hole-curtain-on-link-clicks",
+    "date": "2026-12-16",
+    "project": "mauricegarcia.com",
+    "title": "No black hole curtain on link clicks",
+    "summary": "Clicking a link inside mauricegarcia.com no longer covers the screen with the coloured curtain and small black hole. Pages now change directly. The optional ?intro=1 black hole intro is unchanged.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Open the site",
+        "url": "https://mauricegarcia.com",
+        "kind": "live"
+      },
+      {
+        "label": "Pull request #56",
+        "url": "https://github.com/mosrvs2025/mauricegarcia.com/pull/56",
+        "kind": "pr"
+      }
+    ],
+    "tags": [
+      "site",
+      "polish"
+    ]
+  },
+  {
     "id": "you-trends-you-lock-and-declutter-fixes-v2-65-0",
     "date": "2026-12-16",
     "project": "Ultimate Android",
