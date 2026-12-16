@@ -1,0 +1,21 @@
+{
+  "id": "upd-1026902a0329",
+  "slug": "2026-12-15-ultimate-3-merged-pull-requests-2026-12-15-to-2026-12-15",
+  "title": "Ultimate+: 3 merged pull requests, 2026-12-15 to 2026-12-15",
+  "summary": "3 merged pull requests were completed between 2026-12-15 and 2026-12-15.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "2.64.0: Magic You animations and JSON export of everything; 2.63.0: You v1, private health journal with four dials and a chakra day view; 2.62.0: Declutter v1, one review screen for unused and replaceable apps",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-15T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-15",
+    "importedAt": "2026-12-16T06:31:21.751Z"
+  }
+}
