@@ -1,5 +1,24 @@
 [
   {
+    "id": "you-trends-you-lock-and-declutter-fixes-v2-65-0",
+    "date": "2026-12-16",
+    "project": "Ultimate Android",
+    "title": "You Trends, You lock and Declutter fixes (v2.65.0)",
+    "summary": "Ultimate Android 2.65.0 adds You Trends (dials and chakra ratings over 7, 30 and 90 days, with plain-language insights), an optional biometric or device-credential lock for You, fixes to Declutter, and trend summaries in the JSON export.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Pull request #113",
+        "url": "https://github.com/mosrvs2025/ultimate-android/pull/113",
+        "kind": "pr"
+      }
+    ],
+    "tags": [
+      "android",
+      "you"
+    ]
+  },
+  {
     "id": "ultron-recording-crash-fix-and-clearer-review-page",
     "date": "2026-12-16",
     "project": "Ultron",
