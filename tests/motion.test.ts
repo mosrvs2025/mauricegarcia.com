@@ -119,11 +119,16 @@ test("intro CSS: Workshop boot colours, curtain timing, every skin, reduced moti
   assert.match(INTRO_CSS, /font-family:var\(--j-font-display,var\(--font-display/);
 });
 
-test("intro and curtain are wired into the layout without hiding the hero content", () => {
+test("intro is wired into the layout without hiding the hero content, and the navigation curtain is not mounted", () => {
   const layout = fs.readFileSync("app/layout.tsx", "utf8");
   assert.match(layout, /INTRO_BOOT_SCRIPT/);
   assert.match(layout, /<IntroOverlay \/>/);
-  assert.match(layout, /<PageTransition /);
+  // In-site navigation changes pages directly without mounting the #mg-pt curtain overlay.
+  for (const file of ["app/layout.tsx", "app/studio/layout.tsx", "app/lab/layout.tsx"]) {
+    const src = fs.readFileSync(file, "utf8");
+    assert.doesNotMatch(src, /<PageTransition\b/, `${file} must not mount the page-transition curtain`);
+    assert.doesNotMatch(src, /mg-pt/, `${file} must not render the #mg-pt curtain`);
+  }
   // The overlay is a sibling layer: the home page markup itself must not be gated on the intro.
   const home = fs.readFileSync("app/page.tsx", "utf8");
   assert.doesNotMatch(home, /mg-intro/);
