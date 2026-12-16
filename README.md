@@ -19,8 +19,8 @@ Each browser tab plays a short intro once (about 3.4 seconds). A black hole fade
 - **Instant.** The overlay is painted from inline CSS before hydration (background `#12100D` in the default Workshop style), so nothing flashes. Scroll is locked while it plays.
 - **Once per tab.** It uses `sessionStorage`, has an 8 second failsafe, and can be skipped with a click or Esc. `?intro=1` replays it and `?intro=0` suppresses it. `/studio` and `/api` never get it.
 - **Skin-aware.** The disk and the three bands take their colours from the active style's own variables, so each of the seven styles has its own palette (rust to gold in Workshop).
-- **Page transitions.** Clicking an internal link plays a half-second curtain with a small black hole. Destinations in a portfolio track (Experiences, Products, Labs, including their project pages) wear that track's colour (mint, orange, lavender); everything else uses the style's accent.
-- **Reduced motion.** With `prefers-reduced-motion`, the intro and the curtain become a 0.3 second fade.
+- **Page transitions.** Clicking an internal link navigates directly and no longer plays the curtain/black-hole transition (the optional `?intro=1` intro remains available).
+- **Reduced motion.** With `prefers-reduced-motion`, the intro becomes a 0.3 second fade.
 
 The black hole itself is a small CSS-only component (`components/BlackHole.tsx`, styles in `app/motion.css`). The timeline and palettes live in `lib/motion.ts`.
 
@@ -118,7 +118,7 @@ node scripts/capture-screenshots.cjs   # terminal 2; needs Playwright with Chrom
 | --- | --- |
 | `content/` | Projects, updates, posts, `now.json`, `sources.json`, machine candidates |
 | `lib/content/` | Schemas, loader, visibility rules (`visibility.ts` is the one gate), safe Markdown |
-| `lib/motion.ts`, `components/IntroOverlay.tsx`, `components/PageTransition.tsx`, `components/BlackHole.tsx` | The intro and page transitions |
+| `lib/motion.ts`, `components/IntroOverlay.tsx`, `components/PageTransition.tsx`, `components/BlackHole.tsx` | The optional `?intro=1` intro (`PageTransition.tsx` is no longer mounted; internal links navigate without a curtain) |
 | `lib/play/`, `components/play/`, `app/play.css` | The anonymous live playground (cursors, weapons mode); see `docs/PLAYGROUND.md` |
 | `components/ProjectSpotlight.tsx` | The home page feature for one project (Ultimate+) |
 | `lib/sync/`, `scripts/sync.ts` | GitHub to candidates to drafts; publication rule |

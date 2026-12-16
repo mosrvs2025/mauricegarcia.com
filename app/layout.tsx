@@ -7,13 +7,11 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { IntroOverlay } from "@/components/IntroOverlay";
 import { VercelTelemetry } from "@/components/VercelTelemetry";
-import { PageTransition } from "@/components/PageTransition";
 import { Playground } from "@/components/play/Playground";
 import { ContactRail } from "@/components/ContactActions";
 import { FloatGuard } from "@/components/FloatGuard";
 import { isPreviewBuild } from "@/lib/content/visibility";
 import { INTRO_BOOT_SCRIPT, INTRO_CSS } from "@/lib/motion";
-import { listedProjects } from "@/lib/content/query";
 import { DEFAULT_SKIN, SKIN_BOOT_SCRIPT, kindOf, skinMeta } from "@/lib/skin";
 import { ldScript, personLd, websiteLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
@@ -60,8 +58,6 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // Listed projects only: unlisted pages stay reachable, but their slugs must not appear in the shared layout payload.
-  const projectTracks = Object.fromEntries(listedProjects().map((p) => [p.slug, p.track]));
   return (
     <html lang="en" className={fontVars} data-skin={DEFAULT_SKIN} data-kind={kindOf(DEFAULT_SKIN)} suppressHydrationWarning>
       <head>
@@ -85,7 +81,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ContactRail />
         <Playground />
         <FloatGuard />
-        <PageTransition projectTracks={projectTracks} />
       </body>
     </html>
   );
