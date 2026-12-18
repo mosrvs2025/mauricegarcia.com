@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-17",
+  "eventAt": "2026-12-17T23:59:59.000Z",
+  "title": "Ultimate+: 2 merged pull requests, 2026-12-17 to 2026-12-17",
+  "summary": "2 merged pull requests were completed between 2026-12-17 and 2026-12-17.",
+  "changed": "2.67.0: road watch, driving card on the home screen, live dash cam view; 2.66.0: Drive mode and a dash cam",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-18T02:14:37.372Z",
+    "contentHash": "3079693018c84bbe491115a1f2979af1"
+  }
+}

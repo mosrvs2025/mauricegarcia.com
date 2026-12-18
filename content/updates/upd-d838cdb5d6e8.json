@@ -1,0 +1,21 @@
+{
+  "id": "upd-d838cdb5d6e8",
+  "slug": "2026-12-17-ultimate-2-merged-pull-requests-2026-12-17-to-2026-12-17",
+  "title": "Ultimate+: 2 merged pull requests, 2026-12-17 to 2026-12-17",
+  "summary": "2 merged pull requests were completed between 2026-12-17 and 2026-12-17.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "2.67.0: road watch, driving card on the home screen, live dash cam view; 2.66.0: Drive mode and a dash cam",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-17T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-17",
+    "importedAt": "2026-12-18T02:14:37.372Z"
+  }
+}
