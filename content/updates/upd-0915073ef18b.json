@@ -1,0 +1,21 @@
+{
+  "id": "upd-0915073ef18b",
+  "slug": "2026-12-18-ultimate-8-merged-pull-requests-2026-12-18-to-2026-12-18",
+  "title": "Ultimate+: 8 merged pull requests, 2026-12-18 to 2026-12-18",
+  "summary": "8 merged pull requests were completed between 2026-12-18 and 2026-12-18.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "2.71.1: faster audio editor loading, live wave loader, readable text; Release build: one worker, longer timeout; 2.71.0: Audio editor; 2.70.1: Phone checkup accuracy (no self-reported ads, real AdMob only, Samsung…; 2.70.0: Road watch ignores your own car, Drive crash fix, Resume Drive,…",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-18T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-18",
+    "importedAt": "2026-12-19T05:01:32.424Z"
+  }
+}

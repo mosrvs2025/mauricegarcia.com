@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-18",
+  "eventAt": "2026-12-18T23:59:59.000Z",
+  "title": "Ultimate+: 8 merged pull requests, 2026-12-18 to 2026-12-18",
+  "summary": "8 merged pull requests were completed between 2026-12-18 and 2026-12-18.",
+  "changed": "2.71.1: faster audio editor loading, live wave loader, readable text; Release build: one worker, longer timeout; 2.71.0: Audio editor; 2.70.1: Phone checkup accuracy (no self-reported ads, real AdMob only, Samsung…; 2.70.0: Road watch ignores your own car, Drive crash fix, Resume Drive,…",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-19T05:01:32.424Z",
+    "contentHash": "d4bf074427a77245908535f6771d7fed"
+  }
+}
