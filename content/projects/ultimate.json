@@ -11,18 +11,18 @@
     "practical",
     "creative-tools"
   ],
-  "stateNote": "Current source version: Ultimate+ 2.26.0 (build 148). Signed APKs are published on the repository's Releases page. This page is written from the repository's README and docs, not from a build run for this site.",
+  "stateNote": "The version, date and APK buttons on this page are read from the newest GitHub release, including pre-releases. This site has not independently built or run the apps.",
   "problem": "Phone utilities tend to be a pile of separate apps, many of them full of ads and trackers. Ultimate+ keeps a growing set of tools for your own phone in one app, with no ads, no analytics and no accounts. The offline edition, Ultimate, has no internet permission at all, so it cannot send anything anywhere.",
   "audience": "Android users (Android 10 or newer) who want useful tools that stay on their own phone, and anyone curious what their phone already knows about them.",
   "contribution": "It is my project. One Kotlin codebase builds the all-in-one Ultimate+ (with SSH and network tools), the offline Ultimate, single-purpose editions (Studio, Squeeze, Video to Audio, Pluck, Traffic Inspector) and a Galaxy Watch / Wear OS app that installs from the phone.",
   "worksToday": [
-    "Create: Studio, an offline video editor (timeline, trim and split, speed, titles, music, H.264/AAC export), and Squeeze, which shrinks video with the phone's hardware encoders and a before-and-after player. Also video to audio, a recorder and a teleprompter.",
-    "Storage: a map of what fills the phone by kind, folder, file and app, plus Clean up for duplicates and similar shots.",
-    "Notification and clipboard history that keeps deleted messages, with Insights on which apps are signal and which are noise by how often you actually open them.",
-    "Rules: when something happens, do something and undo it afterwards, built by hand or from a plain sentence such as \u201csilence at night\u201d.",
-    "Terminal with phone commands, and (Ultimate+ only) an SSH client and server plus Octopus Mesh. In 2.26.0, Watch camera can make a live video and sound call between your devices, with a fallback to still pictures.",
-    "Footprint and Timeline: what the phone already knows about you (unlocks, app use, which apps can see location or microphone, data sent), and a searchable day-by-day timeline of what the app keeps.",
-    "Focus: a companion that checks which app is in front and nudges you when you drift from the task you named. Air control: your hand or face as a cursor in any app, from the camera.",
+    "Squeeze shrinks video with the phone's hardware encoders (HEVC when available), with Discord (10 MB) and Email (25 MB) size targets and an Original vs Squeezed player. Studio is the offline video editor.",
+    "You comes first by default. Home, the You card, Edge gestures, the orb and search can open Chakra directly. Declutter marks recovered space as an estimate.",
+    "Drive has a Flex view for tall screens, a dash cam, trip reports, and a private parked-car pin. Storage maps what fills the phone; Clean up finds duplicates and similar shots.",
+    "Notification and clipboard history that keeps deleted messages, with Insights on which apps you actually open. Rules can be built by hand or from a plain sentence.",
+    "Terminal with phone commands, and (Ultimate+ only) an SSH client and server plus Octopus Mesh, including Watch camera sharing between paired devices.",
+    "You, Patterns and Privacy: what the phone already knows about you, plus Health Connect steps, sleep and heart rate when you allow them.",
+    "Focus: a companion that checks which app is in front and nudges you when you drift. Air control: your hand or face as a cursor in any app, from the camera.",
     "A Galaxy Watch / Wear OS app (wrist gestures, heart rate, proximity) and Local AI, a small on-phone model that proposes an action for what you type, which you then tap."
   ],
   "limitations": [
@@ -31,14 +31,14 @@
     "Local AI is a small model that only proposes actions; you confirm each one.",
     "Ultimate+ and Traffic Inspector use the internet permission (SSH, sending files, network tools); only the offline Ultimate edition has none. The traffic relay has not been run against a real phone's VPN tunnel in the repository.",
     "Android 10 or newer, and meant for sideloading from GitHub Releases: listing every installed app needs a permission that Google Play restricts.",
-    "The 2.26.0 live video and sound path is covered by unit tests and release lint. The changelog says it has not yet been tried with two real devices (smoothness, delay, battery, heat, or connecting across networks)."
+    "The repository README says the apps have not been tested on a physical device in that repository. Drive notes also say some car features have not yet been tried in a car."
   ],
   "links": {
     "repo": "https://github.com/mosrvs2025/ultimate-android",
     "other": [
       {
-        "label": "Latest release (APKs)",
-        "url": "https://github.com/mosrvs2025/ultimate-android/releases/latest"
+        "label": "GitHub Releases (APKs)",
+        "url": "https://github.com/mosrvs2025/ultimate-android/releases"
       }
     ]
   },
@@ -119,39 +119,39 @@
     }
   ],
   "dates": {
-    "lastChange": "2026-11-15",
-    "lastChangeSource": "latest commit on main (merge of pull request #59)",
-    "reviewed": "2026-11-16"
+    "lastChange": "2026-12-19",
+    "lastChangeSource": "GitHub release v3.4.0 (page re-reads the newest release)",
+    "reviewed": "2026-12-20"
   },
   "evidence": [
     {
-      "label": "README and source (source version 2.26.0, build 148)",
+      "label": "README and source",
       "url": "https://github.com/mosrvs2025/ultimate-android",
       "kind": "source",
-      "verifiedAt": "2026-11-16"
+      "verifiedAt": "2026-12-20"
     },
     {
-      "label": "Current-state document: version, editions, known limits",
+      "label": "Current-state document: version 3.4.0, editions, known limits",
       "url": "https://github.com/mosrvs2025/ultimate-android/blob/main/docs/CURRENT_STATE.md",
       "kind": "source",
-      "verifiedAt": "2026-11-16"
+      "verifiedAt": "2026-12-20"
     },
     {
       "label": "Changelog, newest version first",
       "url": "https://github.com/mosrvs2025/ultimate-android/blob/main/CHANGELOG.md",
       "kind": "source",
-      "verifiedAt": "2026-11-16"
+      "verifiedAt": "2026-12-20"
     },
     {
-      "label": "Releases page (signed APKs)",
-      "url": "https://github.com/mosrvs2025/ultimate-android/releases/latest",
+      "label": "GitHub Releases (signed APKs, including pre-releases)",
+      "url": "https://github.com/mosrvs2025/ultimate-android/releases",
       "kind": "release"
     },
     {
       "label": "Screenshots folder in the repository",
       "url": "https://github.com/mosrvs2025/ultimate-android/tree/main/docs/screenshots",
       "kind": "screenshot",
-      "verifiedAt": "2026-11-16"
+      "verifiedAt": "2026-12-20"
     }
   ],
   "involve": {
@@ -205,6 +205,6 @@
         "why": "Each release lists the signing key's SHA-256 and a SHA256SUMS.txt. An update over an older build keeps your data only when both were signed by the project's key."
       }
     ],
-    "source": "the repository's README, docs/CURRENT_STATE.md and CHANGELOG.md (checked 2026-11-16, source version 2.26.0 build 148)."
+    "source": "the repository's README, docs/CURRENT_STATE.md, CHANGELOG.md and GitHub Releases (checked 2026-12-20; current published tag v3.4.0)."
   }
 }

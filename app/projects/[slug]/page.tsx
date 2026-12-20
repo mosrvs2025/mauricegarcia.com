@@ -2,13 +2,19 @@ import type { Metadata } from "next";
 import { Gallery } from "@/components/Gallery";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ProjectRelease } from "@/components/ProjectRelease";
 import { Proposed, StateTag, UpdateItem } from "@/components/ProjectParts";
+import { ReleaseBadge } from "@/components/ReleaseBadge";
+import { UltimateDownloads } from "@/components/UltimateDownloads";
+import { editionAsset } from "@/lib/github-releases";
 import { formatDate, projectBySlug, shownProjects, CHANNEL_LABELS, MATURITY_HELP, MATURITY_LABELS, THEME_LABELS, TRACK_LABELS, updatesForProject, postsForProject } from "@/lib/content/query";
 import { isListed, isProposed } from "@/lib/content/visibility";
+import { getLatestRelease, getUltimateRelease, githubRepoFromUrl } from "@/lib/github-releases";
 import { ldScript, projectLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 
 export const dynamicParams = false;
+export const revalidate = 900;
 export const generateStaticParams = () => shownProjects().map((p) => ({ slug: p.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -28,6 +34,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
   const updates = updatesForProject(p.id);
   const posts = postsForProject(p.id);
+  const ultimate = p.slug === "ultimate" ? await getUltimateRelease() : null;
+  const repo = githubRepoFromUrl(p.links.repo);
+  // Other public repos are checked only when a token is present, so an unauthenticated build still has quota for Ultimate.
+  const live = ultimate ?? (repo && process.env.GITHUB_TOKEN?.trim() ? await getLatestRelease(repo) : null);
+  const lastChange = live?.publishedAt?.slice(0, 10) ?? p.dates.lastChange;
+  const lastChangeSource = live ? `GitHub release ${live.tag}` : p.dates.lastChangeSource;
   return (
     <article className="studio-wrap j-article">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldScript(projectLd(p)) }} />
@@ -36,21 +48,30 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <h1 className="display">{p.title}</h1>
         <p className="lede">{p.tagline}</p>
         <div className="j-tags" style={{ marginTop: 18 }}><StateTag project={p} />{isProposed(p) && <Proposed />}</div>
+        {ultimate && <ReleaseBadge release={ultimate} />}
         {p.stateNote && <p className="j-muted" style={{ marginTop: 12, maxWidth: "40em" }}>{p.stateNote}</p>}
         <div className="j-actions">
+          {ultimate && editionAsset(ultimate, "squeeze") && <a className="btn btn-fill" href={editionAsset(ultimate, "squeeze")!.url} rel="noopener noreferrer" data-track="outbound_click" data-track-project="ultimate">Download Squeeze</a>}
+          {ultimate && editionAsset(ultimate, "ultimatePlus") && <a className="btn btn-ghost" href={editionAsset(ultimate, "ultimatePlus")!.url} rel="noopener noreferrer" data-track="outbound_click" data-track-project="ultimate">Download Ultimate+</a>}
           {p.links.demo && <a className="btn btn-fill" href={p.links.demo} rel="noopener noreferrer" data-track="demo_visit" data-track-project={p.slug}>{p.themes.includes("games") ? "▶ Play now" : p.links.other.find((l) => l.url === p.links.demo)?.label || "Live site"}</a>}
-          {p.links.repo && <a className="btn btn-ghost" href={p.links.repo} rel="noopener noreferrer" data-track="source_click" data-track-project={p.slug}>See the source</a>}
-          {p.links.other.filter((l) => l.url !== p.links.demo).map((l) => <a key={l.url} className="j-link j-arrow" href={l.url} rel="noopener noreferrer">{l.label}</a>)}
+          {p.links.repo && <a className={ultimate ? "j-link j-arrow" : "btn btn-ghost"} href={p.links.repo} rel="noopener noreferrer" data-track="source_click" data-track-project={p.slug}>See the source</a>}
+          {p.links.other.filter((l) => l.url !== p.links.demo).map((l) => {
+            const releaseLink = /\/releases(\/|$)/.test(l.url);
+            return <a key={l.url} className="j-link j-arrow" href={releaseLink && live ? live.url : l.url} rel="noopener noreferrer">{releaseLink && live ? `Release ${live.tag}` : l.label}</a>;
+          })}
           <Link className="j-link j-arrow" href="/connect" data-track="project_to_contact" data-track-project={p.slug}>Talk to me about this</Link>
         </div>
       </header>
+
+      {ultimate && <UltimateDownloads release={ultimate} />}
+      {!ultimate && live && <ProjectRelease release={live} />}
 
       <Gallery title={p.title} media={p.media} preview={p.preview} captured={p.preview?.capturedAt ? formatDate(p.preview.capturedAt) : p.media[0]?.capturedAt ? formatDate(p.media[0].capturedAt) : undefined} />
 
       <dl className="j-facts">
         <div><dt>Maturity</dt><dd>{MATURITY_LABELS[p.maturity]} <span className="j-muted">· {MATURITY_HELP[p.maturity]}</span></dd></div>
         <div><dt>Track</dt><dd><Link className="j-link" href={`/projects?track=${p.track}`}>{TRACK_LABELS[p.track].title}</Link></dd></div>
-        {p.dates.lastChange && <div><dt>Last change</dt><dd>{formatDate(p.dates.lastChange)}{p.dates.lastChangeSource ? <span className="j-muted"> · {p.dates.lastChangeSource}</span> : null}</dd></div>}
+        {lastChange && <div><dt>Last change</dt><dd>{formatDate(lastChange)}{lastChangeSource ? <span className="j-muted"> · {lastChangeSource}</span> : null}</dd></div>}
         <div><dt>Page last reviewed</dt><dd>{formatDate(p.dates.reviewed)}</dd></div>
         {p.openTo.length > 0 && <div><dt>Open to</dt><dd>{p.openTo.map((c) => CHANNEL_LABELS[c]).join(", ")} <span className="j-muted">· conversations, not offers or claims of traction</span></dd></div>}
         {p.ai.assisted === "yes" && <div><dt>Built with</dt><dd>AI coding assistants. {p.ai.note}</dd></div>}

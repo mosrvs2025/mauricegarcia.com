@@ -2,14 +2,14 @@
   "id": "now",
   "status": "published",
   "visibility": "public",
-  "focus": "Most recently I shipped a round of Ultron updates: a rich Discord UI, opt-in Live Ears transcription, self-serve voice consent and a new showcase site at ultron.mosrvs.com. Ultimate+ for Android is up to 2.61.0, and Seven Skies v1.4 is playable on phones at mosrvs.com/seven-skies/.",
+  "focus": "Ultimate Android 3.4.0 is the newest GitHub release, including the Squeeze compressor APK. Ultron's public site is ultron.mosrvs.com. Seven Skies v1.4 is playable on phones at mosrvs.com/seven-skies/.",
   "building": [
     {
       "text": "Ultron: /help is now an image-rich hub with branded cards and working buttons, Live Ears adds opt-in live transcription, and anyone can opt in or out of voice recording with /consent.",
       "projectId": "prj-ultron"
     },
     {
-      "text": "Ultimate+ 2.61.0: widgets, cards and a search bar on any home page, plus a page overview. Earlier December releases added edge gestures and the Sketch, Bubbles and Shelves home styles.",
+      "text": "Ultimate Android 3.4.0: the You tab comes first by default, Chakra opens from Home and search, and Declutter marks recovered space as an estimate. Squeeze, Studio, Pluck and the other editions ship on the same release.",
       "projectId": "prj-ultimate"
     },
     {
@@ -39,6 +39,6 @@
       "intent": "hello"
     }
   ],
-  "reviewedAt": "2026-12-14",
+  "reviewedAt": "2026-12-20",
   "reviewedBy": "pending"
 }

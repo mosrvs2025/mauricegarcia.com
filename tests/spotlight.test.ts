@@ -15,7 +15,8 @@ test("Ultimate+ is featured, honestly labelled, and its screenshots are real fil
   assert.equal(p.disclosure.basis, "public-source");
   assert.equal(p.repoVisibility, "public");
   assert.equal(p.links.repo, "https://github.com/mosrvs2025/ultimate-android");
-  assert.ok(p.links.other.some((l) => l.url === "https://github.com/mosrvs2025/ultimate-android/releases/latest"));
+  assert.ok(p.links.other.some((l) => l.url === "https://github.com/mosrvs2025/ultimate-android/releases"));
+  assert.ok(!p.links.other.some((l) => l.url.endsWith("/releases/latest")));
   // The nine screenshots the owner named, plus one 16:9 montage used on cards.
   for (const n of ["home", "storage", "footprint", "timeline", "focus", "rules", "hosts", "inbox-insights", "watch-history"]) {
     assert.ok(p.media.some((m) => m.src === `/projects/ultimate-${n}.webp`), `${n} screenshot missing from media`);
@@ -30,9 +31,11 @@ test("Ultimate+ is featured, honestly labelled, and its screenshots are real fil
 
 test("Ultimate+ copy sticks to what the repository says", () => {
   const text = JSON.stringify(ultimate());
-  assert.match(text, /2\.26\.0 \(build 148\)/);
+  assert.match(text, /newest GitHub release/i);
   assert.match(text, /no ads, no analytics and no accounts/i);
   assert.match(text, /no internet permission/i);
+  assert.doesNotMatch(text, /2\.26\.0/);
+  assert.doesNotMatch(text, /releases\/latest/);
   assert.doesNotMatch(text, /owner[- ]approved|testimonial|\d+\s*(downloads|users|installs)/i);
 });
 
@@ -40,6 +43,8 @@ test("home page features Ultimate+ without displacing the hero player or the gam
   const home = fs.readFileSync("app/page.tsx", "utf8");
   assert.match(home, /<ProjectSpotlight/);
   assert.match(home, /projectBySlug\("ultimate"\)/);
+  assert.match(home, /getUltimateRelease/);
+  assert.match(home, /export const revalidate = 900/);
   assert.match(home, /<HomeShowcase/);
   assert.match(home, /Play this site as a game/);
   // The spotlight is not repeated in the three "doors" below it.
