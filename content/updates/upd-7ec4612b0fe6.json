@@ -1,0 +1,21 @@
+{
+  "id": "upd-7ec4612b0fe6",
+  "slug": "2026-12-19-ultimate-11-merged-pull-requests-2026-12-19-to-2026-12-1",
+  "title": "Ultimate+: 11 merged pull requests, 2026-12-19 to 2026-12-19",
+  "summary": "11 merged pull requests were completed between 2026-12-19 and 2026-12-19.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "3.4.0: unified You tab, direct Chakra shortcuts, safer JSON saves; Drive · Flex dashboard, recorder recovery, trip XP and experimental Road Sketch; 3.3.0: Drive Flex dashboard, recorder recovery, trip XP, parking pin (Codex 132); 3.2.0: front camera belt check (experiment); Ultimate+ 3.1.0 · Blueprint analysis, simpler recording and Mesh",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-19T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-19",
+    "importedAt": "2026-12-20T01:52:30.120Z"
+  }
+}
