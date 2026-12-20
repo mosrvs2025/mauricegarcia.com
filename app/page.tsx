@@ -23,12 +23,16 @@ import { HeroWork } from "@/components/HeroWork";
 import { OpenToRoles } from "@/components/OpenToRoles";
 import { DepthDrift } from "@/components/DepthDrift";
 import { BuildLogStrip } from "@/components/BuildLogStrip";
+import { getUltimateRelease } from "@/lib/github-releases";
+
+export const revalidate = 900;
 
 // The animated grid is decorative: load it after the page is interactive so it never delays first paint.
 const HeroField = dynamic(() => import("@/components/HeroField").then((m) => m.HeroField));
 
-export default function HomePage() {
+export default async function HomePage() {
   const all = listedProjects();
+  const ultimateRelease = await getUltimateRelease();
   const now = shownNow();
   const updates = listedUpdates().slice(0, 3);
   const posts = listedPosts().slice(0, 2);
@@ -123,7 +127,8 @@ export default function HomePage() {
           number="01"
           eyebrow="Newest build"
           headline="Ultimate+: the toolkit for your own phone"
-          inside={["Video editor and shrinker", "Storage map", "Notification and clipboard history", "Rules automation", "Terminal", "SSH client and server", "Footprint privacy insights", "Focus companion", "Air control", "Galaxy Watch app", "Local AI"]}
+          release={ultimateRelease}
+          inside={["Squeeze video compressor", "You tab and Chakra shortcuts", "Drive Flex dash cam", "Declutter", "Storage map", "Notification history", "Rules automation", "Galaxy Watch app"]}
           privacyNote="No ads, no analytics, no accounts. The offline edition has no internet permission. Screens are rendered on a simulated phone with sample data."
           notes={<>
             <CaseAnnotation n={2} kind="decision" label="One interface, many tools" source="Ultimate+ case study (repository README and docs)">

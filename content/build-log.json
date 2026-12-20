@@ -1,5 +1,30 @@
 [
   {
+    "id": "ultimate-downloads-stay-in-sync-with-github-releases",
+    "date": "2026-12-20",
+    "project": "mauricegarcia.com",
+    "title": "Ultimate downloads stay in sync with GitHub Releases",
+    "summary": "The Ultimate project page and homepage card now read the newest GitHub release, including pre-releases such as v3.4.0, and link the Squeeze, Ultimate, Ultimate+ and companion APKs directly.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Ultimate project page",
+        "url": "https://www.mauricegarcia.com/projects/ultimate",
+        "kind": "live"
+      },
+      {
+        "label": "Release v3.4.0",
+        "url": "https://github.com/mosrvs2025/ultimate-android/releases/tag/v3.4.0",
+        "kind": "release"
+      }
+    ],
+    "tags": [
+      "site",
+      "android",
+      "release"
+    ]
+  },
+  {
     "id": "no-black-hole-curtain-on-link-clicks",
     "date": "2026-12-16",
     "project": "mauricegarcia.com",
