@@ -1,0 +1,26 @@
+{
+  "id": "upd-6e943a3cef1c",
+  "slug": "2026-12-22-ultimate-3-16-0",
+  "title": "Ultimate 3.16.0",
+  "summary": "d2143ab20357ef4678fe3e4f87197860b3e6121fc1342591993bf7b8086bfd7d",
+  "whyCare": "[Needs review] Say why this release matters to a visitor.",
+  "kind": "release",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-22T07:29:44.000Z",
+  "tags": [],
+  "evidence": [
+    {
+      "label": "The release",
+      "url": "https://github.com/mosrvs2025/ultimate-android/releases/tag/v3.16.0",
+      "kind": "release"
+    }
+  ],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "release:mosrvs2025_ultimate-android:492414173",
+    "importedAt": "2026-12-22T08:48:10.225Z"
+  }
+}
