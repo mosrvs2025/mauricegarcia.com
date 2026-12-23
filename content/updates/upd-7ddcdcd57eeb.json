@@ -1,0 +1,21 @@
+{
+  "id": "upd-7ddcdcd57eeb",
+  "slug": "2026-12-22-ultimate-8-merged-pull-requests-2026-12-22-to-2026-12-22",
+  "title": "Ultimate+: 8 merged pull requests, 2026-12-22 to 2026-12-22",
+  "summary": "8 merged pull requests were completed between 2026-12-22 and 2026-12-22.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "Blueprint Spectrum • Compare phone Wi-Fi and wrist motion across Mesh; Drive • Automatic GPS trips without video and one-tap return; Blueprint • Keep encrypted sessions and reopen their maps and timelines; 3.18.0: a dial and notes on home, the clock opens your calendar, and three…; 3.17.0: Wi-Fi you passed on a map, and a deeper report",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-22T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-22",
+    "importedAt": "2026-12-23T02:15:59.100Z"
+  }
+}
