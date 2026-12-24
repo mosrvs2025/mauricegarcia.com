@@ -15,7 +15,7 @@ const shortLabel = (caption?: string) => (caption ?? "").split(/[:.(]/)[0].trim(
  * sideways-scrolling strip (the images are portrait phone screens, so a 16:9 card would crop them). Everything
  * shown comes from the project's content file; nothing here is typed in separately except the short "what's inside" list.
  */
-export function ProjectSpotlight({ project: p, eyebrow, headline, inside, privacyNote, number, notes, release, stage }: {
+export function ProjectSpotlight({ project: p, eyebrow, headline, inside, privacyNote, number, notes, release, stage, film }: {
   project: Project; eyebrow: string; headline: string; inside: string[]; privacyNote: string;
   /** Case-file number ("01"): shown in the margin of the editorial identities. */
   number?: string;
@@ -25,12 +25,15 @@ export function ProjectSpotlight({ project: p, eyebrow, headline, inside, privac
   release?: LiveRelease;
   /** An interactive demo beside the copy. When there is one, the screenshots move to a full-width strip below. */
   stage?: ReactNode;
+  /** A playable film about the project, above the copy and screenshots. */
+  film?: ReactNode;
 }) {
   const shots = p.media.filter((m) => (m.height ?? 0) > (m.width ?? 1));
   const squeeze = release ? editionAsset(release, "squeeze") : undefined;
   const plus = release ? editionAsset(release, "ultimatePlus") : undefined;
   return (
     <section className="studio-wrap j-section us cf cf-spread" aria-labelledby="us-h">
+      {film && <Reveal>{film}</Reveal>}
       <Reveal>
         <div className={`us-grid${stage ? " us-staged" : ""}`}>
           <div className="us-copy">
