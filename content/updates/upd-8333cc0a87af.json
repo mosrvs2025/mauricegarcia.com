@@ -1,0 +1,21 @@
+{
+  "id": "upd-8333cc0a87af",
+  "slug": "2026-12-23-ultimate-9-merged-pull-requests-2026-12-23-to-2026-12-23",
+  "title": "Ultimate+: 9 merged pull requests, 2026-12-23 to 2026-12-23",
+  "summary": "9 merged pull requests were completed between 2026-12-23 and 2026-12-23.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "3.24.0: a helper with a face, check-ins and reminders; 3.23.0: talk to Ultimate; Drive walkthrough • recent trips, bump replay, shared Wi-Fi logs and compact…; 3.22.0: Drive walkthrough, Effects settings that work, big icons and one-tap…; 3.21.0: home effects, and room for your favourites",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-23T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-23",
+    "importedAt": "2026-12-24T02:33:34.512Z"
+  }
+}

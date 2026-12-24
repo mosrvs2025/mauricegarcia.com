@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-23",
+  "eventAt": "2026-12-23T23:59:59.000Z",
+  "title": "Ultimate+: 9 merged pull requests, 2026-12-23 to 2026-12-23",
+  "summary": "9 merged pull requests were completed between 2026-12-23 and 2026-12-23.",
+  "changed": "3.24.0: a helper with a face, check-ins and reminders; 3.23.0: talk to Ultimate; Drive walkthrough • recent trips, bump replay, shared Wi-Fi logs and compact…; 3.22.0: Drive walkthrough, Effects settings that work, big icons and one-tap…; 3.21.0: home effects, and room for your favourites",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-24T02:33:34.512Z",
+    "contentHash": "6adc31eb40755b8d1cee83c33247776c"
+  }
+}
