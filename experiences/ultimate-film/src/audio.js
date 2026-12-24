@@ -1,18 +1,19 @@
 import { Sound, degMidi } from '../../single-sun/src/audio.js';
 const hz = m => 440 * Math.pow(2, (m - 69) / 12);
 const CH = [{ b: 29, n: [53, 60, 63, 68] }, { b: 32, n: [51, 56, 60, 67] }, { b: 25, n: [53, 56, 60, 63] }, { b: 27, n: [51, 55, 58, 65] }];
+const CC = [{ b: 24, n: [55, 60, 64, 67] }, { b: 33, n: [52, 57, 60, 64] }, { b: 29, n: [53, 57, 60, 65] }, { b: 31, n: [55, 59, 62, 67] }];
 export const BPM = 112;
 // same live synth engine as Children of a Single Sun, a completely different band
 export class Beat extends Sound {
   constructor(c) { super(c); this.sc = 0; this.dl.delayTime.value = 60 / BPM * .75; this.padF.frequency.value = 900; }
   scene(n) { this.sc = n; this.step = 0; this.next = this.c.currentTime + .06; }
-  tick() { const t = this.c.currentTime, S = (p, v, k = .4) => p.setTargetAtTime(v, t, k), n = this.sc; S(this.padG.gain, [0, .30, .26, .55, .5, .42][n]); S(this.padF.frequency, [300, 900, 1100, 1700, 1000, 2400][n]); S(this.hum.gain, [.05, .015, .01, .02, .03, .01][n]); S(this.airG.gain, [.008, .006, .006, .02, .02, .01][n]); S(this.chG.gain, [0, 0, 0, .16, .12, .2][n]); if (this.next < t - .5) this.next = t + .05; while (this.next < t + .18) { this.play(this.step, this.next); this.next += 60 / BPM / 4; this.step++; } }
+  tick() { const t = this.c.currentTime, S = (p, v, k = .4) => p.setTargetAtTime(v, t, k), n = this.sc; S(this.padG.gain, [0, .30, .26, .55, .5, .42, .34][n]); S(this.padF.frequency, [300, 900, 1100, 1700, 1000, 2400, 800][n]); S(this.hum.gain, [.05, .015, .01, .02, .03, .01, 0][n]); S(this.airG.gain, [.008, .006, .006, .02, .02, .01, .006][n]); S(this.chG.gain, [0, 0, 0, .16, .12, .2, 0][n]); if (this.next < t - .5) this.next = t + .05; while (this.next < t + .18) { this.play(this.step, this.next); this.next += 60 / BPM / 4; this.step++; } }
   play(s, t) {
-    const n = this.sc, x = 60 / BPM / 4, b = s % 16, ci = Math.floor(s / 16) % 4, C = CH[ci], ev = (k, v = 1) => this.events.push({ t, k, v }); if (n === 0) return;
+    const n = this.sc, x = 60 / BPM / 4, b = s % 16, ci = Math.floor(s / 16) % 4, C = (n === 6 ? CC : CH)[ci], ev = (k, v = 1) => this.events.push({ t, k, v }); if (n === 0) return;
     if (b === 0) { this.world = n >= 3 ? 3 : 1; this.level = .5; this.chord2(C, t, x * 16); }
     const sw = s % 2 ? x * .16 : 0, T = t + sw; const full = n === 2 || n === 5 || n === 1 && s >= 16 || n === 4;
     if (full) { if (n === 4 ? [0, 8].includes(b) : [0, 4, 8, 12].includes(b)) this.kick(t, .9); if (b === 4 || b === 12) this.clap(t, .5); if (s % 2 === 0 || n === 5) this.hit(T, b % 4 === 2 ? .10 : .025, 8500, b % 4 === 2 ? .055 : .025, .3, .04); if (b === 7 || b === 15 && ci % 2) this.hit(T, .03, 3200, .05, -.4, .2); }
-    if (n === 3 && (b === 0 || b === 8)) this.kick(t, .45);
+    if ((n === 3 || n === 6) && (b === 0 || b === 8)) this.kick(t, .45); if (n === 6) { if (b === 4 || b === 12) this.hit(t, .05, 2200, .10, .2, .2); if (b === 0) this.sub(C.b + 12, t, x * 14, .28); return; }
     const bl = { 0: 0, 3: 12, 6: 0, 7: 12, 10: 7, 11: 12, 14: 10 }; if (n !== 3 && bl[b] !== undefined && (full || n === 1)) this.bass(C.b + 12 + bl[b], T, x * (b === 0 ? 2.4 : 1.1), .55); if (n === 3 && b === 0) this.sub(C.b, t, x * 15, .3);
     if (n >= 1 && (n !== 3 ? [2, 5, 8, 13].includes(b) : s % 2 === 0)) this.pluck(C.n[(s * 5 + ci) % 4] + (n === 3 ? 24 : 12), T, n === 3 ? .13 : .22, Math.sin(s) * .7, n === 3 ? .1 : .4);
     const mel = [[4, 0], [5, 3], [7, 6], [9, 8], [7, 12], [5, 16], [4, 19], [2, 22], [4, 24], [7, 28]]; if (n === 5 || n === 2 && Math.floor(s / 64) % 2) mel.filter(m => m[1] * 2 === s % 64).forEach(m => { this.lead(degMidi(m[0]), T, x * 4, .55); ev('lead'); });

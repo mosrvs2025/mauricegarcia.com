@@ -1,6 +1,6 @@
 import { COMMON, SKYF } from '../../single-sun/src/glsl.js';
 import { VIN } from '../../single-sun/src/core.js';
-const ST = COMMON + SKYF + `uniform float uDay,uKick,uMir,uLit;uniform vec3 uTA,uTB;uniform vec4 uGlow;
+export const ST = COMMON + SKYF + `uniform float uDay,uKick,uMir,uLit;uniform vec3 uTA,uTB;uniform vec4 uGlow;
 float bx(vec2 p,vec2 b,float s){vec2 d=abs(p)-b;return smoothstep(s,-s,max(d.x,d.y));}
 // a dark photo studio: two tall strip lights, one overhead softbox
 vec3 studio(vec3 d){vec3 c=vec3(.006,.008,.014)+mix(vec3(.010,.014,.026),vec3(.0),smoothstep(-.2,.9,d.y));
@@ -13,7 +13,7 @@ vec3 bgc(vec3 d){vec3 dd=vec3(d.x,abs(d.y),d.z);float r=length(dd.xy/max(-dd.z,.
 `;
 export const BG = ST + `in vec2 vUv;out vec4 o;void main(){vec3 d=rayDir(vUv);d.y*=uMir;o=vec4(bgc(d),900.);}`;
 // ---- device slab: aA = part(0 edge,1 front,2 back), uv, _
-const XF = `uniform mat3 uPM;uniform vec4 uPP;uniform vec4 uDim;vec3 W(vec3 p){return uPM*p*uPP.w+uPP.xyz;}\n`;
+export const XF = `uniform mat3 uPM;uniform vec4 uPP;uniform vec4 uDim;vec3 W(vec3 p){return uPM*p*uPP.w+uPP.xyz;}\n`;
 export const PHV = ST + XF + VIN + `out vec3 vP,vN;out vec4 vA;void main(){vP=W(aP);vN=uPM*aN;vA=aA;gl_Position=uVP*vec4(vP*vec3(1.,uMir,1.),1.);}`;
 export const BOLT = `
 float sdr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
@@ -77,10 +77,10 @@ void main(){vec3 rd=rayDir(vUv),ro=uCam;ro.y*=uMir;rd.y*=uMir;float R=uAl.w*2.3;
   c=mix(c,ink,pl);c+=al*exp(-pow((rr-.86)*15.,2.))*1.1*smoothstep(0.,.3,fz);}
  c+=vec3(.35,.8,1.)*uEy.w*(fr*2.5+.25);o=vec4(min(c,vec3(40.)),length(p-uCam*vec3(1.,uMir,1.)));gl_FragDepth=depthOf(t*dot(rd,uF*vec3(1.,uMir,1.)));}`;
 export const FLV = ST + `out vec3 vP;void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vP=vec3(uCam.x+q.x*700.,0.,q.y*400.-390.);gl_Position=uVP*vec4(vP,1.);}`;
-export const FLF = ST + `in vec3 vP;uniform sampler2D uRf;uniform vec2 uSc;out vec4 o;void main(){vec3 v=vP-uCam;float D=length(v);v/=D;vec2 q=vP.xz;vec4 W=waveAt(q);float e=.03;vec2 n=vec2(waveAt(q+vec2(e,0.)).x-waveAt(q-vec2(e,0.)).x,waveAt(q+vec2(0.,e)).x-waveAt(q-vec2(0.,e)).x)*.9;vec2 u=gl_FragCoord.xy*uSc;float rg=.006+.010*textureLod(uN2,q*.3,0.).x;vec3 c=vec3(0.);float j=h12(gl_FragCoord.xy+fract(uTime)*61.)*6.28;for(int i=0;i<9;i++){float a=float(i)*2.4+j,r=sqrt((float(i)+.5)/9.)*rg;c+=max(texture(uRf,clamp(u+vec2(cos(a)*.6,sin(a)*1.8)*r-n,.002,.998)).rgb,0.);}c/=9.;
+export const FLF = ST + `in vec3 vP;uniform sampler2D uRf;uniform vec2 uSc;uniform float uClip;out vec4 o;void main(){if(vP.z<uClip)discard;vec3 v=vP-uCam;float D=length(v);v/=D;vec2 q=vP.xz;vec4 W=waveAt(q);float e=.03;vec2 n=vec2(waveAt(q+vec2(e,0.)).x-waveAt(q-vec2(e,0.)).x,waveAt(q+vec2(0.,e)).x-waveAt(q-vec2(0.,e)).x)*.9;vec2 u=gl_FragCoord.xy*uSc;float rg=.006+.010*textureLod(uN2,q*.3,0.).x;vec3 c=vec3(0.);float j=h12(gl_FragCoord.xy+fract(uTime)*61.)*6.28;for(int i=0;i<9;i++){float a=float(i)*2.4+j,r=sqrt((float(i)+.5)/9.)*rg;c+=max(texture(uRf,clamp(u+vec2(cos(a)*.6,sin(a)*1.8)*r-n,.002,.998)).rgb,0.);}c/=9.;
  float f=.10+.90*pow(1.-sat(-v.y),3.2);c*=f*mix(.85,1.,uDay);vec4 Dy=dyeAt(q);c+=Dy.rgb*(.02+abs(W.y)*9.+W.x*W.x*3.);vec3 d=v;d.y=.004;float fg=1.-exp(-max(0.,D-6.)*.045);c=mix(c,bgc(d),fg);o=vec4(min(c,vec3(40.)),D);}`;
 export const PAV = COMMON + `uniform sampler2D uP,uQ2;uniform float uPH,uMir;out vec4 vC;void main(){ivec2 i=ivec2(gl_VertexID&31,gl_VertexID>>5);vec4 p=texelFetch(uP,i,0);vC=texelFetch(uQ2,i,0);gl_Position=uVP*vec4(p.xyz*vec3(1.,uMir,1.),1.);if(vC.w<=0.)gl_Position=vec4(2.,2.,2.,1.);float s=p.w*uPH/(uTan.y*max(gl_Position.w,.05));gl_PointSize=clamp(s,1.5,90.);vC.rgb*=min(1.,s*s*.4);}`;
 export const PAF = `in vec4 vC;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;o=vec4(vC.rgb*(exp(-r*9.)*2.+exp(-r*2.5)*.25)*vC.w,0.);}`;
 // beams of light between devices
 export const LKV = ST + `uniform vec3 uLA,uLB;out float vS,vT;void main(){float t=float(gl_VertexID>>1)/40.;float s=float(gl_VertexID&1)*2.-1.;vec3 m=mix(uLA,uLB,.5)+vec3(0.,.5+.25*length(uLB-uLA)*.5,.3);vec3 p=mix(mix(uLA,m,t),mix(m,uLB,t),t);vec3 d=mix(m-uLA,uLB-m,t);vec3 r=normalize(cross(d,p-uCam));p+=r*s*.035;vS=s;vT=t;gl_Position=uVP*vec4(p*vec3(1.,uMir,1.),1.);}`;
-export const LKF = ST + `in float vS,vT;uniform float uLO,uLP;out vec4 o;void main(){float w=exp(-vS*vS*9.)*.9+exp(-vS*vS*2.)*.12;float p=pow(.5+.5*sin(vT*22.-uTime*7.),8.)*.8+.12+3.*exp(-pow((vT-uLP)*14.,2.));o=vec4(mix(vec3(.18,.85,.95),vec3(.52,.40,1.),vT)*w*p*uLO*smoothstep(0.,.06,vT)*smoothstep(1.,.94,vT),0.);}`;
+export const LKF = ST + `in float vS,vT;uniform float uLO,uLP;uniform vec4 uLC;out vec4 o;void main(){float w=exp(-vS*vS*9.)*.9+exp(-vS*vS*2.)*.12;float p=pow(.5+.5*sin(vT*22.-uTime*7.),8.)*.8+.12+3.*exp(-pow((vT-uLP)*14.,2.));o=vec4(mix(mix(vec3(.18,.85,.95),vec3(.52,.40,1.),vT),uLC.rgb,uLC.a)*w*p*uLO*smoothstep(0.,.06,vT)*smoothstep(1.,.94,vT),0.);}`;

@@ -16,9 +16,9 @@ export function UltimateFilm() {
       </figure>
       <div className="cf-copy">
         <p className="eyebrow">Ultimate+ · Playable film</p>
-        <h2 className="display">Plug it in. Throw Alfie. Burn an app.</h2>
-        <p className="lede">It plays by itself, and you can grab anything at any moment.</p>
-        <p className="us-note">Built with Claude Opus 5.6. The app screens are the app&apos;s own, with sample data. The 3D scenes around them are made for the film.</p>
+        <h2 className="display">Throw Alfie. Ride with the dash cam. Squeeze a video.</h2>
+        <p className="lede">Ten scenes and all 54 tools. It plays by itself, and you can grab anything at any moment.</p>
+        <p className="us-note">Built with Claude Opus 5.6. The app screens are the app&apos;s own, with sample data. The 3D scenes, and the dash cam&apos;s live view, are made for the film.</p>
         <div className="j-actions" data-float-clear>
           <a className="btn btn-fill j-shine" href="/ultimate" data-verb="Try it" data-track="demo_visit" data-track-project="ultimate" data-vercel-event="ultimate_film_open">Play the film <span aria-hidden="true">→</span></a>
         </div>
