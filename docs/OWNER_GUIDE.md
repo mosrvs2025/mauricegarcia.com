@@ -22,7 +22,7 @@ The site presents you as an Experience Engineer, creative technologist and indep
 
 **Permission for private work.** A project backed by a private repository is shown only if its file has `disclosure.basis: "owner-documented"`, a `documentedAt` date and a note saying where the permission is recorded. Otherwise keep `status: "draft"`.
 
-**Pricing.** Everything is a custom quote. Commercial directions a project is open to (`openTo`: custom development, subscription, licensing, education, partnership) are conversation topics, never claims of traction.
+**Pricing.** Everything is a custom quote, agreed in conversation; the site itself shows no prices. Commercial directions a project is open to (`openTo`: custom development, subscription, licensing, education, partnership) are conversation topics, never claims of traction.
 
 **Demo links.** `npm run demos:check` verifies every demo answers; `npm run demos:check -- --browser` also opens each in a real browser and catches pages that load but whose data fails. A weekly workflow runs the quick check.
 

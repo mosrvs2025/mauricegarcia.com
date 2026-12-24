@@ -22,7 +22,7 @@ export function contactEmails(inquiry: Inquiry, now = new Date()) {
   };
   // The confirmation goes to an address the visitor typed and nobody has verified. So it never repeats anything
   // they wrote (name or message): otherwise the form could be used to make this domain send arbitrary text to a stranger.
-  const confirmation = `Thanks for reaching out! Your message made it to my inbox. I'll read it and get back to you when I can.\n\nIf there's anything you'd like to add, just reply to this email.\n\n— Mo\nMaurice Moe`;
+  const confirmation = `Thanks for reaching out! Your message made it to my inbox. I'll read it and get back to you when I can.\n\nIf there's anything you'd like to add, just reply to this email.\n\n— Moe\nMaurice Moe`;
   const notYou = "If you didn't send a message through mauricegarcia.com, you can ignore this email.";
   const visitor = {
     subject: "Thanks for reaching out — Maurice Moe",

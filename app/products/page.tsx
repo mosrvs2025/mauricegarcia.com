@@ -90,7 +90,6 @@ export default async function ProductsPage() {
               author: { "@id": abs("/#person") },
               url: demo ?? abs("/products"),
               ...(demo ? { potentialAction: { "@type": "UseAction", target: demo } } : {}),
-              offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
               creativeWorkStatus: "Released",
             }),
           }}
@@ -99,8 +98,8 @@ export default async function ProductsPage() {
 
       <header className="j-page-head">
         <p className="eyebrow">Products</p>
-        <h1 className="display">Fraud-prevention tools you can try today</h1>
-        <p className="lede">After <strong>over a decade in fraud prevention at Galileo</strong>, I&apos;m turning that judgment into software you can open and test. These demos use synthetic data, so you can see how a rule, a lead, a dispute, or a refund looks under pressure without touching a live book of business.</p>
+        <h1 className="display">Fraud tools you can try right now</h1>
+        <p className="lede"><strong>Over a decade in fraud prevention at Galileo</strong>, turned into software you can open and test. The demos run on synthetic data, so poke at anything.</p>
         <p className="j-actions">
           <Link className="btn btn-fill j-shine" href="/connect">Talk about a tool</Link>
           <Link className="j-link j-arrow" href="/projects">See the rest of the work</Link>
@@ -112,7 +111,7 @@ export default async function ProductsPage() {
           <div className="j-head">
             <div>
               <p className="eyebrow">Live demos</p>
-              <h2 className="display" id="live-h">{liveLabProducts.length} tools, ready to click through</h2>
+              <h2 className="display" id="live-h">{liveLabProducts.length} tools. Click through any of them.</h2>
             </div>
           </div>
         </Reveal>

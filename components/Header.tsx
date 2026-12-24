@@ -7,7 +7,7 @@ import { ContactActions } from "./ContactActions";
 import { InstagramPortrait } from "./InstagramPortrait";
 import { SkinPicker, SkinRuntime } from "./SkinPicker";
 
-type Icon = "projects" | "products" | "learn" | "updates" | "buildlog" | "writing" | "about" | "work" | "hello";
+type Icon = "projects" | "products" | "learn" | "updates" | "buildlog" | "writing" | "about" | "work";
 const links: { href: string; label: string; icon: Icon }[] = [
   { href: "/projects", label: "Projects", icon: "projects" },
   { href: "/products", label: "Products", icon: "products" },
@@ -16,7 +16,6 @@ const links: { href: string; label: string; icon: Icon }[] = [
   { href: "/build-log", label: "Build log", icon: "buildlog" },
   { href: "/writing", label: "Writing", icon: "writing" },
   { href: "/about", label: "About", icon: "about" },
-  { href: "/services", label: "Work with me", icon: "work" },
 ];
 
 const PATHS: Record<Icon, string> = {
@@ -28,7 +27,6 @@ const PATHS: Record<Icon, string> = {
   writing: "M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4",
   about: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5",
   work: "M3.5 8h17v11h-17z M9 8V5.5h6V8 M3.5 13h17",
-  hello: "M4 5h16v11H9l-5 4z",
 };
 /** Line icons for the SOFTWORKS instrument rail. Decorative: every control also has its visible text label. */
 const NavIcon = ({ name }: { name: Icon }) => (
@@ -38,7 +36,7 @@ const NavIcon = ({ name }: { name: Icon }) => (
 /**
  * One navigation tree for every skin. The identities give it different geometry in CSS (app/identities.css):
  * SOFTWORKS a docked vertical instrument rail, MERCURY a floating chrome capsule with a liquid indicator,
- * PARALLAX a slim floating glass rail. Contact is always in reach: "Say hello" opens /connect, and the Email/Copy
+ * PARALLAX a slim floating glass rail. Contact is always in reach: "Work with me" opens /connect, and the Email/Copy
  * shortcuts sit beside it on wide screens (phones get the bottom rail instead).
  */
 export function Header() {
@@ -95,7 +93,7 @@ export function Header() {
         </nav>
         <div className="skin-desktop"><SkinPicker /></div>
         <div className="nav-contact">
-          <Link href="/connect" className="nav-cta j-pressable" aria-current={current("/connect")}><NavIcon name="hello" /><span className="nav-label">Say hello</span></Link>
+          <Link href="/connect" className="nav-cta j-pressable" aria-current={current("/connect")}><NavIcon name="work" /><span className="nav-label">Work with me</span></Link>
           <ContactActions variant="nav" />
         </div>
         <button ref={toggle} type="button" aria-expanded={open} aria-controls="mobile-menu" className="menu-toggle j-pressable" onClick={() => setOpen(!open)}>
@@ -104,7 +102,7 @@ export function Header() {
       </div>
       {open && (
         <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile">
-          {[...links, { href: "/connect", label: "Say hello" }].map((l) => (
+          {[...links, { href: "/connect", label: "Work with me" }].map((l) => (
             <Link href={l.href} key={l.href} aria-current={current(l.href)}>{l.label}<span aria-hidden="true">→</span></Link>
           ))}
           <SkinPicker mobile />

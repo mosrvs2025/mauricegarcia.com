@@ -22,7 +22,7 @@ These are the owner's standing decisions. Do not change them without the owner s
 
 - **Never push to main.** Work on a branch and open a PR. Do not merge or deploy until the owner has reviewed it. Never force-push.
 - **Identity:** Maurice Garcia is an Experience Engineer, creative technologist and independent builder. Do not describe him as a web developer, freelancer or agency.
-- **Pricing:** custom quote only. Do not invent fixed prices, packages, discounts or promises.
+- **Pricing:** custom quote only, agreed privately and never mentioned on the site: no amounts, rates, tiers, retainers or "custom quote" labels in copy, images or PDFs. Do not invent fixed prices, packages, discounts or promises.
 - **Trust:** never call a private repository or client project "owner approved" unless `disclosure.basis` is `owner-documented` with a `documentedAt` date. Never invent testimonials, revenue, customer counts or metrics. Every project states its maturity honestly: production, beta, prototype or concept.
 - **Privacy:** private source and client details stay out of the repo, including names in filenames, comments and tests. `npm run guard:names` enforces this from salted hashes; add a name with `npx tsx scripts/guard-private-names.ts --add <name>`.
 - **Secrets:** never commit tokens or keys, and never expose one to the browser. `npm run guard:secrets` scans tracked files.

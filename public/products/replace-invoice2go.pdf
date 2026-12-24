@@ -267,7 +267,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 1246 >>
+<< /Length 1242 >>
 stream
 BT
 /F1 11 Tf
@@ -321,9 +321,9 @@ T*
 /F1 11 Tf
 (Ask to see a live ops app, not a deck. Ask who answers when an invoice number is) Tj
 T*
-(wrong. Ask for source code in your git. Prices on mauricegarcia.com are published) Tj
+(wrong. Ask for source code in your git. Get the scope in writing before work starts.) Tj
 T*
-(starting numbers so you are not guessing.) Tj
+(Questions: hello@mauricegarcia.com) Tj
 T*
 ET
 endstream
@@ -332,7 +332,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 1120 >>
+<< /Length 1122 >>
 stream
 BT
 /F1 11 Tf
@@ -345,8 +345,6 @@ T*
 T*
 T*
 /F1 11 Tf
-(Questions: hello@mauricegarcia.com) Tj
-T*
 ( ) Tj
 T*
 T*
@@ -387,6 +385,11 @@ T*
 T*
 ( ) Tj
 T*
+T*
+/F1 13 Tf
+(Change orders) Tj
+T*
+/F1 11 Tf
 ET
 endstream
 endobj
@@ -394,7 +397,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1082 >>
+<< /Length 1097 >>
 stream
 BT
 /F1 11 Tf
@@ -405,11 +408,6 @@ T*
 /F1 9 Tf
 (mauricegarcia.com  page 7 / 9) Tj
 T*
-T*
-/F1 11 Tf
-T*
-/F1 13 Tf
-(Change orders) Tj
 T*
 /F1 11 Tf
 (A change order is a new estimate line tied to the same job, not a text that) Tj
@@ -455,6 +453,8 @@ T*
 /F1 11 Tf
 (Delete the unused columns you added in week one.) Tj
 T*
+(Archive jobs that are paid and older than a season.) Tj
+T*
 ET
 endstream
 endobj
@@ -462,7 +462,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 970 >>
+<< /Length 966 >>
 stream
 BT
 /F1 11 Tf
@@ -475,8 +475,6 @@ T*
 T*
 T*
 /F1 11 Tf
-(Archive jobs that are paid and older than a season.) Tj
-T*
 (Export a CSV and put it somewhere that is not only the laptop.) Tj
 T*
 ( ) Tj
@@ -523,6 +521,8 @@ T*
 (A note on Invoice2Go data quality) Tj
 T*
 /F1 11 Tf
+(You will find jobs billed to a first name only.) Tj
+T*
 ET
 endstream
 endobj
@@ -530,7 +530,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 540 >>
+<< /Length 484 >>
 stream
 BT
 /F1 11 Tf
@@ -543,8 +543,6 @@ T*
 T*
 T*
 /F1 11 Tf
-(You will find jobs billed to a first name only.) Tj
-T*
 (You will find the same phone on three customers.) Tj
 T*
 (Fix the ones with open balances first. History can stay messy.) Tj
@@ -581,17 +579,17 @@ xref
 0000004433 00000 n 
 0000005740 00000 n 
 0000005868 00000 n 
-0000007166 00000 n 
-0000007294 00000 n 
-0000008466 00000 n 
-0000008594 00000 n 
-0000009728 00000 n 
-0000009856 00000 n 
-0000010877 00000 n 
-0000011005 00000 n 
-0000011596 00000 n 
+0000007162 00000 n 
+0000007290 00000 n 
+0000008464 00000 n 
+0000008592 00000 n 
+0000009741 00000 n 
+0000009869 00000 n 
+0000010886 00000 n 
+0000011014 00000 n 
+0000011549 00000 n 
 trailer
 << /Size 22 /Root 1 0 R >>
 startxref
-11724
+11677
 %%EOF

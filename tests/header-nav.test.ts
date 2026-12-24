@@ -17,15 +17,17 @@ function mediaBlock(css: string, query: string): string {
   throw new Error("unbalanced");
 }
 
-test("header: every nav item is still there, with the mobile menu and Say hello", () => {
+test("header: every nav item is still there, with the mobile menu, and Work with me goes straight to the form", () => {
   const h = read("components/Header.tsx");
   for (const label of ["Projects", "Products", "Learn", "Updates", "Build log", "Writing", "About", "Work with me"]) assert.ok(h.includes(`label: "${label}"`), label);
-  assert.match(h, /Say hello/);
+  assert.match(h, /<Link href="\/connect" className="nav-cta[^>]*>.*Work with me/, "the header call to action opens the contact form");
+  assert.match(h, /\{ href: "\/connect", label: "Work with me" \}/, "so does the mobile menu");
+  assert.match(read("components/Footer.tsx"), /href="\/services"/, "the longer page stays reachable");
   assert.match(h, /className="menu-toggle/);
   assert.match(h, /id="mobile-menu"/);
 });
 
-test("header: from 1100px up no nav link or Say hello label wraps, in every identity including the SOFTWORKS rail", () => {
+test("header: from 1100px up no nav link or Work with me label wraps, in every identity including the SOFTWORKS rail", () => {
   const css = read("app/identities.css");
   const block = mediaBlock(css, "(min-width:1100px)");
   assert.match(block, /\.desktop-nav a, \.nav-cta \{ white-space:nowrap; \}/);

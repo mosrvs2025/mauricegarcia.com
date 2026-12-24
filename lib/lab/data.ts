@@ -13,7 +13,7 @@ export function labData(): LabData {
   return {
     name: site.name,
     headline: ["I build", "useful tools,", "playful worlds,", "and experiments", "worth trying."],
-    intro: "This is where I keep what I make and how it's going. Try the things, read the notes, and tell me what you think.",
+    intro: "Everything I make lives here. Try it, break it, tell me what you think.",
     projects: featuredProjects().map(toP),
     updates: listedUpdates().slice(0, 3).map((u) => ({ slug: u.slug, title: u.title, summary: u.summary, date: formatDate(u.eventAt), project: projectById(u.projectId)?.title })),
     stats: { all: all.length, playable: all.filter((p) => p.links.demo).length, games: all.filter((p) => p.themes.includes("games")).length },

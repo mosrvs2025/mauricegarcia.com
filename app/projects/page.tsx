@@ -19,8 +19,8 @@ export default function ProjectsPage() {
     <div className="studio-wrap">
       <header className="j-page-head">
         <p className="eyebrow">Projects</p>
-        <h1 className="display">Practical products and ambitious experiments</h1>
-        <p className="lede">Three tracks: <strong>products</strong> with a clear user and a business case, <strong>experiences</strong> built to be played, and <strong>labs</strong> that test what&apos;s possible. Every project says honestly how finished it is.</p>
+        <h1 className="display">Useful tools. Strange worlds.</h1>
+        <p className="lede"><strong>Products</strong> solve something. <strong>Experiences</strong> are built to be played. <strong>Labs</strong> find out what&apos;s possible. Each one is labelled with how finished it really is.</p>
         <p className="j-actions"><Link className="btn btn-fill j-shine" href="/products">Try the live product demos</Link> <Link className="j-link j-arrow" href="/build-log">Follow the build log</Link></p>
         <dl className="j-legend" aria-label="What the maturity labels mean">
           {Object.entries(MATURITY_LABELS).map(([id, label]) => <div key={id}><dt><span className="j-tag state">{label}</span></dt><dd>{MATURITY_HELP[id]}</dd></div>)}
@@ -29,7 +29,7 @@ export default function ProjectsPage() {
       {featured.length > 0 && (
         <section className="j-section" style={{ paddingTop: 24 }} aria-labelledby="feat-h">
           <div className="j-head"><div><p className="eyebrow">Start here</p><h2 className="display" id="feat-h">The work I&apos;d show first</h2></div></div>
-          <p className="j-muted j-hint">Chosen by judgment, not by commit counts: how sophisticated and original it is, whether it really works, its business value, how well it&apos;s presented, and any verified real-world use. Cards with a ▶ Preview badge play a few seconds from the live site when you hover, focus or scroll to them.</p>
+          <p className="j-muted j-hint">Picked by hand. Cards with a ▶ Preview badge play a few seconds from the live site when you hover, focus or scroll to them.</p>
           <FeaturedGrid projects={featured} headingId="feat-h" />
         </section>
       )}

@@ -82,13 +82,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div><dt>Track</dt><dd><Link className="j-link" href={`/projects?track=${p.track}`}>{TRACK_LABELS[p.track].title}</Link></dd></div>
         {lastChange && <div><dt>Last change</dt><dd>{formatDate(lastChange)}{lastChangeSource ? <span className="j-muted"> · {lastChangeSource}</span> : null}</dd></div>}
         <div><dt>Page last reviewed</dt><dd>{formatDate(p.dates.reviewed)}</dd></div>
-        {p.openTo.length > 0 && <div><dt>Open to</dt><dd>{p.openTo.map((c) => CHANNEL_LABELS[c]).join(", ")} <span className="j-muted">· conversations, not offers or claims of traction</span></dd></div>}
+        {p.openTo.length > 0 && <div><dt>Open to</dt><dd>{p.openTo.map((c) => CHANNEL_LABELS[c]).join(", ")} <span className="j-muted">· conversations, not claims of traction</span></dd></div>}
         {p.ai.assisted === "yes" && <div><dt>Built with</dt><dd>AI coding assistants. {p.ai.note}</dd></div>}
       </dl>
 
-      <section className="j-block"><h2>The problem or experience</h2><p>{p.problem}</p></section>
+      <section className="j-block"><h2>Why it exists</h2><p>{p.problem}</p></section>
       <section className="j-block"><h2>Who it's for</h2><p>{p.audience}</p></section>
-      <section className="j-block"><h2>My contribution</h2><div><p>{p.contribution}</p>{p.upstream && <p style={{ marginTop: 12 }}><strong>Upstream work:</strong> built on <a className="j-link" href={p.upstream.url} rel="noopener noreferrer">{p.upstream.name}</a>{p.upstream.license ? ` (${p.upstream.license})` : ""}. {p.upstream.note}</p>}</div></section>
+      <section className="j-block"><h2>What I did</h2><div><p>{p.contribution}</p>{p.upstream && <p style={{ marginTop: 12 }}><strong>Upstream work:</strong> built on <a className="j-link" href={p.upstream.url} rel="noopener noreferrer">{p.upstream.name}</a>{p.upstream.license ? ` (${p.upstream.license})` : ""}. {p.upstream.note}</p>}</div></section>
       {p.worksToday.length > 0 && <section className="j-block"><h2>What works today</h2><ul>{p.worksToday.map((w) => <li key={w}>{w}</li>)}</ul></section>}
       {p.caseStudy && (
         <section className="j-callout j-case" aria-labelledby="case-h">
@@ -112,7 +112,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <section className="j-block"><h2>About this page</h2><p className="j-muted">{p.disclosure.note}{p.disclosure.documentedAt ? ` Documented ${formatDate(p.disclosure.documentedAt)}.` : ""}</p></section>
 
       <section className="j-callout" style={{ marginTop: 40 }} aria-labelledby="involve">
-        <h2 className="display" id="involve">How you can get involved</h2>
+        <h2 className="display" id="involve">Get involved</h2>
         <p className="j-muted" style={{ marginBottom: 12 }}>{p.involve.headline}</p>
         <ul>{p.involve.asks.map((a) => <li key={a}>{a}</li>)}</ul>
         <Link className="btn btn-fill" href="/connect" data-track="project_to_contact" data-track-project={p.slug}>Write to me about {p.title}</Link>

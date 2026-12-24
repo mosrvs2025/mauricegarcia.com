@@ -5,18 +5,17 @@ import { services } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "Video ads",
-  description:
-    "Video ads for local shops: one-off spots from $750, monthly ads at $1,000, and a $2,500 launch pack.",
+  description: "Short video ads for local shops, cut for Reels, Shorts and Facebook.",
 };
 
-const packs = services.filter((s) => s.kind === "video");
+const ads = services.filter((s) => s.kind === "video");
 
 export default function AdsPage() {
   return (
     <div>
       <section className="relative overflow-hidden">
         <img
-          src="/promo/monthly-ads.jpg"
+          src="/promo/workshop-still.jpg"
           alt=""
           className="absolute inset-0 h-full w-full object-cover opacity-40"
         />
@@ -27,47 +26,40 @@ export default function AdsPage() {
             Ads local shops can actually run.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-[var(--color-ink-soft)]">
-            Short spots for Reels, Shorts, and Facebook. I do not take Chesapeake
-            painting, deck, or pressure-washing competitors.
+            Short spots for Reels, Shorts and Facebook. One limit: I don&apos;t take
+            painting, deck or pressure-washing shops in Chesapeake.
           </p>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-4 px-5 py-16 lg:grid-cols-3">
-        {packs.map((s) => (
+        {ads.map((s) => (
           <article key={s.slug} className="flex flex-col border border-[var(--color-rule)] p-7">
-            <p className="stamp">{s.price}</p>
-            <h2 className="display mt-4 text-3xl">{s.name}</h2>
+            <h2 className="display text-3xl">{s.name}</h2>
             <p className="mt-4 flex-1 leading-relaxed text-[var(--color-ink-soft)]">{s.summary}</p>
             <ul className="mt-5 space-y-2 text-sm text-[var(--color-ink-soft)]">
-              {s.details.map((d) => (
+              {s.details?.map((d) => (
                 <li key={d}>{d}</li>
               ))}
             </ul>
             <Link href="/connect" className="btn btn-fill mt-8 self-start">
-              Request this
+              Tell me about your shop
             </Link>
           </article>
         ))}
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-24 md:grid-cols-2">
-        <img src="/promo/workshop-still.jpg" alt="Workshop still for a local business ad" className="w-full object-cover" />
-        <img src="/promo/one-ad.jpg" alt="One ad package graphic" className="w-full object-cover" />
-      </section>
-
       <section className="mx-auto max-w-6xl px-5 pb-24">
         <p className="stamp">Samples</p>
-        <h2 className="display mt-3 text-4xl">Work I have already cut.</h2>
+        <h2 className="display mt-3 text-4xl">The format.</h2>
         <p className="mt-4 max-w-2xl text-[var(--color-ink-soft)]">
-          These are placeholders. Send YouTube / Instagram / Don Howard links and
-          they replace these cuts.
+          Placeholder cuts that show the shape and length, not client work.
         </p>
         <div className="mt-10">
           <SampleReel />
         </div>
         <Link href="/connect" className="btn btn-ghost mt-10">
-          Send a brief
+          Start a project
         </Link>
       </section>
     </div>

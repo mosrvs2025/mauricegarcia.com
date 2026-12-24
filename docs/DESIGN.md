@@ -52,7 +52,7 @@ Older skins: `workshop` (the default look first-time visitors see, shown as "Wor
 
 ## Contact
 
-One flow. Every "Say hello" or contact link opens `/connect`: "Say hello.", the two shortcuts (Email me, Copy email), and a form with a required message (10 to 3,000 characters), a required email and an optional name behind a small disclosure. It posts to `/api/contact` (Resend, fixed sender, the visitor only as a validated `replyTo`, honeypot, origin check, link-flood and rate limits, no message bodies in logs). Success is shown only after the server confirms; failure keeps the message and offers a direct email link.
+One flow. Every "Work with me", "Start a project" or contact link opens `/connect`: "Let's build something.", the two shortcuts (Email me, Copy email), and a form with one prompt ("What do you have in mind?"), a required message (10 to 3,000 characters), a required email and an optional name behind a small disclosure. It posts to `/api/contact` (Resend, fixed sender, the visitor only as a validated `replyTo`, honeypot, origin check, link-flood and rate limits, no message bodies in logs). Success is shown only after the server confirms; failure keeps the message and offers a direct email link.
 
 Shortcuts elsewhere: on wide screens the Email/Copy pair sits in the navigation; on phones a fixed two-button rail sits above the safe area, and pages get bottom padding so nothing hides behind it. The rail and the Playground are not shown on `/connect`.
 

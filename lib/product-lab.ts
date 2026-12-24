@@ -157,7 +157,6 @@ export const softwareApplicationLd = (product: LabProduct, demo: string | null) 
   operatingSystem: "Web browser",
   creator: { "@id": abs("/#person") },
   author: { "@id": abs("/#person") },
-  offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: product.status === "live" ? "https://schema.org/InStock" : "https://schema.org/PreOrder" },
   ...(demo ? { url: demo, potentialAction: { "@type": "UseAction", target: demo } } : { url: abs("/products") }),
   creativeWorkStatus: product.status === "live" ? "Released" : "ComingSoon",
 });

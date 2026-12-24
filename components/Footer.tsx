@@ -15,7 +15,7 @@ export function Footer() {
           <FooterGrokCredit />
         </div>
         <nav aria-label="Footer">
-          <p className="eyebrow">Read &amp; follow</p>
+          <p className="eyebrow">Explore</p>
           <ul>
             <li><Link href="/projects">Projects</Link></li>
             <li><Link href="/products">Products</Link></li>
@@ -25,15 +25,16 @@ export function Footer() {
             <li><Link href="/updates">Updates</Link> · <a href="/updates/rss.xml" data-track="feed_click" data-track-feed="updates">RSS</a></li>
             <li><Link href="/build-log">Build log</Link> · <a href="/build-log/feed.xml" data-track="feed_click" data-vercel-event="feed_click" data-track-feed="build-log-rss">RSS</a> · <a href="/build-log/feed.json" data-track="feed_click" data-vercel-event="feed_click" data-track-feed="build-log-json">JSON</a></li>
             <li><Link href="/now">Now</Link></li>
+            <li><Link href="/lab">Design lab</Link></li>
+            <li><Link href="/v/game">Game version</Link></li>
           </ul>
         </nav>
         <nav aria-label="Work with me">
           <p className="eyebrow">Work with me</p>
           <ul>
-            <li><Link href="/services">Services</Link></li>
-            <li><Link href="/lab">Design lab</Link></li>
-            <li><Link href="/v/game">Game version</Link></li>
-            <li><Link href="/coaching">AI tools coaching</Link></li>
+            <li><Link href="/connect">Start a project</Link></li>
+            <li><Link href="/services">What I build</Link></li>
+            <li><Link href="/coaching">AI coaching</Link></li>
             <li><Link href="/ai-receptionist">AI receptionist pilots</Link></li>
             <li><Link href="/shop">Shop</Link></li>
           </ul>
@@ -42,7 +43,6 @@ export function Footer() {
           <p className="eyebrow">Say hello</p>
           <ul>
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li><Link href="/connect">Contact form</Link></li>
             <li><a href={site.github}>GitHub</a></li>
             <li><a href={site.instagram}>Instagram</a></li>
             <li><a href={site.x}>X</a></li>

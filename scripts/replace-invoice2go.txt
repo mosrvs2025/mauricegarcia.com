@@ -59,7 +59,7 @@ Days 13-14: fix the three sharp edges people hit; write the operating note.
 Pipeline CRM at https://pl.donhowardconstruction.com/ is a Next.js PWA for Don Howard Construction / Painting. It replaced Invoice2Go for leads, estimates, invoices, deposits and payments, jobs, and crew radio. Use it as a picture of the destination, not a claim that your shop is identical.
 
 # If you hire this out
-Ask to see a live ops app, not a deck. Ask who answers when an invoice number is wrong. Ask for source code in your git. Prices on mauricegarcia.com are published starting numbers so you are not guessing.
+Ask to see a live ops app, not a deck. Ask who answers when an invoice number is wrong. Ask for source code in your git. Get the scope in writing before work starts.
 Questions: hello@mauricegarcia.com
 
 # Office checklist the week you switch
