@@ -1,5 +1,30 @@
 [
   {
+    "id": "interactive-ultimate-android-launcher-sandbox-and-demo-stage",
+    "date": "2026-12-24",
+    "project": "mauricegarcia.com",
+    "title": "Interactive Ultimate Android launcher sandbox and demo stage",
+    "summary": "Claude Opus 5.6 added a two-mode phone stage to the homepage and /projects/ultimate: watch the 32s Ultimate Android demo with captions, or switch to Try it yourself to toss Alfie, scrub the A-Z drawer, test AI handoffs, and toggle Torch.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Try it live",
+        "url": "https://mauricegarcia.com/projects/ultimate",
+        "kind": "live"
+      },
+      {
+        "label": "PR #59",
+        "url": "https://github.com/mosrvs2025/mauricegarcia.com/pull/59",
+        "kind": "pr"
+      }
+    ],
+    "tags": [
+      "site",
+      "interactive",
+      "android"
+    ]
+  },
+  {
     "id": "ultimate-downloads-stay-in-sync-with-github-releases",
     "date": "2026-12-20",
     "project": "mauricegarcia.com",
