@@ -1,10 +1,10 @@
 {
   "id": "upd-951acf3b4141",
   "slug": "2026-11-28-ultimate-5-merged-pull-requests-2026-11-28-to-2026-11-28",
-  "title": "Ultimate+: 4 merged pull requests, 2026-11-28 to 2026-11-28",
-  "summary": "4 merged pull requests were completed between 2026-11-28 and 2026-11-28.",
+  "title": "Ultimate+: 1 merged pull request, 2026-11-28 to 2026-11-28",
+  "summary": "1 merged pull request was completed between 2026-11-28 and 2026-11-28.",
   "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
-  "body": "2.36.0: the studio on every settings page, and Peek; 2.35.0: look studio (live preview, Apply, tile pickers, Shuffle); 2.34.0: home styles (Pages, Hive, Dial, Metro, Prompt) and a launcher web…; 2.33.1: Back in the launcher settings, second attempt (direct platform route…",
+  "body": "2.36.0: the studio on every settings page, and Peek",
   "kind": "progress",
   "projectId": "prj-ultimate",
   "status": "draft",
@@ -16,6 +16,6 @@
     "origin": "sync",
     "sourceId": "src-ultimate",
     "eventId": "digest:src-ultimate:2026-11-28",
-    "importedAt": "2026-12-24T02:33:34.512Z"
+    "importedAt": "2026-12-24T10:11:58.984Z"
   }
 }
