@@ -1,6 +1,8 @@
 import { COMMON, SKYF } from '../../single-sun/src/glsl.js';
 import { VIN } from '../../single-sun/src/core.js';
-export const ST = COMMON + SKYF + `uniform float uDay,uKick,uMir,uLit;uniform vec3 uTA,uTB;uniform vec4 uGlow;
+export const ST = COMMON + SKYF + `uniform float uDay,uKick,uMir,uLit;uniform vec3 uTA,uTB;uniform vec4 uGlow,uEw;uniform float uEk;uniform vec3 uEs;
+vec3 echoC(vec3 p,vec3 n){float d=length(p-uEs);float k=.22+.78*sat(dot(n,(uEs-p)/max(d,.01)));float a=0.;for(int i=0;i<4;i++){float r=uEw[i];if(r<=0.)continue;float x=d-r;a+=(exp(-x*x*70.)*1.9+(x<0.?exp(x*1.25)*.30:0.))*exp(-r*.20);}float l=smoothstep(.14,.0,abs(fract(d*4.5)-.5));return mix(vec3(.12,1.,.88),vec3(.52,.34,1.),sat(d*.17))*a*k*(.30+1.1*l);}
+
 float bx(vec2 p,vec2 b,float s){vec2 d=abs(p)-b;return smoothstep(s,-s,max(d.x,d.y));}
 // a dark photo studio: two tall strip lights, one overhead softbox
 vec3 studio(vec3 d){vec3 c=vec3(.006,.008,.014)+mix(vec3(.010,.014,.026),vec3(.0),smoothstep(-.2,.9,d.y));
@@ -75,7 +77,7 @@ void main(){vec3 rd=rayDir(vUv),ro=uCam;ro.y*=uMir;rd.y*=uMir;float R=uAl.w*2.3;
   float ey=0.;vec2 lk=uLk.xy*.10;for(int s=0;s<2;s++){float sx=s==0?-1.:1.;vec2 u=fc-vec2(sx*.285,.10)-lk;if(uEy.y>.5){float a=min(abs(u.x+u.y),abs(u.x-u.y))*.707;ey=max(ey,smoothstep(.048,.028,a)*smoothstep(.17,.15,max(abs(u.x),abs(u.y))));}else if(uEy.z>.5){float a=abs(length(u-vec2(0.,-.07))-.145);ey=max(ey,smoothstep(.044,.026,a)*smoothstep(-.06,.0,u.y));}else{vec2 w=vec2(.135,.195*max(.06,uLk.z))*uEy.x;ey=max(ey,smoothstep(1.05,.93,length(u/w)));}}
   ink+=vec3(1.,1.02,1.08)*ey*(1.9+uKick*.5);if(uEy.z>.5){vec2 u=fc-vec2(0.,-.13)-lk;float a=abs(length(u)-.12);ink+=vec3(1.)*smoothstep(.036,.02,a)*smoothstep(.02,-.05,u.y)*1.5;}
   c=mix(c,ink,pl);c+=al*exp(-pow((rr-.86)*15.,2.))*1.1*smoothstep(0.,.3,fz);}
- c+=vec3(.35,.8,1.)*uEy.w*(fr*2.5+.25);o=vec4(min(c,vec3(40.)),length(p-uCam*vec3(1.,uMir,1.)));gl_FragDepth=depthOf(t*dot(rd,uF*vec3(1.,uMir,1.)));}`;
+ c+=vec3(.35,.8,1.)*uEy.w*(fr*2.5+.25);if(uEk>.001)c=mix(c,c*.30,uEk)+echoC(p,n)*uEk*1.5;o=vec4(min(c,vec3(40.)),length(p-uCam*vec3(1.,uMir,1.)));gl_FragDepth=depthOf(t*dot(rd,uF*vec3(1.,uMir,1.)));}`;
 export const FLV = ST + `out vec3 vP;void main(){vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vP=vec3(uCam.x+q.x*700.,0.,q.y*400.-390.);gl_Position=uVP*vec4(vP,1.);}`;
 export const FLF = ST + `in vec3 vP;uniform sampler2D uRf;uniform vec2 uSc;uniform float uClip;out vec4 o;void main(){if(vP.z<uClip)discard;vec3 v=vP-uCam;float D=length(v);v/=D;vec2 q=vP.xz;vec4 W=waveAt(q);float e=.03;vec2 n=vec2(waveAt(q+vec2(e,0.)).x-waveAt(q-vec2(e,0.)).x,waveAt(q+vec2(0.,e)).x-waveAt(q-vec2(0.,e)).x)*.9;vec2 u=gl_FragCoord.xy*uSc;float rg=.006+.010*textureLod(uN2,q*.3,0.).x;vec3 c=vec3(0.);float j=h12(gl_FragCoord.xy+fract(uTime)*61.)*6.28;for(int i=0;i<9;i++){float a=float(i)*2.4+j,r=sqrt((float(i)+.5)/9.)*rg;c+=max(texture(uRf,clamp(u+vec2(cos(a)*.6,sin(a)*1.8)*r-n,.002,.998)).rgb,0.);}c/=9.;
  float f=.10+.90*pow(1.-sat(-v.y),3.2);c*=f*mix(.85,1.,uDay);vec4 Dy=dyeAt(q);c+=Dy.rgb*(.02+abs(W.y)*9.+W.x*W.x*3.);vec3 d=v;d.y=.004;float fg=1.-exp(-max(0.,D-6.)*.045);c=mix(c,bgc(d),fg);o=vec4(min(c,vec3(40.)),D);}`;
