@@ -21,6 +21,7 @@ import "./journal.css";
 import "./skins.css";
 import "./identities.css";
 import "./motion.css";
+import "./launcher.css";
 import "./play.css";
 
 /*

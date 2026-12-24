@@ -7,9 +7,11 @@ import { Proposed, StateTag, UpdateItem } from "@/components/ProjectParts";
 import { ReleaseBadge } from "@/components/ReleaseBadge";
 import { UltimateDownloads } from "@/components/UltimateDownloads";
 import { editionAsset } from "@/lib/github-releases";
-import { formatDate, projectBySlug, shownProjects, CHANNEL_LABELS, MATURITY_HELP, MATURITY_LABELS, THEME_LABELS, TRACK_LABELS, updatesForProject, postsForProject } from "@/lib/content/query";
+import { formatDate, projectBySlug, shownProjects, CHANNEL_LABELS, MATURITY_HELP, MATURITY_LABELS, THEME_LABELS, TRACK_LABELS, updatesForProject, postsForProject, listedProjects } from "@/lib/content/query";
 import { isListed, isProposed } from "@/lib/content/visibility";
 import { getLatestRelease, getUltimateRelease, githubRepoFromUrl } from "@/lib/github-releases";
+import { LauncherStage } from "@/components/launcher/LauncherStage";
+import { launcherApps } from "@/lib/launcher/apps";
 import { ldScript, projectLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 
@@ -34,6 +36,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!p) notFound();
   const updates = updatesForProject(p.id);
   const posts = postsForProject(p.id);
+  const apps = p.slug === "ultimate" ? listedProjects() : [];
   const ultimate = p.slug === "ultimate" ? await getUltimateRelease() : null;
   const repo = githubRepoFromUrl(p.links.repo);
   // Other public repos are checked only when a token is present, so an unauthenticated build still has quota for Ultimate.
@@ -63,6 +66,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       </header>
 
+      {p.slug === "ultimate" && (
+        <section className="lp-section" aria-labelledby="lp-h">
+          <h2 className="display" id="lp-h">See the launcher, then try it</h2>
+          <LauncherStage apps={launcherApps(apps)} stats={{ projects: apps.length, demos: apps.filter((a) => a.links.demo).length }} />
+        </section>
+      )}
       {ultimate && <UltimateDownloads release={ultimate} />}
       {!ultimate && live && <ProjectRelease release={live} />}
 

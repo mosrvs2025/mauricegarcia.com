@@ -24,6 +24,8 @@ import { OpenToRoles } from "@/components/OpenToRoles";
 import { DepthDrift } from "@/components/DepthDrift";
 import { BuildLogStrip } from "@/components/BuildLogStrip";
 import { getUltimateRelease } from "@/lib/github-releases";
+import { LauncherStage } from "@/components/launcher/LauncherStage";
+import { launcherApps } from "@/lib/launcher/apps";
 
 export const revalidate = 900;
 
@@ -128,8 +130,9 @@ export default async function HomePage() {
           eyebrow="Newest build"
           headline="Ultimate+: the toolkit for your own phone"
           release={ultimateRelease}
+          stage={<LauncherStage apps={launcherApps(all)} stats={{ projects: all.length, demos: withDemo.length }} />}
           inside={["Squeeze video compressor", "You tab and Chakra shortcuts", "Drive Flex dash cam", "Declutter", "Storage map", "Notification history", "Rules automation", "Galaxy Watch app"]}
-          privacyNote="No ads, no analytics, no accounts. The offline edition has no internet permission. Screens are rendered on a simulated phone with sample data."
+          privacyNote="No ads, no analytics, no accounts. The offline edition has no internet permission. The still screens are rendered on a simulated phone with sample data; the video is a screen recording."
           notes={<>
             <CaseAnnotation n={2} kind="decision" label="One interface, many tools" source="Ultimate+ case study (repository README and docs)">
               Every tool implements one small interface: an id, a screen, a library of what it made, and how to remove one. Home, the Library, the Activity tab and share routing pick up a new tool with no other changes.
@@ -137,8 +140,8 @@ export default async function HomePage() {
             <CaseAnnotation n={3} kind="decision" label="An offline edition" source="repository README, via the project page">
               The offline edition, Ultimate, has no internet permission, so it cannot send anything anywhere. Ultimate+ does use the internet permission, for SSH, sending files and network tools.
             </CaseAnnotation>
-            <CaseAnnotation n={4} kind="limitation" label="Screens are simulated" source="project page, limitations">
-              The screenshots are the app&apos;s own screens rendered on a simulated phone with sample data, not photos of a real device.
+            <CaseAnnotation n={4} kind="limitation" label="Still screens are simulated" source="project page, limitations">
+              The screenshots are the app&apos;s own screens rendered on a simulated phone with sample data, not photos of a real device. The 32-second video is separate: a screen recording of the launcher in use.
             </CaseAnnotation>
           </>}
         />

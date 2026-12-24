@@ -115,3 +115,12 @@ html[data-skin="workshop"], html[data-skin="paper"], html[data-skin="pop"], html
   --j-kicker-track: .14em; --j-body-size: 1.0625rem; --j-body-leading: 1.7;
 }
 html[data-skin="workshop"] .display, html[data-skin="paper"] .display, html[data-skin="pop"] .display, html[data-skin="glass"] .display { font-optical-sizing: auto; font-variation-settings: "opsz" 96; }
+
+/*
+ * The launcher demo (app/launcher.css). A phone has its own screen, so these device colours stay the same in every skin;
+ * the highlights on it, and everything around it, use the skin's own accent.
+ */
+:root {
+  --lp-case: #05070a; --lp-case-edge: #3a424c; --lp-screen: #0f1620; --lp-screen-low: #0a0e15; --lp-tile: #1a2430; --lp-line: #2f3d4c; --lp-text: #eef3f7; --lp-muted: #a6b3c0;
+  --lp-goo-a: #9a86f0; --lp-goo-b: #4fb4ec; --lp-band: #f2c063; --lp-face: #0b1019; --lp-eye: #ffffff;
+}
