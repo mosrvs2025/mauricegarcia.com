@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
       ...projectRedirects(),
     ];
   },
+  async rewrites() {
+    // A self-contained page in public/single-sun; Next does not serve a folder's index.html on its own.
+    return [{ source: "/single-sun", destination: "/single-sun/index.html" }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }] },

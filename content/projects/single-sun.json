@@ -1,0 +1,157 @@
+{
+  "id": "prj-single-sun",
+  "slug": "single-sun",
+  "title": "Children of a Single Sun",
+  "tagline": "Touch a drop of water, play a melody, and travel through five worlds that sing it back to you. It runs live in your browser.",
+  "status": "published",
+  "visibility": "public",
+  "tier": "featured",
+  "order": 4,
+  "themes": [
+    "games",
+    "curiosity"
+  ],
+  "stateNote": "A finished run you can play now, new on 2026-12-24. It has had automated testing, but not yet testing across many real devices.",
+  "problem": "I gave Claude Opus 5.6 one brief: make something that would make me say “how did you do that?” This is what came back. It is one unbroken shot from a drop of water, past a black hole, through a fae forest and a drowned neon city, to a crowd walking toward one sun. The melody you play in the first world is remembered, and every world after it performs it.",
+  "audience": "Anyone with a phone or a laptop, a few minutes and headphones.",
+  "contribution": "The brief, the creative direction and the worlds are mine: Aetheris, Energon & Thorn, BEMO, Children of a Single Sun and The Floor Was Singing Back. Claude Opus 5.6 designed the experience from that brief and wrote the code.",
+  "worksToday": [
+    "Play a melody on the water with touch, mouse or keyboard. Your notes raise the sun.",
+    "Throw stars into a black hole that bends the light around it.",
+    "A flock of spirits sings your melody, then improvises from the way you moved between notes.",
+    "Ride through a flooded city where your notes hang in the air as rings.",
+    "Thousands of people carry lanterns toward one sun, and the ending becomes the beginning.",
+    "All pictures and music are generated live. There are no image, video or audio files in it."
+  ],
+  "limitations": [
+    "It needs WebGL 2 and a reasonably recent phone or computer. It lowers its resolution to stay smooth on slower ones.",
+    "Frame rate has not been measured across real devices yet.",
+    "The half-fold and tilt features have only been tested in simulation."
+  ],
+  "links": {
+    "demo": "https://www.mauricegarcia.com/single-sun",
+    "other": [
+      {
+        "label": "Source code",
+        "url": "https://github.com/mosrvs2025/mauricegarcia.com/tree/main/experiences/single-sun"
+      }
+    ]
+  },
+  "repoVisibility": "none",
+  "ai": {
+    "assisted": "yes",
+    "note": "Designed and coded by Claude Opus 5.6 from my brief."
+  },
+  "media": [
+    {
+      "src": "/projects/single-sun-thorn.webp",
+      "alt": "An antlered figure in a long gown stands on a hill in front of a huge full moon, in a misty blue-green forest.",
+      "caption": "Thorn, waiting at the end of the forest.",
+      "capturedAt": "2026-12-24",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "src": "/projects/single-sun-floor.webp",
+      "alt": "A cloaked figure with a long scarf stands on mirror-still water as a large sun rises behind it, with a crown-shaped splash in front.",
+      "caption": "The Floor: your notes raise the sun.",
+      "capturedAt": "2026-12-24",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "src": "/projects/single-sun-hole.webp",
+      "alt": "A black hole with a glowing orange disc, its light bent into rings against a purple and blue nebula.",
+      "caption": "Aetheris: the light really is bent around the hole.",
+      "capturedAt": "2026-12-24",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "src": "/projects/single-sun-city.webp",
+      "alt": "A hoverbike rides over a flooded neon street toward glowing rings, with a giant hologram octopus between the towers.",
+      "caption": "Energon: the rings are the notes you played.",
+      "capturedAt": "2026-12-24",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "src": "/projects/single-sun-crowd.webp",
+      "alt": "Hundreds of silhouetted people carrying lanterns walk across water toward a huge rising sun.",
+      "caption": "Children: thousands of people, one sun.",
+      "capturedAt": "2026-12-24",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "src": "/projects/single-sun-eye.webp",
+      "alt": "A close view of an eye with a gold and teal iris, a sunrise reflected in the pupil.",
+      "caption": "What the crowd turns out to be.",
+      "capturedAt": "2026-12-24",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "preview": {
+    "webm": "/projects/single-sun-preview.webm",
+    "mp4": "/projects/single-sun-preview.mp4",
+    "poster": "/projects/single-sun-thorn.webp",
+    "capturedAt": "2026-12-24"
+  },
+  "dates": {
+    "started": "2026-12-24",
+    "lastChange": "2026-12-24",
+    "lastChangeSource": "first release",
+    "reviewed": "2026-12-24"
+  },
+  "evidence": [
+    {
+      "label": "Playable build on this site",
+      "url": "https://www.mauricegarcia.com/single-sun",
+      "kind": "demo"
+    },
+    {
+      "label": "Source",
+      "url": "https://github.com/mosrvs2025/mauricegarcia.com/tree/main/experiences/single-sun",
+      "kind": "source"
+    }
+  ],
+  "caseStudy": {
+    "approach": [
+      "Studied 18 public demos built with Claude Opus 5.6, then looked for something none of them did: a piece that remembers the person playing it.",
+      "Wrote every world as custom shaders on plain WebGL 2, with no game engine, in one self-contained page of about 140 KB.",
+      "Rendered test frames for wide, narrow and near-square screens, criticised them, and fixed what looked wrong over several passes."
+    ],
+    "decisions": [
+      {
+        "choice": "One wave simulation under every world",
+        "why": "Water, glowing roots, city windows and the lantern crowd all read the same simulated floor, so one gesture means the same thing everywhere."
+      },
+      {
+        "choice": "The melody is the save file",
+        "why": "The first notes you play become a short motif, and the music in every later world is built around it."
+      },
+      {
+        "choice": "Trade resolution, never motion",
+        "why": "The picture gets softer on a slower device instead of stuttering."
+      }
+    ],
+    "source": "experiences/single-sun in this repository, including docs/DECISIONS.md"
+  },
+  "involve": {
+    "headline": "Play it, then tell me what you felt.",
+    "asks": [
+      "Tell me which world got you, and what device you played it on.",
+      "If it stutters or breaks, tell me where."
+    ],
+    "intent": "hello"
+  },
+  "formerSlugs": [],
+  "maturity": "beta",
+  "track": "experiences",
+  "openTo": [],
+  "disclosure": {
+    "basis": "public-demo-only",
+    "note": "This page describes the playable build on this site. Its source is in the website's own public repository, under experiences/single-sun."
+  }
+}

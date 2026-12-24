@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Children of a Single Sun</title>
+<meta name="claude:search" content="Children of a Single Sun is an interactive audiovisual film that runs in real time in the browser: touch a hanging drop, play a melody on a mirror of water, then throw stars into a black hole, wake a moonlit fae forest, ride through a flooded neon city, and join a crowd that becomes an eye. Generative music experience, playable art, WebGL shader worlds.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000"><meta name="description" content="Touch the drop. A single continuous journey through five worlds that learn the melody you play.">
+<link rel="canonical" href="https://www.mauricegarcia.com/single-sun"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ffb45e'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.mauricegarcia.com/single-sun"><meta property="og:title" content="Children of a Single Sun"><meta property="og:description" content="Touch a drop of water, play a melody, and travel through five worlds that sing it back. Live in your browser, by Maurice Moe with Claude Opus 5.6."><meta property="og:image" content="https://www.mauricegarcia.com/single-sun/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;margin:0}html,body{height:100%;background:#000;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{font-family:"Optima","Candara","Gill Sans Nova","Noto Sans",sans-serif;color:#ffe9d2}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#title{position:fixed;left:0;right:0;top:37%;text-align:center;pointer-events:none;opacity:0;transition:opacity 2.2s ease}
+#title.on{opacity:1}
+#title b{display:block;font-weight:400;font-size:clamp(15px,2.5vmin + 7px,38px);letter-spacing:.42em;margin-right:-.42em;line-height:1.5;text-transform:uppercase;text-shadow:0 0 28px rgba(255,150,70,.55);transition:letter-spacing 7s cubic-bezier(.1,.6,.2,1)}
+#title.on b{letter-spacing:.56em;margin-right:-.56em}
+#title i{display:block;font-style:normal;font-size:clamp(11px,1.4vmin + 5px,16px);letter-spacing:.5em;margin:1.1em -.5em 0 0;opacity:.62}
+#hint{position:fixed;left:0;right:0;bottom:17%;text-align:center;font-size:14px;letter-spacing:.44em;text-indent:.44em;opacity:0;transition:opacity 1.6s;pointer-events:none}
+#hint.on{opacity:.6}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));display:flex;opacity:.5;transition:opacity .5s}
+#nav:hover,#nav:focus-within{opacity:1}
+button{appearance:none;background:none;border:0;color:inherit;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font:inherit}
+button:focus-visible{outline:1px solid #ffe9d2;outline-offset:-8px;border-radius:50%}
+#nav button::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45;transition:all .6s}
+#nav button[aria-current=true]::before{width:9px;height:9px;opacity:1;box-shadow:0 0 14px 2px rgba(255,190,120,.9)}
+#snd{position:fixed;right:max(6px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));opacity:.5}#snd:hover{opacity:1}
+#by{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));height:44px;display:flex;align-items:center;color:inherit;text-decoration:none;font-size:13px;letter-spacing:.06em;opacity:.45;transition:opacity .5s}#by:hover,#by:focus-visible{opacity:1}
+#snd svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round}#snd[aria-pressed=true] .w{opacity:0}#snd .x{opacity:0}#snd[aria-pressed=true] .x{opacity:1}
+body:not([data-w]) #nav,body:not([data-w]) #snd{opacity:0}
+#no{display:none;position:fixed;inset:0;place-items:center;text-align:center;padding:2em;line-height:1.6}.nogl #no{display:grid}.nogl #nav,.nogl #snd,.nogl #hint{display:none}
+@media (prefers-reduced-motion:reduce){#title b{transition:none}}
+</style></head><body>
+<canvas id="c" aria-label="An interactive film. Touch or press space to play notes; keys A to L play the scale; 1 to 5 change worlds."></canvas>
+<div id="title"><b>Children of<br>a Single Sun</b><i>BEMO</i></div>
+<div id="hint">touch</div>
+<a id="by" href="https://www.mauricegarcia.com">Maurice Moe</a>
+<nav id="nav" aria-label="Worlds"><button aria-label="The Floor"></button><button aria-label="Aetheris"></button><button aria-label="Thorn"></button><button aria-label="Energon"></button><button aria-label="Children of a Single Sun"></button></nav>
+<button id="snd" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 8v4h3l4 3V5L6 8z"/><path class="w" d="M13 7.5a4 4 0 0 1 0 5M15.5 5.5a7 7 0 0 1 0 9"/><path class="x" d="M13 8l4 4M17 8l-4 4"/></svg></button>
+<div id="no">This piece needs WebGL 2. Try it in a current Chrome, Edge, Safari or Samsung Internet.</div>
+<script>/*BUNDLE*/</script></body></html>
