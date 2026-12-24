@@ -1,3 +1,4 @@
+import { ultimateApkAttrs } from "@/lib/analytics";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -40,13 +41,13 @@ export function ProjectSpotlight({ project: p, eyebrow, headline, inside, privac
             <p className="eyebrow">{number && <span className="cf-no">File {number}</span>}{eyebrow} · {TRACK_LABELS[p.track].title}</p>
             <h2 className="display" id="us-h">{headline}</h2>
             <p className="lede">{p.tagline}</p>
-            {release && <ReleaseBadge release={release} />}
+            {release && <ReleaseBadge release={release} trackUltimate />}
             <ul className="us-chips" aria-label="What is inside">{inside.map((t) => <li key={t}>{t}</li>)}</ul>
             <p className="us-note"><span className="j-tag state">{MATURITY_LABELS[p.maturity]}</span> {privacyNote}</p>
             {notes && <div className="cf-notes" role="group" aria-label={`Notes on ${p.title}`}>{notes}</div>}
             <div className="j-actions">
-              {squeeze && <a className="btn btn-fill j-shine" href={squeeze.url} rel="noopener noreferrer" data-track="outbound_click" data-track-project={p.slug}>Download Squeeze <span aria-hidden="true">↗</span></a>}
-              {plus && <a className="btn btn-ghost" href={plus.url} rel="noopener noreferrer" data-track="outbound_click" data-track-project={p.slug}>Download Ultimate+ <span aria-hidden="true">↗</span></a>}
+              {squeeze && <a className="btn btn-fill j-shine" href={squeeze.url} rel="noopener noreferrer" {...ultimateApkAttrs("squeeze", squeeze.url)}>Download Squeeze <span aria-hidden="true">↗</span></a>}
+              {plus && <a className="btn btn-ghost" href={plus.url} rel="noopener noreferrer" {...ultimateApkAttrs("ultimatePlus", plus.url)}>Download Ultimate+ <span aria-hidden="true">↗</span></a>}
               <Link className={squeeze ? "j-link j-arrow" : "btn btn-fill j-shine"} href={`/projects/${p.slug}`}>{squeeze ? "Downloads and case study" : "Read the case study"} {!squeeze && <span aria-hidden="true">→</span>}</Link>
               {p.links.repo && <a className="j-link j-arrow" href={p.links.repo} rel="noopener noreferrer" data-track="source_click" data-track-project={p.slug}>Source on GitHub</a>}
             </div>

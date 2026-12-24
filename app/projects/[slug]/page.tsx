@@ -7,6 +7,7 @@ import { Proposed, StateTag, UpdateItem } from "@/components/ProjectParts";
 import { ReleaseBadge } from "@/components/ReleaseBadge";
 import { UltimateDownloads } from "@/components/UltimateDownloads";
 import { editionAsset } from "@/lib/github-releases";
+import { ultimateApkAttrs, ultimateReleaseAttrs } from "@/lib/analytics";
 import { formatDate, projectBySlug, shownProjects, CHANNEL_LABELS, MATURITY_HELP, MATURITY_LABELS, THEME_LABELS, TRACK_LABELS, updatesForProject, postsForProject, listedProjects } from "@/lib/content/query";
 import { isListed, isProposed } from "@/lib/content/visibility";
 import { getLatestRelease, getUltimateRelease, githubRepoFromUrl } from "@/lib/github-releases";
@@ -51,16 +52,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <h1 className="display">{p.title}</h1>
         <p className="lede">{p.tagline}</p>
         <div className="j-tags" style={{ marginTop: 18 }}><StateTag project={p} />{isProposed(p) && <Proposed />}</div>
-        {ultimate && <ReleaseBadge release={ultimate} />}
+        {ultimate && <ReleaseBadge release={ultimate} trackUltimate />}
         {p.stateNote && <p className="j-muted" style={{ marginTop: 12, maxWidth: "40em" }}>{p.stateNote}</p>}
         <div className="j-actions">
-          {ultimate && editionAsset(ultimate, "squeeze") && <a className="btn btn-fill" href={editionAsset(ultimate, "squeeze")!.url} rel="noopener noreferrer" data-track="outbound_click" data-track-project="ultimate">Download Squeeze</a>}
-          {ultimate && editionAsset(ultimate, "ultimatePlus") && <a className="btn btn-ghost" href={editionAsset(ultimate, "ultimatePlus")!.url} rel="noopener noreferrer" data-track="outbound_click" data-track-project="ultimate">Download Ultimate+</a>}
+          {ultimate && editionAsset(ultimate, "squeeze") && <a className="btn btn-fill" href={editionAsset(ultimate, "squeeze")!.url} rel="noopener noreferrer" {...ultimateApkAttrs("squeeze", editionAsset(ultimate, "squeeze")!.url)}>Download Squeeze</a>}
+          {ultimate && editionAsset(ultimate, "ultimatePlus") && <a className="btn btn-ghost" href={editionAsset(ultimate, "ultimatePlus")!.url} rel="noopener noreferrer" {...ultimateApkAttrs("ultimatePlus", editionAsset(ultimate, "ultimatePlus")!.url)}>Download Ultimate+</a>}
           {p.links.demo && <a className="btn btn-fill" href={p.links.demo} rel="noopener noreferrer" data-track="demo_visit" data-track-project={p.slug}>{p.themes.includes("games") ? "▶ Play now" : p.links.other.find((l) => l.url === p.links.demo)?.label || "Live site"}</a>}
           {p.links.repo && <a className={ultimate ? "j-link j-arrow" : "btn btn-ghost"} href={p.links.repo} rel="noopener noreferrer" data-track="source_click" data-track-project={p.slug}>See the source</a>}
           {p.links.other.filter((l) => l.url !== p.links.demo).map((l) => {
             const releaseLink = /\/releases(\/|$)/.test(l.url);
-            return <a key={l.url} className="j-link j-arrow" href={releaseLink && live ? live.url : l.url} rel="noopener noreferrer">{releaseLink && live ? `Release ${live.tag}` : l.label}</a>;
+            const href = releaseLink && live ? live.url : l.url;
+            return <a key={l.url} className="j-link j-arrow" href={href} rel="noopener noreferrer" {...(ultimate && releaseLink ? ultimateReleaseAttrs("tag", href) : ultimate && /\/ultimate\/?$/.test(l.url) ? { "data-track": "demo_visit", "data-track-project": "ultimate", "data-vercel-event": "ultimate_film_open" } : {})}>{releaseLink && live ? `Release ${live.tag}` : l.label}</a>;
           })}
           <Link className="j-link j-arrow" href="/connect" data-track="project_to_contact" data-track-project={p.slug}>Talk to me about this</Link>
         </div>
@@ -104,7 +106,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </section>
       )}
       {p.limitations.length > 0 && <section className="j-block"><h2>Limitations</h2><ul>{p.limitations.map((w) => <li key={w}>{w}</li>)}</ul></section>}
-      {p.evidence.length > 0 && <section className="j-block"><h2>Evidence</h2><ul>{p.evidence.map((e) => <li key={e.url}><a className="j-link" href={e.url} rel="noopener noreferrer">{e.label}</a>{e.verifiedAt ? <span className="j-muted"> · checked {formatDate(e.verifiedAt)}</span> : null}</li>)}</ul></section>}
+      {p.evidence.length > 0 && <section className="j-block"><h2>Evidence</h2><ul>{p.evidence.map((e) => <li key={e.url}><a className="j-link" href={e.url} rel="noopener noreferrer" {...(p.slug === "ultimate" && e.kind === "release" ? ultimateReleaseAttrs("list", e.url) : {})}>{e.label}</a>{e.verifiedAt ? <span className="j-muted"> · checked {formatDate(e.verifiedAt)}</span> : null}</li>)}</ul></section>}
 
       {updates.length > 0 && <section className="j-block"><h2>Updates</h2><ul className="j-updates">{updates.map((u) => <UpdateItem key={u.id} update={u} />)}</ul></section>}
       {posts.length > 0 && <section className="j-block"><h2>Writing</h2><ul>{posts.map((w) => <li key={w.id}><Link className="j-link" href={`/writing/${w.slug}`}>{w.title}</Link></li>)}</ul></section>}
