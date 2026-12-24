@@ -1,5 +1,29 @@
 [
   {
+    "id": "sharper-copy-one-step-contact-and-ultimate-download-analytics",
+    "date": "2026-12-24",
+    "project": "mauricegarcia.com",
+    "title": "Sharper copy, one-step contact, and Ultimate download analytics",
+    "summary": "Tightened site copy, removed public pricing across pages and PDFs, simplified Work with me into a one-step /connect flow, and added GA4 plus Vercel Analytics events for Ultimate APK downloads, release clicks, and /ultimate playable-film interactions while keeping the APKs zero-telemetry.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Site",
+        "url": "https://mauricegarcia.com",
+        "kind": "live"
+      },
+      {
+        "label": "Playable film",
+        "url": "https://mauricegarcia.com/ultimate",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "web",
+      "analytics"
+    ]
+  },
+  {
     "id": "ultimate-gets-a-film-you-can-play",
     "date": "2026-12-24",
     "project": "Ultimate Android",
