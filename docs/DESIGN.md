@@ -29,6 +29,7 @@ Older skins: `workshop` (the default look first-time visitors see, shown as "Wor
 | `components/DepthDrift.tsx` | PARALLAX pointer drift (fine pointers only, up to 12px, off under reduced motion) |
 | `components/ContactActions.tsx` | Email me / Copy email, used in the navigation, the phone rail and `/connect` |
 | `components/ConnectForm.tsx` | The contact form |
+| `components/launcher/`, `app/launcher.css` | The Ultimate launcher demo: recording and hands-on sandbox ([`LAUNCHER_DEMO.md`](LAUNCHER_DEMO.md)) |
 
 ### Material primitives
 

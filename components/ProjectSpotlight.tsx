@@ -15,7 +15,7 @@ const shortLabel = (caption?: string) => (caption ?? "").split(/[:.(]/)[0].trim(
  * sideways-scrolling strip (the images are portrait phone screens, so a 16:9 card would crop them). Everything
  * shown comes from the project's content file; nothing here is typed in separately except the short "what's inside" list.
  */
-export function ProjectSpotlight({ project: p, eyebrow, headline, inside, privacyNote, number, notes, release }: {
+export function ProjectSpotlight({ project: p, eyebrow, headline, inside, privacyNote, number, notes, release, stage }: {
   project: Project; eyebrow: string; headline: string; inside: string[]; privacyNote: string;
   /** Case-file number ("01"): shown in the margin of the editorial identities. */
   number?: string;
@@ -23,6 +23,8 @@ export function ProjectSpotlight({ project: p, eyebrow, headline, inside, privac
   notes?: ReactNode;
   /** Live GitHub release for Ultimate; download buttons use its assets. */
   release?: LiveRelease;
+  /** An interactive demo beside the copy. When there is one, the screenshots move to a full-width strip below. */
+  stage?: ReactNode;
 }) {
   const shots = p.media.filter((m) => (m.height ?? 0) > (m.width ?? 1));
   const squeeze = release ? editionAsset(release, "squeeze") : undefined;
@@ -30,7 +32,7 @@ export function ProjectSpotlight({ project: p, eyebrow, headline, inside, privac
   return (
     <section className="studio-wrap j-section us cf cf-spread" aria-labelledby="us-h">
       <Reveal>
-        <div className="us-grid">
+        <div className={`us-grid${stage ? " us-staged" : ""}`}>
           <div className="us-copy">
             <p className="eyebrow">{number && <span className="cf-no">File {number}</span>}{eyebrow} · {TRACK_LABELS[p.track].title}</p>
             <h2 className="display" id="us-h">{headline}</h2>
@@ -46,6 +48,7 @@ export function ProjectSpotlight({ project: p, eyebrow, headline, inside, privac
               {p.links.repo && <a className="j-link j-arrow" href={p.links.repo} rel="noopener noreferrer" data-track="source_click" data-track-project={p.slug}>Source on GitHub</a>}
             </div>
           </div>
+          {stage}
           {shots.length > 0 && (
             <div className="us-shots" role="region" aria-label={`${p.title} screens. Scroll sideways to see more.`} tabIndex={0}>
               <ul>

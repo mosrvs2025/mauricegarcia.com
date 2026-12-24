@@ -26,7 +26,7 @@
     "A Galaxy Watch / Wear OS app (wrist gestures, heart rate, proximity) and Local AI, a small on-phone model that proposes an action for what you type, which you then tap."
   ],
   "limitations": [
-    "The screenshots are the app's own screens rendered on a simulated phone with sample data, not photos of a real device.",
+    "The screenshots are the app's own screens rendered on a simulated phone with sample data, not photos of a real device. The 32-second demo is a screen recording of the launcher.",
     "The repository's own state document says some features are not validated on real hardware by automated tests, including the watch beacon, Air mode and Playground tracking quality, and Echo accuracy on different phones.",
     "Local AI is a small model that only proposes actions; you confirm each one.",
     "Ultimate+ and Traffic Inspector use the internet permission (SSH, sending files, network tools); only the offline Ultimate edition has none. The traffic relay has not been run against a real phone's VPN tunnel in the repository.",
@@ -39,6 +39,10 @@
       {
         "label": "GitHub Releases (APKs)",
         "url": "https://github.com/mosrvs2025/ultimate-android/releases"
+      },
+      {
+        "label": "32-second demo (YouTube Short)",
+        "url": "https://youtu.be/irXkFgQLjYM"
       }
     ]
   },
