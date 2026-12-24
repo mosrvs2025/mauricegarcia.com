@@ -1,3 +1,4 @@
+import { ultimateApkAttrs, ultimateReleaseAttrs } from "@/lib/analytics";
 import { SqueezeCompare } from "@/components/SqueezeCompare";
 import { ReleaseBadge } from "@/components/ReleaseBadge";
 import { editionAsset, formatBytes, ULTIMATE_EDITIONS, type LiveRelease, type UltimateEditionId } from "@/lib/github-releases";
@@ -14,8 +15,7 @@ function DownloadButton({ release, id, primary }: { release: LiveRelease; id: Ul
       className={primary ? "btn btn-fill j-shine" : "btn btn-ghost"}
       href={asset.url}
       rel="noopener noreferrer"
-      data-track="outbound_click"
-      data-track-project="ultimate"
+      {...ultimateApkAttrs(id, asset.url)}
     >
       <span>Download {edition.label}</span>
       {asset.size ? <span className="dl-size">{formatBytes(asset.size)}</span> : null}
@@ -30,7 +30,7 @@ export function UltimateDownloads({ release }: { release: LiveRelease }) {
       <div className="udl-head">
         <p className="eyebrow">Download</p>
         <h2 className="display" id="udl-h">Get the Android apps</h2>
-        <ReleaseBadge release={release} />
+        <ReleaseBadge release={release} trackUltimate />
         {release.highlights.length > 0 && (
           <ul className="udl-notes">
             {release.highlights.slice(0, 4).map((h) => <li key={h}>{h}</li>)}
@@ -75,7 +75,7 @@ export function UltimateDownloads({ release }: { release: LiveRelease }) {
                   <p>{edition.blurb}</p>
                 </div>
                 {asset ? (
-                  <a className="btn btn-ghost" href={asset.url} rel="noopener noreferrer" data-track="outbound_click" data-track-project="ultimate">
+                  <a className="btn btn-ghost" href={asset.url} rel="noopener noreferrer" {...ultimateApkAttrs(id, asset.url)}>
                     Download{asset.size ? ` · ${formatBytes(asset.size)}` : ""}
                   </a>
                 ) : <span className="j-muted">Not in this release</span>}
@@ -93,7 +93,7 @@ export function UltimateDownloads({ release }: { release: LiveRelease }) {
           <li>Updating over an older build keeps your data when both were signed by this project&apos;s key.</li>
         </ol>
         <p>
-          {checksums ? <a className="j-link" href={checksums.url} rel="noopener noreferrer">SHA-256 checksums</a> : "SHA-256 checksums"}
+          {checksums ? <a className="j-link" href={checksums.url} rel="noopener noreferrer" {...ultimateReleaseAttrs("checksums", checksums.url)}>SHA-256 checksums</a> : "SHA-256 checksums"}
           {" "}list each file. The signing certificate SHA-256 is <code>d2143ab20357ef4678fe3e4f87197860b3e6121fc1342591993bf7b8086bfd7d</code>.
         </p>
         <p className="j-muted">Sideload from GitHub Releases. Listing every installed app needs a permission Google Play restricts. This site has not independently built or run the APKs.</p>

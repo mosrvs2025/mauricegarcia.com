@@ -37,4 +37,28 @@ button{appearance:none;background:none;border:0;color:inherit;cursor:pointer;fon
 <nav id="nav" aria-label="Scenes"><button aria-label="Alfie"></button><button aria-label="Closing apps"></button><button aria-label="Your day"></button><button aria-label="Octopus Mesh"></button><button aria-label="Everything"></button></nav>
 <button id="snd" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 8v4h3l4 3V5L6 8z"/><path class="w" d="M13 7.5a4 4 0 0 1 0 5M15.5 5.5a7 7 0 0 1 0 9"/><path class="x" d="M13 8l4 4M17 8l-4 4"/></svg></button>
 <div id="no">This film needs WebGL 2. Try it in a current Chrome, Edge, Safari or Samsung Internet.</div>
-<script>/*BUNDLE*/</script></body></html>
+<script>/*BUNDLE*/</script><script id="ultimate-film-measure">
+/* Aggregate-only measurement of the playable film, matching the site's analytics rules (components/Analytics.tsx, lib/analytics.ts):
+   skipped for visitors who send Do Not Track or Global Privacy Control; no cookies set by this script, no names, no input text.
+   Sends ultimate_film_view (page opened), ultimate_film_interact (first touch, scene change, replay; action=...) and
+   ultimate_film_get_click ("Get it for Android") to GA4 and Vercel Web Analytics. */
+(function(){try{
+var n=navigator;if(n.doNotTrack==='1'||n.globalPrivacyControl)return;
+var GA='G-J4KMZHQTSP';
+var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(g);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+gtag('js',new Date());gtag('config',GA,{page_path:'/ultimate'});
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
+var v=document.createElement('script');v.defer=true;v.src='/_vercel/insights/script.js';document.head.appendChild(v);
+function send(name,data){try{gtag('event',name,data);}catch(e){}try{window.va('event',{name:name,data:data});}catch(e){}}
+send('ultimate_film_view',{project:'ultimate'});
+var touched=false;
+function first(){if(touched)return;touched=true;send('ultimate_film_interact',{project:'ultimate',action:'touch'});}
+var c=document.getElementById('c');if(c)c.addEventListener('pointerdown',first,{passive:true});
+addEventListener('keydown',function(e){if(!e.metaKey&&!e.ctrlKey)first();});
+document.querySelectorAll('#nav button').forEach(function(b,i){b.addEventListener('click',function(){first();send('ultimate_film_interact',{project:'ultimate',action:'scene',scene:String(i+1)});});});
+var again=document.getElementById('again');if(again)again.addEventListener('click',function(){send('ultimate_film_interact',{project:'ultimate',action:'replay'});});
+var get=document.querySelector('#end a[href*="/projects/ultimate"]');if(get)get.addEventListener('click',function(){send('ultimate_film_get_click',{project:'ultimate'});});
+}catch(e){}})();
+</script>
+</body></html>
