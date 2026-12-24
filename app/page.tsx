@@ -19,6 +19,7 @@ import { ProjectSpotlight } from "@/components/ProjectSpotlight";
 import Image from "next/image";
 import { InstagramPortrait } from "@/components/InstagramPortrait";
 import { SecretShelf, SecretShelfTrigger } from "@/components/SecretShelf";
+import { LatestBuild } from "@/components/LatestBuild";
 import { HeroWork } from "@/components/HeroWork";
 import { OpenToRoles } from "@/components/OpenToRoles";
 import { DepthDrift } from "@/components/DepthDrift";
@@ -43,6 +44,7 @@ export default async function HomePage() {
   const ticker = all.map((p) => ({ slug: p.slug, title: p.title, theme: p.themes[0], playable: !!p.links.demo }));
   const spotlight = projectBySlug("ultimate");
   const hub = projectBySlug("realmbreak");
+  const latest = projectBySlug("single-sun");
   const showcase = ["pipeline-crm", "ultron", "aetheris"].flatMap((slug) => { const p = all.find((p) => p.slug === slug); return p ? [toCard(p)] : []; });
   const lead = showcase[0];
   return (
@@ -110,6 +112,8 @@ export default async function HomePage() {
         </div>
         <DepthDrift target=".home-opening" />
       </section>
+
+      {latest && <LatestBuild project={latest} />}
 
       <OpenToRoles />
 
@@ -200,7 +204,7 @@ export default async function HomePage() {
       </section>
 
       <WorldDoors worlds={(["experiences", "products", "labs"] as const).map((track) => {
-        const shown = new Set([...showcase.map((c) => c.slug), ...(spotlight ? [spotlight.slug] : []), ...(hub ? [hub.slug] : [])]);
+        const shown = new Set([...showcase.map((c) => c.slug), ...(latest ? [latest.slug] : []), ...(spotlight ? [spotlight.slug] : []), ...(hub ? [hub.slug] : [])]);
         const rest = [...featuredByTrack(track), ...projectsByTrack(track).filter((p) => p.tier !== "featured")].filter((p) => !shown.has(p.slug));
         return { track, lead: { experiences: "Games and worlds built to be played.", products: "Software built around real problems.", labs: "Experiments that follow an interesting question." }[track], total: projectsByTrack(track).length, projects: rest.map(toCard) };
       })} />

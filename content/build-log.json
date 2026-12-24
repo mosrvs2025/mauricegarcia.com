@@ -1,5 +1,32 @@
 [
   {
+    "id": "a-playable-film-that-sings-your-melody-back",
+    "date": "2026-12-24",
+    "project": "Children of a Single Sun",
+    "title": "A playable film that sings your melody back",
+    "summary": "Claude Opus 5.6 built it from one brief: touch a drop of water, play a melody, and travel through five worlds that perform it back to you. Everything is drawn and played live in the browser, with no video and no game engine.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Play it",
+        "url": "https://www.mauricegarcia.com/single-sun",
+        "kind": "live"
+      },
+      {
+        "label": "Project page",
+        "url": "https://www.mauricegarcia.com/projects/single-sun",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "interactive",
+      "webgl",
+      "music"
+    ],
+    "image": "/build-log/single-sun.webp",
+    "imageAlt": "An antlered figure in front of a huge full moon in a misty forest"
+  },
+  {
     "id": "interactive-ultimate-android-launcher-sandbox-and-demo-stage",
     "date": "2026-12-24",
     "project": "mauricegarcia.com",

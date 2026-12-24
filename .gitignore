@@ -6,3 +6,4 @@ data/inbox.json
 *.tsbuildinfo
 .next-*
 .studio-test*
+experiences/*/dist

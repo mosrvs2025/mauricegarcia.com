@@ -49,6 +49,9 @@ html[data-kind="classic"] .home-showcase { grid-column:2; grid-row:1 / -1; align
 .cf-hub-grid { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(24px,4vw,64px); align-items:center; }
 .cf-media { margin:0; position:relative; }
 .cf-media img { display:block; width:100%; height:auto; border:var(--j-bw) solid var(--j-line-strong); border-radius:var(--j-radius); }
+.cf-play { display:block; position:relative; aspect-ratio:16 / 9; overflow:hidden; border:var(--j-bw) solid var(--j-line-strong); border-radius:var(--j-radius); }
+.cf-media .cf-play img { height:100%; border:0; border-radius:0; }
+.cf-said { font-size:1.05rem; line-height:1.6; max-width:34em; margin:14px 0; }
 .cf-cap { font-size:.82rem; line-height:1.5; color:var(--j-muted); padding-top:10px; }
 .cf-copy h2 { font-size:var(--j-h2); line-height:1.05; margin:8px 0 14px; }
 .cf-copy .lede { color:var(--j-muted); line-height:1.65; max-width:34em; }
