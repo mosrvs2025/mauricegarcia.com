@@ -1,5 +1,32 @@
 [
   {
+    "id": "ultimate-gets-a-film-you-can-play",
+    "date": "2026-12-24",
+    "project": "Ultimate Android",
+    "title": "Ultimate+ gets a film you can play",
+    "summary": "Plug in the phone, throw Alfie, burn or shatter an app, slide the clock through a day and fling an app to another phone. It plays by itself until you grab something. Built with Claude Opus 5.6, using the app's own screens with sample data.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Play it",
+        "url": "https://www.mauricegarcia.com/ultimate",
+        "kind": "live"
+      },
+      {
+        "label": "Project page",
+        "url": "https://www.mauricegarcia.com/projects/ultimate",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "interactive",
+      "webgl",
+      "android"
+    ],
+    "image": "/build-log/ultimate-film.webp",
+    "imageAlt": "Alfie, a glossy blue and violet blob with X eyes, splatted against the inside of the screen"
+  },
+  {
     "id": "a-playable-film-that-sings-your-melody-back",
     "date": "2026-12-24",
     "project": "Children of a Single Sun",

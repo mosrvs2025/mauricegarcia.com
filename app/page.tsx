@@ -15,6 +15,7 @@ import { isProposed } from "@/lib/content/visibility";
 import { CaseAnnotation } from "@/components/CaseAnnotation";
 import { HomeShowcase } from "@/components/HomeShowcase";
 import { PlaygroundTrigger } from "@/components/PlaygroundTrigger";
+import { UltimateFilm } from "@/components/UltimateFilm";
 import { ProjectSpotlight } from "@/components/ProjectSpotlight";
 import Image from "next/image";
 import { InstagramPortrait } from "@/components/InstagramPortrait";
@@ -131,9 +132,10 @@ export default async function HomePage() {
         <ProjectSpotlight
           project={spotlight}
           number="01"
-          eyebrow="Newest build"
+          eyebrow="Also new"
           headline="Ultimate+: the toolkit for your own phone"
           release={ultimateRelease}
+          film={<UltimateFilm />}
           stage={<LauncherStage apps={launcherApps(all)} stats={{ projects: all.length, demos: withDemo.length }} />}
           inside={["Squeeze video compressor", "You tab and Chakra shortcuts", "Drive Flex dash cam", "Declutter", "Storage map", "Notification history", "Rules automation", "Galaxy Watch app"]}
           privacyNote="No ads, no analytics, no accounts. The offline edition has no internet permission. The still screens are rendered on a simulated phone with sample data; the video is a screen recording."

@@ -30,8 +30,11 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    // A self-contained page in public/single-sun; Next does not serve a folder's index.html on its own.
-    return [{ source: "/single-sun", destination: "/single-sun/index.html" }];
+    // Self-contained pages in public/; Next does not serve a folder's index.html on its own.
+    return [
+      { source: "/single-sun", destination: "/single-sun/index.html" },
+      { source: "/ultimate", destination: "/ultimate/index.html" },
+    ];
   },
   async headers() {
     return [

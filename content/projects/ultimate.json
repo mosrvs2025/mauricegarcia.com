@@ -27,6 +27,7 @@
   ],
   "limitations": [
     "The screenshots are the app's own screens rendered on a simulated phone with sample data, not photos of a real device. The 32-second demo is a screen recording of the launcher.",
+    "The playable film at /ultimate is a web piece about the app, not the app itself. Its app screens come from the project's own screenshots; the 3D effects around them are recreated for the browser.",
     "The repository's own state document says some features are not validated on real hardware by automated tests, including the watch beacon, Air mode and Playground tracking quality, and Echo accuracy on different phones.",
     "Local AI is a small model that only proposes actions; you confirm each one.",
     "Ultimate+ and Traffic Inspector use the internet permission (SSH, sending files, network tools); only the offline Ultimate edition has none. The traffic relay has not been run against a real phone's VPN tunnel in the repository.",
@@ -36,6 +37,10 @@
   "links": {
     "repo": "https://github.com/mosrvs2025/ultimate-android",
     "other": [
+      {
+        "label": "Play the film (interactive 3D)",
+        "url": "https://www.mauricegarcia.com/ultimate"
+      },
       {
         "label": "GitHub Releases (APKs)",
         "url": "https://github.com/mosrvs2025/ultimate-android/releases"
@@ -55,6 +60,13 @@
       "src": "/projects/ultimate-montage.webp",
       "alt": "Four screens from Ultimate+: Footprint, Home, Storage and Rules, side by side on a dark background.",
       "caption": "A montage of four screens from the project's own screenshots. They are rendered on a simulated phone with sample data.",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "src": "/projects/ultimate-film.webp",
+      "alt": "Alfie, a glossy blue and violet blob with X eyes, splatted against the inside of your screen.",
+      "caption": "A frame from the playable film. The film's 3D scenes are made for the web; the app screens inside it are rendered on a simulated phone with sample data.",
       "width": 1280,
       "height": 720
     },
