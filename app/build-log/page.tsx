@@ -25,7 +25,7 @@ export default async function BuildLogPage({ searchParams }: { searchParams: Pro
       <header className="j-page-head bl-head">
         <p className="eyebrow">Build log</p>
         <h1 className="display">Logged as it ships</h1>
-        <p className="lede">A dated ledger of what I have shipped, put up as a preview or started, each with a link to try or inspect it. Entries are written by hand from what is actually published, and unfinished work says so in the status column.</p>
+        <p className="lede">Everything I&apos;ve shipped, previewed or started, dated, with a link to try or inspect it. Unfinished work says so.</p>
         {total > 0 && <p className="bl-count">{total} entries · {projects.length} projects · latest {formatDate(all[0].date)}</p>}
         <p className="j-actions">
           <a className="j-link j-arrow" href={FEED_PATH} data-track="feed_click" data-vercel-event="feed_click" data-track-feed="build-log-rss">RSS feed</a>

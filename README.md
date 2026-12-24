@@ -101,7 +101,7 @@ npm run build && npm run leak-check
 npm run demos:check               # every public demo link answers (add -- --browser for a real-browser check)
 ```
 
-`npm run verify` is what CI runs. There is no separate lint step; types are checked by `npm run typecheck`. Rules the owner has fixed (positioning, custom-quote pricing, honest maturity labels, private names and secrets) are enforced by `tests/guardrails.test.ts` and the guard scripts; see `docs/GUARDRAILS.md`.
+`npm run verify` is what CI runs. There is no separate lint step; types are checked by `npm run typecheck`. Rules the owner has fixed (positioning, no public pricing, honest maturity labels, private names and secrets) are enforced by `tests/guardrails.test.ts` and the guard scripts; see `docs/GUARDRAILS.md`.
 
 **Try the intro locally:** open `http://localhost:3000/?intro=1`. Turn on "Reduce motion" in your operating system to see the fade version.
 

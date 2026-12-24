@@ -95,10 +95,10 @@ export default async function HomePage() {
               <span className="hv hv-manual">Do not build<br /><em>normal.</em></span>
             </h1>
             <div className="hero-copy">
-              <p className="lede">I&apos;m Maurice Moe, an experience engineer. After over a decade in fraud prevention, I now build practical software, strange digital worlds, and experiments you can actually try.</p>
+              <p className="lede">I&apos;m Maurice Moe. Over a decade in fraud prevention, and now I build practical software and strange digital worlds. Don&apos;t take my word for it. Open one.</p>
               <div className="j-actions">
-                <Link href="#case-files" className="btn btn-fill j-shine j-pressable">Explore the work <span aria-hidden="true">↘</span></Link>
-                <Link href="/connect" className="j-link j-arrow">Let&apos;s build something</Link>
+                <Link href="#case-files" className="btn btn-fill j-shine j-pressable">See the work <span aria-hidden="true">↘</span></Link>
+                <Link href="/connect" className="j-link j-arrow">Work with me</Link>
               </div>
               <div className="home-curiosity" data-float-clear><SurpriseMe demos={demos} /><Link href="/v/game" className="j-link" data-track="game_version">Play this site as a game</Link><SecretShelf /></div>
             </div>
@@ -122,10 +122,10 @@ export default async function HomePage() {
 
       <section id="case-files" className="studio-wrap j-section cases-head" aria-labelledby="cases-h">
         <Reveal><div className="j-head">
-          <div><p className="eyebrow">Case files</p><h2 className="display" id="cases-h">Two projects, shown honestly.</h2></div>
+          <div><p className="eyebrow">Case files</p><h2 className="display" id="cases-h">Two builds, up close.</h2></div>
           <Link href="/projects" className="j-link j-arrow">All {all.length} projects</Link>
         </div></Reveal>
-        <p className="cases-intro">Each file shows what the project is, how finished it really is, and what it can&apos;t do yet. Tap a numbered note to read one real engineering decision or limitation.</p>
+        <p className="cases-intro">What it is, how finished it is, and what it can&apos;t do yet. Tap a numbered note for a real engineering decision or limitation.</p>
       </section>
 
       {spotlight && (
@@ -133,12 +133,12 @@ export default async function HomePage() {
           project={spotlight}
           number="01"
           eyebrow="Also new"
-          headline="Ultimate+: the toolkit for your own phone"
+          headline="Ultimate+: one app, a whole toolbox"
           release={ultimateRelease}
           film={<UltimateFilm />}
           stage={<LauncherStage apps={launcherApps(all)} stats={{ projects: all.length, demos: withDemo.length }} />}
           inside={["Squeeze video compressor", "You tab and Chakra shortcuts", "Drive Flex dash cam", "Declutter", "Storage map", "Notification history", "Rules automation", "Galaxy Watch app"]}
-          privacyNote="No ads, no analytics, no accounts. The offline edition has no internet permission. The still screens are rendered on a simulated phone with sample data; the video is a screen recording."
+          privacyNote="No ads, no analytics, no accounts. The offline edition has no internet permission. Stills are rendered on a simulated phone with sample data; the video is a screen recording."
           notes={<>
             <CaseAnnotation n={2} kind="decision" label="One interface, many tools" source="Ultimate+ case study (repository README and docs)">
               Every tool implements one small interface: an id, a screen, a library of what it made, and how to remove one. Home, the Library, the Activity tab and share routing pick up a new tool with no other changes.
@@ -162,9 +162,9 @@ export default async function HomePage() {
             </figure>
             <div className="cf-copy">
               <p className="eyebrow"><span className="cf-no">File 02</span>Also live · {TRACK_LABELS[hub.track].title}</p>
-              <h2 className="display" id="hub-h">REALMBREAK, in a mixed-reality hub.</h2>
+              <h2 className="display" id="hub-h">REALMBREAK: the fight comes to your room.</h2>
               <p className="lede">{hub.tagline}</p>
-              <p className="us-note"><span className="j-tag state">{MATURITY_LABELS[hub.maturity]}</span> It has its own page at mr.mauricegarcia.com, with a desktop and phone fallback. It has not yet been tested on a physical headset.</p>
+              <p className="us-note"><span className="j-tag state">{MATURITY_LABELS[hub.maturity]}</span> Lives at mr.mauricegarcia.com, with a desktop and phone fallback. Not yet tested on a physical headset.</p>
               <div className="cf-notes" role="group" aria-label="Notes on REALMBREAK">
                 <CaseAnnotation n={5} kind="limitation" label="Not yet tested on a headset" source="the REALMBREAK README, via the project page">
                   The README says it has not yet been tested on a physical headset. Hand-gesture and plane-detection behaviour is covered only by unit tests, and the automated XR smoke test is not part of CI.
@@ -195,8 +195,8 @@ export default async function HomePage() {
           </div>
           <dl className="tr-stats">
             {[...confirmedStats().map((s) => ({ value: s.value, label: s.label })),
-              { value: String(all.length), label: "projects built and shipped here" },
-              { value: String(withDemo.length), label: "live demos you can open today" },
+              { value: String(all.length), label: "projects on this site" },
+              { value: String(withDemo.length), label: "live demos, open right now" },
             ].map((s) => {
               const n = parseInt(s.value, 10); const suffix = s.value.replace(/^\d+/, "");
               return <div key={s.label}><dt>{Number.isFinite(n) ? <><CountUp to={n} />{suffix}</> : s.value}</dt><dd>{s.label}</dd></div>;
@@ -208,11 +208,11 @@ export default async function HomePage() {
       <WorldDoors worlds={(["experiences", "products", "labs"] as const).map((track) => {
         const shown = new Set([...showcase.map((c) => c.slug), ...(latest ? [latest.slug] : []), ...(spotlight ? [spotlight.slug] : []), ...(hub ? [hub.slug] : [])]);
         const rest = [...featuredByTrack(track), ...projectsByTrack(track).filter((p) => p.tier !== "featured")].filter((p) => !shown.has(p.slug));
-        return { track, lead: { experiences: "Games and worlds built to be played.", products: "Software built around real problems.", labs: "Experiments that follow an interesting question." }[track], total: projectsByTrack(track).length, projects: rest.map(toCard) };
+        return { track, lead: { experiences: "Games and worlds built to be played.", products: "Software for real problems.", labs: "Experiments that start with “what if?”" }[track], total: projectsByTrack(track).length, projects: rest.map(toCard) };
       })} />
 
       <section className="studio-wrap j-section" aria-labelledby="cap-h">
-        <Reveal><div className="j-head"><div><p className="eyebrow">Behind the work</p><h2 className="display" id="cap-h">Creative range. Practical execution.</h2></div></div></Reveal>
+        <Reveal><div className="j-head"><div><p className="eyebrow">Behind the work</p><h2 className="display" id="cap-h">What I build, and the proof.</h2></div></div></Reveal>
         <ul className="j-caps">
           {capabilities.map((c, i) => (
             <Reveal as="li" key={c.id} delay={i * 60} className="j-cap-wrap"><div className="j-cap">
@@ -264,6 +264,14 @@ export default async function HomePage() {
           </div>
         </section></Reveal>
       )}
+
+      <section className="studio-wrap j-section" aria-labelledby="work-h">
+        <Reveal><div className="j-head">
+          <div><p className="eyebrow">Work with me</p><h2 className="display" id="work-h">Got something worth building?</h2></div>
+        </div>
+        <p className="cases-intro">Tell me what it is. A rough idea and a few lines are enough to start.</p>
+        <p className="j-actions"><Link href="/connect" className="btn btn-fill j-shine j-pressable">Start a project</Link></p></Reveal>
+      </section>
     </div>
   );
 }

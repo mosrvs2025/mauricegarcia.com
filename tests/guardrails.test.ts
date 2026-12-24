@@ -29,9 +29,20 @@ test("positioning: the site presents an Experience Engineer, not a web developer
   }
 });
 
-test("pricing: no fixed prices anywhere in services, only custom quotes", () => {
-  for (const s of services.filter((x) => x.kind === "software")) assert.doesNotMatch(s.price, /\$\s?\d/, `${s.slug} shows a fixed price`);
-  assert.doesNotMatch(read("app/services/page.tsx"), /\$\s?\d/);
+test("pricing: nothing the public can read states a price, rate, retainer or quote tier", () => {
+  for (const s of services) assert.ok(!("price" in s), `${s.slug} carries a price field`);
+  const walk = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+  const files = [
+    ...["app", "components", "lib"].flatMap(walk).filter((f) => /\.tsx?$/.test(f) && !/^app\/(api|studio)\//.test(f)),
+    "content/now.json", ...["content/posts", "content/updates", "content/lessons"].flatMap(walk),
+    "scripts/replace-invoice2go.txt", "scripts/scope-a-crm.txt", // the sources of the shop PDFs
+  ];
+  assert.ok(files.length > 150, "the scan lost its files");
+  // Two or more digits, so a regex replacement such as "$1" in code is not mistaken for money.
+  const PRICE = /\$\s?\d[\d,.]*\d|\d dollars|\bUSD\b|\bcustom quote|\bretainer|\brate card|\bstarting (at|price)|\bhourly rate|\bper (hour|month)\b|\/\s?(hr|hour|mo|month)\b|\bsetup fee|\bmonthly (fee|plan|management)|priceLabel/i;
+  for (const f of files) assert.doesNotMatch(read(f), PRICE, `${f} shows pricing`);
+  // These two graphics had prices drawn into the picture.
+  for (const f of ["public/promo/one-ad.jpg", "public/promo/monthly-ads.jpg"]) assert.ok(!fs.existsSync(f), `${f} has a price in the image`);
 });
 
 test("the portfolio structure the owner chose is intact", () => {

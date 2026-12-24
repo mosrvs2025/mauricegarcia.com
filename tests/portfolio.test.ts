@@ -45,8 +45,8 @@ test("every maturity label is backed by evidence the schema can check", () => {
   assert.equal(bySlug.get("thriftscout")!.maturity, "beta");
 });
 
-test("no invented numbers: services use custom quotes, and commercial directions are intentions only", () => {
-  for (const s of services.filter((s) => s.kind === "software")) assert.match(s.price, /custom quote|quoted to|Monthly plan|Sessions quoted/i, `${s.slug}: ${s.price}`);
+test("no invented numbers: services state no figures, and commercial directions are intentions only", () => {
+  for (const s of services) assert.doesNotMatch([s.name, s.summary, ...(s.details ?? [])].join(" "), /\$|\bquote|\bbilled\b|\bguarantee/i, s.slug);
   for (const p of shown) for (const c of p.openTo) assert.ok(["custom-development", "subscription", "licensing", "education", "partnership"].includes(c));
   for (const p of shown) for (const text of [p.tagline, p.problem, p.contribution, p.stateNote ?? ""]) assert.ok(!/\$\d|testimonial|\d+\s*(customers|users|subscribers)/i.test(text), `${p.slug}: unsupported figure or claim in "${text.slice(0, 60)}"`);
 });

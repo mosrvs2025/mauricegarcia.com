@@ -26,8 +26,8 @@ export default function LearnPage() {
     <div className="studio-wrap" style={{ paddingBottom: 80 }}>
       <header className="j-page-head">
         <p className="eyebrow">Learn</p>
-        <h1 className="display">Learn to build useful things with AI</h1>
-        <p className="lede">I use several AI models, tools, frameworks and workflows, and I pick whatever fits the job. This section teaches the thinking and the process, so it works with whatever you use. You don&apos;t need to know how to code to start.</p>
+        <h1 className="display">Build something useful with AI</h1>
+        <p className="lede">I use whatever model or tool fits the job. This is about the thinking and the process, so it works with whatever you use. No coding background needed.</p>
         <p className="j-actions">
           <Link className="btn btn-fill j-shine" href="/connect">Learn with me, one-to-one</Link>
           {channel && <a className="btn btn-ghost" href={channel} rel="noopener noreferrer" data-track="feed_click" data-track-feed="youtube">Watch on YouTube</a>}
@@ -64,10 +64,10 @@ export default function LearnPage() {
       </section>
 
       <section className="j-section" aria-labelledby="path-h">
-        <div className="j-head"><div><p className="eyebrow">Go further</p><h2 className="display" id="path-h">When you want it done, or done faster</h2></div></div>
+        <div className="j-head"><div><p className="eyebrow">Go further</p><h2 className="display" id="path-h">Want it faster, or just done?</h2></div></div>
         <div className="j-split">
-          <div className="j-panel"><h3 className="display">Learn live, on your own idea</h3><p>A hands-on session where we build a small part of your project together, at your level, with whichever tools you prefer.</p><div className="actions"><Link className="btn btn-ghost" href="/coaching">How coaching works</Link></div></div>
-          <div className="j-panel"><h3 className="display">Have it built for you</h3><p>If you&apos;d rather not do it yourself, I&apos;ll build it. Scope and price are agreed first, as a custom quote.</p><div className="actions"><Link className="btn btn-ghost" href="/connect">Start a build</Link></div></div>
+          <div className="j-panel"><h3 className="display">Learn live, on your own idea</h3><p>We build a small part of your project together, at your level, with the tools you like.</p><div className="actions"><Link className="btn btn-ghost" href="/coaching">How coaching works</Link></div></div>
+          <div className="j-panel"><h3 className="display">Have it built for you</h3><p>Rather not do it yourself? Tell me what you need and I&apos;ll build it.</p><div className="actions"><Link className="btn btn-ghost" href="/connect">Start a project</Link></div></div>
         </div>
       </section>
     </div>

@@ -4,7 +4,7 @@ Automated checks that stop careless edits, by any agent or person, from undoing 
 
 | Rule | Enforced by |
 | --- | --- |
-| Positioning, custom-quote pricing, featured projects, features not removed | `tests/guardrails.test.ts` |
+| Positioning, no public pricing, featured projects, features not removed | `tests/guardrails.test.ts` |
 | Private/draft content absent from public output | `npm run leak-check` (CI, production build) |
 | Content schema and disclosure rules | `npm run content:validate` |
 | Build Log data: schema, newest first, https only, no private repos or Discord invites | `npm run content:validate`, `tests/build-log.test.ts`, `docs/BUILD_LOG.md` |

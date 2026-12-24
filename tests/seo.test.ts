@@ -61,7 +61,7 @@ test("llms.txt follows llmstxt.org and links the required places", () => {
   for (const url of ["https://github.com/mosrvs2025", "https://mr.mauricegarcia.com", "https://www.mauricegarcia.com/about", "https://www.mauricegarcia.com/projects", "https://www.mauricegarcia.com/projects/realmbreak", "https://www.mauricegarcia.com/llms-full.txt"]) assert.ok(t.includes(url), `llms.txt lacks ${url}`);
   assert.match(t, /^## Key projects$/m);
   assert.doesNotMatch(t + llmsFullTxt(), /\$\s?\d/, "no prices");
-  assert.match(t, /custom quote only/i);
+  assert.match(t, /publishes no prices/i);
   assert.ok(t.includes("https://x.com/itstherealmoe"));
   assert.match(t, /do not merge him with them/i);
 });
@@ -77,7 +77,7 @@ test("llms-full.txt carries every listed project with its maturity and limitatio
 
 test("the llms bio only repeats claims that are on the site already", () => {
   const about = read("app/about/page.tsx").replace(/&apos;/g, "'") + read("lib/profile.ts");
-  for (const claim of ["turning ambitious ideas into things that actually run", "not selling hours", "for over a decade", "licensing, partnerships and backing", "AI coding assistants", "slow, manual, error-prone work"]) {
+  for (const claim of ["something you can open and use", "not selling hours", "over a decade", "licensing, partnerships and backing", "AI coding assistants", "slow, manual, error-prone work"]) {
     assert.ok(about.toLowerCase().includes(claim.toLowerCase()), `site content no longer says: ${claim}`);
   }
   assert.match(bio.join(" "), /Experience Engineer, creative technologist and independent builder/);

@@ -21,7 +21,7 @@ If a salesperson cannot answer the phone and export questions in plain language,
 
 # Build versus buy
 Buy a generic CRM when your process is truly sales-shaped: pipeline stages, one closer, little field work. Build or tightly adapt when estimates, deposits, and jobs are the product. Invoice tools cover billing. Project tools cover tasks. Shops bleed in the seams between those two.
-A custom ops app is expensive compared with a monthly seat. It is cheap compared with a year of double entry. Published starting price: 8000 dollars for a custom ops app, 4500 for a two-week slice if you need to see the shape first.
+A custom ops app is expensive compared with a monthly seat. It is cheap compared with a year of double entry. If you need to see the shape first, start with one small working slice.
 
 # Scope that fits on one page
 Good first scope: lead in, estimate out, job on the board, invoice and payment recorded, mobile-usable lists, owner view of open money, CSV backup.

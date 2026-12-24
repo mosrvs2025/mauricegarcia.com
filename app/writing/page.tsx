@@ -13,7 +13,7 @@ export default function WritingPage() {
       <header className="j-page-head">
         <p className="eyebrow">Writing</p>
         <h1 className="display">Longer pieces</h1>
-        <p className="lede">Essays, tutorials and reflections that should still make sense next year. For short dated progress notes, see <Link className="j-link" href="/updates">Updates</Link>.</p>
+        <p className="lede">Essays and tutorials that should still make sense next year. For quick progress notes, see <Link className="j-link" href="/updates">Updates</Link>.</p>
         <p className="j-actions"><a className="j-link j-arrow" href="/writing/rss.xml" data-track="feed_click" data-track-feed="writing">Follow by RSS</a></p>
       </header>
       <div className="j-section" style={{ paddingTop: 24 }}>

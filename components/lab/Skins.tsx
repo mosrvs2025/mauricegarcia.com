@@ -8,7 +8,7 @@ import { PointerGlow } from "./PointerGlow";
 const Pic = ({ p, sizes = "(max-width:760px) 100vw, 40vw" }: { p: LabProject; sizes?: string }) =>
   p.image ? <Image src={p.image.src} alt={p.image.alt} width={800} height={500} sizes={sizes} loading="lazy" /> : <span className="sk-letter" aria-hidden="true">{p.title.slice(0, 1)}</span>;
 
-const CTA = () => <><Link className="sk-btn" href="/connect">Say hello</Link><Link className="sk-btn alt" href="/projects">All projects</Link></>;
+const CTA = () => <><Link className="sk-btn" href="/connect">Work with me</Link><Link className="sk-btn alt" href="/projects">All projects</Link></>;
 
 /* ---------------------------------------------------------------- Paper & Ink */
 function Paper({ d }: { d: LabData }) {

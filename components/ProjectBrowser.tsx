@@ -40,7 +40,7 @@ export function ProjectBrowser({ projects, tracks }: { projects: BrowserProject[
         <select id="ps" value={state} onChange={(e) => setState(e.target.value)}><option value="all">Any maturity</option>{states.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
       </div>
       <p className="j-muted" id="project-count" role="status" aria-live="polite" style={{ marginBottom: 18 }}>
-        {filtering ? `${shown.length} ${shown.length === 1 ? "project matches" : "projects match"}` : `${shown.length} more projects. The order is editorial: sophistication, usability, business value, presentation and verified real-world use.`}
+        {filtering ? `${shown.length} ${shown.length === 1 ? "project matches" : "projects match"}` : `${shown.length} more projects, in the order I'd show them.`}
         {filtering && <> · <button type="button" className="j-linkbtn" onClick={reset}>Clear filters</button></>}
       </p>
       {shown.length > 0 ? (

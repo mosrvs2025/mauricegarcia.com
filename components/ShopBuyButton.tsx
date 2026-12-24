@@ -15,7 +15,7 @@ export function ShopBuyButton({ slug, title, stripeReady }: Props) {
   const mailto = `mailto:hello@mauricegarcia.com?subject=${encodeURIComponent(
     `PDF order: ${title}`,
   )}&body=${encodeURIComponent(
-    `I would like to buy “${title}” (${slug}). Please send a payment link or invoice.`,
+    `I would like to buy “${title}” (${slug}). Please send the details.`,
   )}`;
 
   async function checkout() {
@@ -59,7 +59,7 @@ export function ShopBuyButton({ slug, title, stripeReady }: Props) {
         disabled={pending}
         className="btn btn-fill disabled:opacity-60"
       >
-        {pending ? "Opening checkout…" : "Buy with Stripe"}
+        {pending ? "Opening checkout…" : "Buy the PDF"}
       </button>
       {error ? (
         <p className="text-sm text-[var(--color-ink-soft)]">
@@ -70,7 +70,7 @@ export function ShopBuyButton({ slug, title, stripeReady }: Props) {
         </p>
       ) : (
         <p className="text-xs text-[var(--color-ink-soft)]">
-          Or{" "}
+          Stripe shows the total before you pay. Or{" "}
           <a href={mailto} className="underline">
             email to buy
           </a>

@@ -17,13 +17,13 @@ function validate(message: string, email: string): Errors {
 }
 
 /**
- * The one contact form: a message and an email (both required), and an optional name behind a small disclosure.
+ * The one contact form: a message and an email (both required, with a one-line prompt for the message), and an optional name behind a small disclosure.
  * Posts to /api/contact and shows success only after the server confirms delivery. On failure the message stays in
  * the form and a direct email link carries it.
  */
 export function ConnectForm() {
   const uid = useId();
-  const ids = { message: `${uid}-message`, email: `${uid}-email`, name: `${uid}-name`, mErr: `${uid}-message-err`, eErr: `${uid}-email-err`, count: `${uid}-count` };
+  const ids = { message: `${uid}-message`, email: `${uid}-email`, name: `${uid}-name`, mErr: `${uid}-message-err`, eErr: `${uid}-email-err`, count: `${uid}-count`, hint: `${uid}-hint` };
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [reason, setReason] = useState("");
   const [message, setMessage] = useState("");
@@ -71,7 +71,7 @@ export function ConnectForm() {
 
   if (status === "ok") return (
     <div ref={resultRef} tabIndex={-1} role="status" className="connect-done">
-      <p className="connect-done-title display">Message sent. Thanks for reaching out.</p>
+      <p className="connect-done-title display">Got it. Thanks for reaching out.</p>
       <p className="j-muted">I read every message myself and reply by email.</p>
       <button type="button" className="btn btn-ghost j-pressable" onClick={() => setStatus("idle")}>Send another message</button>
     </div>
@@ -81,10 +81,11 @@ export function ConnectForm() {
   return (
     <form onSubmit={onSubmit} onFocus={onStart} className="j-form connect-form" noValidate aria-describedby={status === "err" ? `${uid}-fail` : undefined}>
       <div className="cf-field">
-        <label htmlFor={ids.message}>Your message</label>
+        <label htmlFor={ids.message}>What do you have in mind?</label>
+        <p className="hint" id={ids.hint}>What it is, who it&apos;s for, and what you need from me. A few lines is plenty.</p>
         <textarea ref={messageRef} id={ids.message} name="message" required minLength={CONTACT_LIMITS.messageMin} maxLength={CONTACT_LIMITS.messageMax} rows={7}
           value={message} onChange={(e) => { setMessage(e.target.value); recheck(e.target.value, email); }}
-          aria-invalid={errors.message ? true : undefined} aria-describedby={[errors.message ? ids.mErr : "", ids.count].filter(Boolean).join(" ")} />
+          aria-invalid={errors.message ? true : undefined} aria-describedby={[ids.hint, errors.message ? ids.mErr : "", ids.count].filter(Boolean).join(" ")} />
         <div className="cf-under">
           {errors.message ? <p className="cf-err" id={ids.mErr}>{errors.message}</p> : <span />}
           <p className="cf-count" id={ids.count}>{left < 300 ? `${left.toLocaleString("en-US")} characters left` : `Up to ${CONTACT_LIMITS.messageMax.toLocaleString("en-US")} characters`}</p>
@@ -113,7 +114,7 @@ export function ConnectForm() {
       <div hidden aria-hidden="true"><label>Leave blank<input name="companyFax" tabIndex={-1} autoComplete="off" /></label></div>
 
       <div className="cf-submit">
-        <button type="submit" disabled={status === "sending"} className="btn btn-fill j-pressable">{status === "sending" ? "Sending…" : "Send message"}</button>
+        <button type="submit" disabled={status === "sending"} className="btn btn-fill j-pressable">{status === "sending" ? "Sending…" : "Send it"}</button>
       </div>
 
       <div ref={resultRef} tabIndex={-1} className="cf-result">

@@ -52,15 +52,17 @@ test("motion and accessibility fallbacks exist for every identity", () => {
 
 test("one contact flow: /connect with the approved copy, two shortcuts and a three-field form", () => {
   const page = read("app/connect/page.tsx");
-  assert.match(page, /Say hello\./);
-  assert.match(page, /Have an idea, a question, or just want to connect\? My inbox is open\./);
+  assert.match(page, /Work with me/);
+  assert.match(page, /Let&apos;s build something\./);
+  assert.match(page, /Tell me what you have in mind\. Rough is fine\./);
   assert.match(page, /<ContactActions variant="page" \/>/);
   const actions = read("components/ContactActions.tsx");
   assert.match(actions, /Email me/); assert.match(actions, /Copy email/); assert.match(actions, /Email copied\./);
   assert.match(actions, /role="status" aria-live="polite"/);
   assert.match(actions, /export function ContactRail/);
   const form = read("components/ConnectForm.tsx");
-  for (const s of ["Your message", "Your email", "Add your name", "(optional)", "Send message", "Message sent. Thanks for reaching out.", "Couldn&apos;t send your message.", "email me directly"]) assert.ok(form.includes(s), `form copy: ${s}`);
+  for (const s of ["What do you have in mind?", "Your email", "Add your name", "(optional)", "Send it", "Got it. Thanks for reaching out.", "Couldn&apos;t send your message.", "email me directly"]) assert.ok(form.includes(s), `form copy: ${s}`);
+  assert.match(form, /aria-describedby=\{\[ids\.hint,/, "the prompt is announced with the message field");
   assert.match(form, /aria-expanded=\{showName\}/, "the optional name is a real disclosure");
   assert.match(form, /maxLength=\{CONTACT_LIMITS\.nameMax\}/);
   for (const gone of ["intent", "budget", "timeline", "service", "<select", "type=\"radio\""]) assert.ok(!form.includes(gone), `no ${gone} in the form`);

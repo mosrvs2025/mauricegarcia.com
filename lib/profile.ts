@@ -6,11 +6,11 @@
 export type Stat = { value: string; label: string; status: "confirmed" | "pending"; note: string };
 
 export const career = {
-  headline: "Over a decade in fintech. Now building what's next.",
+  headline: "Over a decade in fintech. It shows in the work.",
   story: [
-    "Background: Over a decade as a Fraud Prevention Specialist at Galileo Financial Technologies: fraud investigations, SAR preparation, and AML/BSA support. Bilingual in English and Spanish. Based in Southern California (Greater LA, Long Beach and Camarillo).",
-    "For over a decade I worked in fintech, where software has to be right, secure and fast, and where a mistake costs real money.",
-    "That's where I sharpened my skills in AI and automation: turning slow, manual, error-prone work into systems that run on their own. Now I bring that discipline to everything I build, from business software to games.",
+    "Over a decade as a Fraud Prevention Specialist at Galileo Financial Technologies: fraud investigations, SAR preparation, and AML/BSA support. Bilingual in English and Spanish. Based in Southern California (Greater LA, Long Beach and Camarillo).",
+    "In fintech, software has to be right, secure and fast, and a mistake costs real money.",
+    "That's where I sharpened my skills in AI and automation: turning slow, manual, error-prone work into systems that run on their own. Same discipline now, whether it's business software or a game.",
   ],
 };
 
