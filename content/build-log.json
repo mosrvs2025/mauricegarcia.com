@@ -1,5 +1,31 @@
 [
   {
+    "id": "nine-drawers-one-is-locked-one-is-yours",
+    "date": "2026-12-24",
+    "project": "mauricegarcia.com",
+    "title": "Nine drawers. One is locked. One is yours.",
+    "summary": "The home page has a cabinet now. Each drawer shows only a “what if” question; open it to find the project and its catch. One stays locked because it's a client's private system. The last is empty: finish the sentence and your idea goes with you to the contact form.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Open the cabinet",
+        "url": "https://www.mauricegarcia.com/#cabinet",
+        "kind": "live"
+      },
+      {
+        "label": "Pull request #67",
+        "url": "https://github.com/mosrvs2025/mauricegarcia.com/pull/67",
+        "kind": "pr"
+      }
+    ],
+    "tags": [
+      "interactive",
+      "website"
+    ],
+    "image": "/build-log/cabinet.webp",
+    "imageAlt": "The cabinet with its locked drawer open: a light uncovers words like Leads, Jobs and Deposits on a dark plate"
+  },
+  {
     "id": "the-ultimate-film-now-shows-the-tools",
     "date": "2026-12-24",
     "project": "Ultimate Android",
