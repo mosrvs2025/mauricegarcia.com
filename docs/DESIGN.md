@@ -56,6 +56,13 @@ One flow. Every "Work with me", "Start a project" or contact link opens `/connec
 
 Shortcuts elsewhere: on wide screens the Email/Copy pair sits in the navigation; on phones a fixed two-button rail sits above the safe area, and pages get bottom padding so nothing hides behind it. The rail and the Playground are not shown on `/connect`.
 
+## The cabinet
+
+Right under the home hero: nine drawers labelled only with a "What if" question (`components/Cabinet.tsx`, `lib/cabinet.ts`, `app/cabinet.css`). Seven hold a project you can open, one (Pipeline CRM) is locked because it is a client's private system, and the last is empty for the visitor's own idea. Each opened drawer names the project, shows its maturity and says "the catch". To change one, edit `lib/cabinet.ts`; `tests/cabinet.test.ts` checks that it is a listed project and that the question doesn't name it.
+
+- **Dark plate** (`components/DarkPlate.tsx`): what a project with no public picture shows instead of an empty box. The words under the light are things the project really handles.
+- **Sparks** (`lib/spark.ts`, `components/SparkLink.tsx`): "I want something like this" and similar links start the visitor's message at `/connect`. The text sits in `sessionStorage`, is read once, stays editable, and is never put in a URL or analytics. The form itself is unchanged.
+
 ## Permanent design rules
 
 1. **Composition before surface.** If two identities share hero proportions, card arrangement and navigation geometry, the work is not done, however good the materials look.

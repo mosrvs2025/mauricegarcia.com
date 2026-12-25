@@ -1,0 +1,81 @@
+/*
+ * The cabinet on the home page (components/Cabinet.tsx) and the dark plate for projects with no public picture
+ * (components/DarkPlate.tsx). Tokens only (the plate's own colours are in app/tokens.css), so every skin dresses it. A closed drawer leaks a little light when you
+ * approach it; an opened one drops, stays lit and keeps its project's name.
+ */
+.cab { --cab-gap:14px; --cab-deep:color-mix(in srgb, var(--j-bg) 35%, black); scroll-margin-top:80px; }
+.cab-count { color:var(--j-muted); font-size:.95rem; }
+.cab-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-flow:dense; gap:var(--cab-gap); padding:var(--cab-gap); border:1px solid var(--j-line-strong); border-radius:var(--j-radius); background:color-mix(in srgb, var(--j-surface) 70%, var(--j-bg)); }
+.cab-item { display:contents; }
+
+.cab-drawer { position:relative; display:grid; min-height:196px; padding:0; border:0; border-radius:min(var(--j-radius),14px); background:var(--cab-deep); color:var(--j-text); font:inherit; text-align:left; cursor:pointer; }
+.cab-slot { position:absolute; inset:0; border-radius:inherit; background:linear-gradient(180deg, var(--j-accent), transparent 34px); opacity:.35; transition:opacity .3s; }
+.cab-front { position:relative; min-width:0; display:flex; flex-direction:column; gap:12px; padding:18px 20px 16px; border:max(1px,var(--j-bw)) solid var(--j-line-strong); border-radius:inherit; background:var(--j-surface); transition:transform .42s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+.cab-top { display:flex; justify-content:space-between; gap:12px; font-size:.78rem; color:var(--j-muted); }
+.cab-state { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cab-drawer[data-seen] .cab-state { color:var(--j-text); font-weight:600; }
+.cab-q { font-size:clamp(1.2rem,1.75vw,1.5rem); line-height:1.2; text-wrap:balance; }
+.cab-q em { font-style:italic; color:var(--j-muted); margin-right:.1em; }
+.cab-pull { width:76px; height:10px; margin:auto auto 0; border-radius:0 0 10px 10px; border:1px solid var(--j-line-strong); border-top-width:3px; background:var(--j-bg); }
+.cab-drawer[data-kind="empty"] .cab-front { border-style:dashed; border-color:var(--j-accent); }
+.cab-drawer[data-kind="locked"] .cab-pull { width:14px; height:22px; border-radius:7px 7px 3px 3px; border-width:1px; background:var(--cab-deep); }
+.cab-drawer:focus-visible { outline:3px solid var(--j-text); outline-offset:3px; }
+.cab-drawer:is(:hover,:focus-visible) .cab-slot, .cab-drawer[aria-expanded="true"] .cab-slot { opacity:1; }
+.cab-drawer:is(:hover,:focus-visible) .cab-front { transform:translateY(9px); }
+.cab-drawer[aria-expanded="true"] .cab-front { transform:translateY(16px); border-color:var(--j-accent); }
+.cab-drawer[data-kind="locked"]:hover:not([aria-expanded="true"]) .cab-front { animation:cab-rattle .34s ease-in-out both; }
+@keyframes cab-rattle { 0%,100% { transform:translateY(4px); } 25% { transform:translate(-3px,5px); } 60% { transform:translate(3px,4px); } }
+
+.cab-tray { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(20px,3vw,44px); align-items:center; margin-top:8px; padding:clamp(16px,2.4vw,30px); border:max(1px,var(--j-bw)) solid var(--j-accent); border-radius:min(var(--j-radius),18px); background:var(--j-surface); scroll-margin-block:96px; animation:cab-tray .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes cab-tray { from { opacity:0; clip-path:inset(0 0 100% 0); transform:translateY(-18px); } to { opacity:1; clip-path:inset(0); transform:none; } }
+.cab-media { position:relative; aspect-ratio:16/10; overflow:hidden; border-radius:min(var(--j-radius),12px); background:var(--j-bg); }
+.cab-media .j-pm, .cab-media .dp { position:absolute; inset:0; }
+.cab-copy { display:grid; gap:14px; }
+.cab-copy h3 { font-size:clamp(1.7rem,3vw,2.6rem); line-height:1.05; }
+.cab-reveal { font-size:1.08rem; line-height:1.65; }
+.cab-catch { color:var(--j-muted); line-height:1.6; }
+.cab-catch b { color:var(--j-text); font-weight:600; }
+.cab-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin-top:6px; }
+.cab-tray--yours { display:block; }
+.cab-tray--yours form { display:grid; gap:16px; justify-items:start; }
+.cab-tray--yours label { font-size:clamp(2rem,5vw,3.6rem); line-height:1; }
+.cab-tray--yours input { width:100%; padding:10px 0 12px; border:0; border-bottom:2px solid var(--j-accent); border-radius:0; background:none; color:var(--j-text); font:inherit; font-size:clamp(1.15rem,2.6vw,1.8rem); }
+.cab-tray--yours input::placeholder { color:var(--j-muted); opacity:1; }
+.cab-tray--yours input:focus-visible { outline:3px solid var(--j-text); outline-offset:4px; }
+.cab-note { color:var(--j-muted); }
+.cab-note--ask { color:var(--j-text); font-weight:600; }
+.cab-foot { margin-top:22px; }
+.cab-foot button { padding:0; background:none; font:inherit; color:var(--j-link); cursor:pointer; }
+
+/* The plate stays dark in every skin, like the launcher demo's phone. */
+.dp { --lx:58%; --ly:42%; position:absolute; inset:0; overflow:hidden; background:var(--plate-bg); touch-action:pan-y; cursor:crosshair; }
+/* Both sheets are laid out identically, so the light uncovers the word under each bar. */
+.dp-sheet { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; }
+.dp-sheet p { display:flex; gap:14px; margin:0 0 0 -48px; white-space:nowrap; font-size:clamp(1rem,2.1vw,1.7rem); line-height:1.35; transform:rotate(-4deg); }
+.dp-sheet p:nth-child(even) { margin-left:-110px; }
+.dp-sheet span { padding:0 .35em; border-radius:3px; }
+.dp-dark span { background:var(--plate-bar); color:transparent; }
+.dp-lit { --lr:min(170px,21vw); background:radial-gradient(circle var(--lr) at var(--lx) var(--ly), var(--plate-light), transparent); -webkit-mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 35%, transparent); mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 35%, transparent); }
+.dp-lit span { background:var(--plate-bg); color:var(--plate-ink); }
+
+/* How it goes: the closing ask on the home page. */
+.ask { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(28px,5vw,80px); align-items:center; }
+.ask h2 { font-size:clamp(2.4rem,5.4vw,4.6rem); line-height:1; margin-top:12px; text-wrap:balance; }
+.ask .lede { margin-top:18px; max-width:32em; }
+.ask-steps { list-style:none; margin:0; padding:0; }
+.ask-steps li { padding:18px 0; border-top:1px solid var(--j-line-strong); line-height:1.6; color:var(--j-muted); }
+.ask-steps b { display:block; color:var(--j-text); font-size:1.1rem; }
+.cf-spark { margin:0 0 4px; padding:12px 14px; border:1px solid var(--j-line-strong); border-radius:min(var(--j-radius),10px); color:var(--j-muted); font-size:.95rem; }
+
+@media (max-width:900px) { .cab-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .cab-item:last-child .cab-drawer { grid-column:1/-1; min-height:140px; } .cab-tray, .ask { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:760px) {
+  .cab { --cab-gap:10px; }
+  .cab-drawer { min-height:176px; }
+  .cab-front { padding:13px 13px 12px; gap:9px; }
+  .cab-q { font-size:1.06rem; text-wrap:wrap; }
+  .cab-pull { width:52px; }
+  .cab-actions .btn { width:100%; justify-content:center; }
+}
+@media (max-width:340px) { .cab-grid { grid-template-columns:minmax(0,1fr); } }
+@media (prefers-reduced-motion:reduce) { .cab-front, .cab-slot { transition:none; } .cab-tray, .cab-drawer .cab-front { animation:none !important; } }
+@media (forced-colors:active) { .cab-slot { display:none; } .cab-drawer[aria-expanded="true"] .cab-front { border-width:3px; } }

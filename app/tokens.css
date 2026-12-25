@@ -124,3 +124,6 @@ html[data-skin="workshop"] .display, html[data-skin="paper"] .display, html[data
   --lp-case: #05070a; --lp-case-edge: #3a424c; --lp-screen: #0f1620; --lp-screen-low: #0a0e15; --lp-tile: #1a2430; --lp-line: #2f3d4c; --lp-text: #eef3f7; --lp-muted: #a6b3c0;
   --lp-goo-a: #9a86f0; --lp-goo-b: #4fb4ec; --lp-band: #f2c063; --lp-face: #0b1019; --lp-eye: #ffffff;
 }
+
+/* The dark plate for projects with no public picture (app/cabinet.css). It is a dark room in every skin, so these stay fixed. */
+:root { --plate-bg:#0b0a09; --plate-bar:#1d1a17; --plate-ink:#fff3e4; --plate-light:rgb(255 236 214 / .2); }

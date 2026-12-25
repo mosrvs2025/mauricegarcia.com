@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Gallery } from "@/components/Gallery";
 import Link from "next/link";
+import { SparkLink } from "@/components/SparkLink";
+import { sparkFor } from "@/lib/spark";
 import { notFound } from "next/navigation";
 import { ProjectRelease } from "@/components/ProjectRelease";
 import { Proposed, StateTag, UpdateItem } from "@/components/ProjectParts";
@@ -64,7 +66,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             const href = releaseLink && live ? live.url : l.url;
             return <a key={l.url} className="j-link j-arrow" href={href} rel="noopener noreferrer" {...(ultimate && releaseLink ? ultimateReleaseAttrs("tag", href) : ultimate && /\/ultimate\/?$/.test(l.url) ? { "data-track": "demo_visit", "data-track-project": "ultimate", "data-vercel-event": "ultimate_film_open" } : {})}>{releaseLink && live ? `Release ${live.tag}` : l.label}</a>;
           })}
-          <Link className="j-link j-arrow" href="/connect" data-track="project_to_contact" data-track-project={p.slug}>Talk to me about this</Link>
+          <SparkLink className="j-link j-arrow" spark={sparkFor(p.title)} data-track="project_to_contact" data-track-project={p.slug}>Talk to me about this</SparkLink>
         </div>
       </header>
 
@@ -117,7 +119,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <h2 className="display" id="involve">Get involved</h2>
         <p className="j-muted" style={{ marginBottom: 12 }}>{p.involve.headline}</p>
         <ul>{p.involve.asks.map((a) => <li key={a}>{a}</li>)}</ul>
-        <Link className="btn btn-fill" href="/connect" data-track="project_to_contact" data-track-project={p.slug}>Write to me about {p.title}</Link>
+        <SparkLink className="btn btn-fill" spark={sparkFor(p.title)} data-track="project_to_contact" data-track-project={p.slug}>Write to me about {p.title}</SparkLink>
       </section>
     </article>
   );

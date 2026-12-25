@@ -2,14 +2,14 @@
   "id": "now",
   "status": "published",
   "visibility": "public",
-  "focus": "Ultimate Android 3.4.0 is the newest GitHub release, including the Squeeze compressor APK. Ultron's public site is ultron.mosrvs.com. Seven Skies v1.4 is playable on phones at mosrvs.com/seven-skies/.",
+  "focus": "Ultimate+ for Android is changing fast, and you can play with it in your browser at /ultimate. Ultron's public site is ultron.mosrvs.com. Seven Skies v1.4 is playable on phones at mosrvs.com/seven-skies/.",
   "building": [
     {
       "text": "Ultron: /help is now an image-rich hub with branded cards and working buttons, Live Ears adds opt-in live transcription, and anyone can opt in or out of voice recording with /consent.",
       "projectId": "prj-ultron"
     },
     {
-      "text": "Ultimate Android 3.4.0: the You tab comes first by default, Chakra opens from Home and search, and Declutter marks recovered space as an estimate. Squeeze, Studio, Pluck and the other editions ship on the same release.",
+      "text": "Ultimate+ for Android: the You tab comes first by default, Chakra opens from Home and search, and Declutter marks recovered space as an estimate. Squeeze, Studio, Pluck and the other editions ship alongside it.",
       "projectId": "prj-ultimate"
     },
     {
@@ -39,6 +39,6 @@
       "intent": "hello"
     }
   ],
-  "reviewedAt": "2026-12-20",
+  "reviewedAt": "2026-12-25",
   "reviewedBy": "pending"
 }

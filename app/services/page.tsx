@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { SparkLink } from "@/components/SparkLink";
 import { capabilities } from "@/lib/capabilities";
 import { projectBySlug } from "@/lib/content/query";
 import { services } from "@/lib/services";
@@ -53,7 +54,7 @@ export default function ServicesPage() {
       <section className="j-section" aria-labelledby="start-h">
         <Reveal><div className="j-head"><div><p className="eyebrow">Common asks</p><h2 className="display" id="start-h">Need one of these?</h2></div></div></Reveal>
         <div className="j-caps">{specific.map((s, i) => (
-          <Reveal key={s.slug} delay={i * 40}><article className="j-cap" style={{ height: "100%" }}><h3 className="display">{s.name}</h3><p>{s.summary}</p></article></Reveal>
+          <Reveal key={s.slug} delay={i * 40}><article className="j-cap" style={{ height: "100%" }}><h3 className="display">{s.name}</h3><p>{s.summary}</p><p className="j-cap-proof"><SparkLink className="j-link j-arrow" spark={`I'm interested in this: ${s.name}.\n\nHere's my situation: `} data-track="connect_intent" data-track-service={s.slug} aria-label={`Ask about ${s.name}`}>Ask about this</SparkLink></p></article></Reveal>
         ))}</div>
         <p className="j-actions" style={{ marginTop: 28 }}><Link className="btn btn-fill" href="/connect">Tell me what you need</Link></p>
       </section>
