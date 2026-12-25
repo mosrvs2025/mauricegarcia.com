@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-24",
+  "eventAt": "2026-12-24T23:59:59.000Z",
+  "title": "Ultimate+: 21 merged pull requests, 2026-12-24 to 2026-12-24",
+  "summary": "21 merged pull requests were completed between 2026-12-24 and 2026-12-24.",
+  "changed": "3.39.0: the charging screen stays, and My shift; 3.37: Alive, one living look for the whole app; 3.38.0: Alive, a new look for the whole app, and a throwing game with pool,…; 3.37.0: the helper always looks at you; 3.36.0: throw the helper at the glass, and who is behind the number",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-25T02:30:50.984Z",
+    "contentHash": "ef2da92c456087a0386adeb64874b983"
+  }
+}
