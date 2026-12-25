@@ -1,6 +1,5 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { Proposed, UpdateItem } from "@/components/ProjectParts";
 import { Reveal } from "@/components/Reveal";
 import { SurpriseMe } from "@/components/SurpriseMe";
 import { Ticker } from "@/components/Ticker";
@@ -8,10 +7,10 @@ import { WorldDoors } from "@/components/WorldDoors";
 import { CountUp } from "@/components/CountUp";
 import { career, confirmedStats } from "@/lib/profile";
 import { site } from "@/lib/site";
-import { capabilities } from "@/lib/capabilities";
+import { drawers, plateWords } from "@/lib/cabinet";
+import { Cabinet } from "@/components/Cabinet";
 import { toCard } from "@/lib/content/cards";
-import { MATURITY_LABELS, TRACK_LABELS, featuredByTrack, formatDate, listedPosts, listedProjects, listedUpdates, projectById, projectBySlug, projectsByTrack, shownNow } from "@/lib/content/query";
-import { isProposed } from "@/lib/content/visibility";
+import { MATURITY_LABELS, TRACK_LABELS, featuredByTrack, listedProjects, projectBySlug, projectsByTrack } from "@/lib/content/query";
 import { CaseAnnotation } from "@/components/CaseAnnotation";
 import { HomeShowcase } from "@/components/HomeShowcase";
 import { PlaygroundTrigger } from "@/components/PlaygroundTrigger";
@@ -37,9 +36,6 @@ const HeroField = dynamic(() => import("@/components/HeroField").then((m) => m.H
 export default async function HomePage() {
   const all = listedProjects();
   const ultimateRelease = await getUltimateRelease();
-  const now = shownNow();
-  const updates = listedUpdates().slice(0, 3);
-  const posts = listedPosts().slice(0, 2);
   const withDemo = all.filter((p) => p.links.demo);
   const demos = withDemo.map((p) => ({ title: p.title, url: p.links.demo!, slug: p.slug }));
   const ticker = all.map((p) => ({ slug: p.slug, title: p.title, theme: p.themes[0], playable: !!p.links.demo }));
@@ -48,6 +44,7 @@ export default async function HomePage() {
   const latest = projectBySlug("single-sun");
   const showcase = ["pipeline-crm", "ultron", "aetheris"].flatMap((slug) => { const p = all.find((p) => p.slug === slug); return p ? [toCard(p)] : []; });
   const lead = showcase[0];
+  const cabinet = drawers.flatMap((d) => { const p = all.find((p) => p.slug === d.slug); return p ? [{ drawer: d, card: toCard(p), words: d.locked ? plateWords[d.slug] : undefined }] : []; });
   return (
     <div className="home-page">
       {/*
@@ -97,7 +94,7 @@ export default async function HomePage() {
             <div className="hero-copy">
               <p className="lede">I&apos;m Maurice Moe. Over a decade in fraud prevention, and now I build practical software and strange digital worlds. Don&apos;t take my word for it. Open one.</p>
               <div className="j-actions">
-                <Link href="#case-files" className="btn btn-fill j-shine j-pressable">See the work <span aria-hidden="true">↘</span></Link>
+                <Link href="#cabinet" className="btn btn-fill j-shine j-pressable">Open a drawer <span aria-hidden="true">↘</span></Link>
                 <Link href="/connect" className="j-link j-arrow">Work with me</Link>
               </div>
               <div className="home-curiosity" data-float-clear><SurpriseMe demos={demos} /><Link href="/v/game" className="j-link" data-track="game_version">Play this site as a game</Link><SecretShelf /></div>
@@ -114,9 +111,9 @@ export default async function HomePage() {
         <DepthDrift target=".home-opening" />
       </section>
 
-      {latest && <LatestBuild project={latest} />}
+      <Cabinet items={cabinet} total={all.length} />
 
-      <OpenToRoles />
+      {latest && <LatestBuild project={latest} />}
 
       <Ticker items={ticker} />
 
@@ -205,72 +202,30 @@ export default async function HomePage() {
         </div></Reveal>
       </section>
 
+      <OpenToRoles />
+
       <WorldDoors worlds={(["experiences", "products", "labs"] as const).map((track) => {
         const shown = new Set([...showcase.map((c) => c.slug), ...(latest ? [latest.slug] : []), ...(spotlight ? [spotlight.slug] : []), ...(hub ? [hub.slug] : [])]);
         const rest = [...featuredByTrack(track), ...projectsByTrack(track).filter((p) => p.tier !== "featured")].filter((p) => !shown.has(p.slug));
         return { track, lead: { experiences: "Games and worlds built to be played.", products: "Software for real problems.", labs: "Experiments that start with “what if?”" }[track], total: projectsByTrack(track).length, projects: rest.map(toCard) };
       })} />
 
-      <section className="studio-wrap j-section" aria-labelledby="cap-h">
-        <Reveal><div className="j-head"><div><p className="eyebrow">Behind the work</p><h2 className="display" id="cap-h">What I build, and the proof.</h2></div></div></Reveal>
-        <ul className="j-caps">
-          {capabilities.map((c, i) => (
-            <Reveal as="li" key={c.id} delay={i * 60} className="j-cap-wrap"><div className="j-cap">
-              <h3 className="display">{c.title}</h3><p>{c.line}</p>
-              <p className="j-cap-proof">
-                {c.proof.map((slug) => projectBySlug(slug)).filter(Boolean).map((p, k) => <span key={p!.slug}>{k > 0 && " · "}<Link className="j-link" href={`/projects/${p!.slug}`}>{p!.title}</Link></span>)}
-                {c.href && <Link className="j-link j-arrow" href={c.href}>Learn with me</Link>}
-              </p>
-            </div></Reveal>
-          ))}
-        </ul>
-      </section>
-
       <BuildLogStrip />
 
-      {updates.length > 0 && (
-        <section className="studio-wrap j-section" aria-labelledby="updates-h">
-          <Reveal><div className="j-head">
-            <div><p className="eyebrow">Latest updates</p><h2 className="display" id="updates-h">What changed lately</h2></div>
-            <Link href="/updates" className="j-link j-arrow">All updates</Link>
-          </div></Reveal>
-          <ul className="j-updates">{updates.map((u, i) => { const p = projectById(u.projectId); return <Reveal as="li" key={u.id} delay={i * 80} className="j-update-wrap"><UpdateItem update={u} projectTitle={p?.title} projectSlug={p?.slug} bare /></Reveal>; })}</ul>
-        </section>
-      )}
-
-      {posts.length > 0 && (
-        <section className="studio-wrap j-section" aria-labelledby="writing-h">
-          <Reveal><div className="j-head">
-            <div><p className="eyebrow">Recent writing</p><h2 className="display" id="writing-h">Longer thoughts</h2></div>
-            <Link href="/writing" className="j-link j-arrow">All writing</Link>
-          </div></Reveal>
-          <ul className="j-updates">{posts.map((p) => (
-            <Reveal as="li" key={p.id} className="j-update-wrap"><div className="j-update"><time dateTime={p.publishedAt}>{p.publishedAt ? formatDate(p.publishedAt) : ""}</time>
-              <div><h3 className="display"><Link href={`/writing/${p.slug}`}>{p.title}</Link></h3><p>{p.description}</p>{isProposed(p) && <p style={{ marginTop: 8 }}><Proposed /></p>}</div></div></Reveal>
-          ))}</ul>
-        </section>
-      )}
-
-      {now && (
-        <Reveal><section className="j-focus" aria-labelledby="focus-h">
-          <div className="studio-wrap">
-            <p className="eyebrow" id="focus-h">Current focus</p>
-            <blockquote style={{ marginTop: 14 }}>{now.focus}</blockquote>
-            <p className="j-meta">
-              {now.reviewedBy === "owner" ? <span>Last reviewed {formatDate(now.reviewedAt)}</span> : <span>Updated {formatDate(now.reviewedAt)}</span>}
-              {isProposed(now) && <Proposed />}
-              <Link className="j-link" href="/now">More on the Now page</Link>
-            </p>
-          </div>
-        </section></Reveal>
-      )}
-
       <section className="studio-wrap j-section" aria-labelledby="work-h">
-        <Reveal><div className="j-head">
-          <div><p className="eyebrow">Work with me</p><h2 className="display" id="work-h">Got something worth building?</h2></div>
-        </div>
-        <p className="cases-intro">Tell me what it is. A rough idea and a few lines are enough to start.</p>
-        <p className="j-actions"><Link href="/connect" className="btn btn-fill j-shine j-pressable">Start a project</Link></p></Reveal>
+        <Reveal><div className="ask">
+          <div>
+            <p className="eyebrow">Work with me</p>
+            <h2 className="display" id="work-h">Got something worth building?</h2>
+            <p className="lede">A business that runs on spreadsheets, a product nobody has made, or something you can&apos;t quite explain yet.</p>
+            <p className="j-actions"><Link href="/connect" className="btn btn-fill j-shine j-pressable">Start a project</Link><Link href="/services" className="j-link j-arrow">What I build</Link></p>
+          </div>
+          <ol className="ask-steps">
+            <li><b>You tell me the idea.</b> A few rough lines are enough. I read every message myself.</li>
+            <li><b>I tell you the truth.</b> If I&apos;m the wrong person for it, I&apos;ll say so.</li>
+            <li><b>You watch it get built.</b> You see it working as it grows, not in one big reveal.</li>
+          </ol>
+        </div></Reveal>
       </section>
     </div>
   );

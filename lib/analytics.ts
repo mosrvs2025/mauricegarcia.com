@@ -5,7 +5,7 @@ import { track as vercelTrack } from "@vercel/analytics";
  * message text are ever sent. Respects Do Not Track and Global Privacy Control.
  */
 export type TrackEvent = "demo_visit" | "source_click" | "project_to_contact" | "connect_intent" | "connect_submit" | "feed_click" | "post_read" | "surprise_me" | "style_switch"
-  | "outbound_click" | "ultimate_apk_download" | "ultimate_release_click" | "scroll_depth" | "engaged_time" | "connect_start" | "connect_error" | "web_vital";
+  | "outbound_click" | "ultimate_apk_download" | "ultimate_release_click" | "scroll_depth" | "engaged_time" | "drawer_open" | "drawer_to_contact" | "connect_start" | "connect_error" | "web_vital";
 
 export function track(event: TrackEvent, params: Record<string, string> = {}) {
   if (typeof window === "undefined") return;

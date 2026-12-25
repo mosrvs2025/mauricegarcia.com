@@ -23,6 +23,7 @@ import "./identities.css";
 import "./motion.css";
 import "./launcher.css";
 import "./play.css";
+import "./cabinet.css";
 
 /*
  * Fonts, all self-hosted by next/font, only the weights each look uses. Only the default look's two faces

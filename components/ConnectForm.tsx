@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import { track } from "@/lib/analytics";
+import { takeSpark } from "@/lib/spark";
 import { CONTACT_LIMITS, EMAIL_PATTERN, contactEmail } from "@/lib/contact";
 
 type Errors = { message?: string; email?: string };
@@ -30,6 +31,7 @@ export function ConnectForm() {
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [showName, setShowName] = useState(false);
+  const [carried, setCarried] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const [tried, setTried] = useState(false);
   const messageRef = useRef<HTMLTextAreaElement>(null);
@@ -40,6 +42,12 @@ export function ConnectForm() {
   // Revealing the optional name moves focus into it (only after a click, never on first render).
   const revealed = useRef(false);
   useEffect(() => { if (showName && revealed.current) nameRef.current?.focus(); revealed.current = true; }, [showName]);
+  // An idea started elsewhere on the site (lib/spark.ts) opens the message; the caret goes to the end so they can keep typing.
+  useEffect(() => {
+    const spark = takeSpark(); if (!spark) return;
+    setMessage((m) => m || spark); setCarried(true);
+    requestAnimationFrame(() => { const el = messageRef.current; if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } });
+  }, []);
   const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent("Hello from your website")}&body=${encodeURIComponent(message)}`;
 
   function onStart() { if (!started.current) { started.current = true; track("connect_start", {}); } }
@@ -57,7 +65,7 @@ export function ConnectForm() {
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error(typeof result.error === "string" ? result.error : "");
       track("connect_submit", {});
-      setMessage(""); setEmail(""); setName(""); setShowName(false); setTried(false); setErrors({});
+      setMessage(""); setEmail(""); setName(""); setShowName(false); setTried(false); setErrors({}); setCarried(false);
       setStatus("ok");
       requestAnimationFrame(() => resultRef.current?.focus());
     } catch (error) {
@@ -83,6 +91,7 @@ export function ConnectForm() {
       <div className="cf-field">
         <label htmlFor={ids.message}>What do you have in mind?</label>
         <p className="hint" id={ids.hint}>What it is, who it&apos;s for, and what you need from me. A few lines is plenty.</p>
+        {carried && <p className="cf-spark">I brought your idea along. Add to it, or change every word.</p>}
         <textarea ref={messageRef} id={ids.message} name="message" required minLength={CONTACT_LIMITS.messageMin} maxLength={CONTACT_LIMITS.messageMax} rows={7}
           value={message} onChange={(e) => { setMessage(e.target.value); recheck(e.target.value, email); }}
           aria-invalid={errors.message ? true : undefined} aria-describedby={[ids.hint, errors.message ? ids.mErr : "", ids.count].filter(Boolean).join(" ")} />
