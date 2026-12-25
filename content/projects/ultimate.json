@@ -27,7 +27,7 @@
   ],
   "limitations": [
     "The screenshots are the app's own screens rendered on a simulated phone with sample data, not photos of a real device. The 32-second demo is a screen recording of the launcher.",
-    "The playable film at /ultimate is a web piece about the app, not the app itself. Its app screens come from the project's own screenshots; the 3D effects around them are recreated for the browser.",
+    "The playable film at /ultimate is a web piece about the app, not the app itself. Its app screens come from the project's own screenshots; the 3D effects and the live dash cam, Echo and camera views are recreated for the browser, and the readings in them are illustrations.",
     "The repository's own state document says some features are not validated on real hardware by automated tests, including the watch beacon, Air mode and Playground tracking quality, and Echo accuracy on different phones.",
     "Local AI is a small model that only proposes actions; you confirm each one.",
     "Ultimate+ and Traffic Inspector use the internet permission (SSH, sending files, network tools); only the offline Ultimate edition has none. The traffic relay has not been run against a real phone's VPN tunnel in the repository.",
@@ -38,7 +38,7 @@
     "repo": "https://github.com/mosrvs2025/ultimate-android",
     "other": [
       {
-        "label": "Play the film (interactive 3D)",
+        "label": "Try it live in your browser",
         "url": "https://www.mauricegarcia.com/ultimate"
       },
       {

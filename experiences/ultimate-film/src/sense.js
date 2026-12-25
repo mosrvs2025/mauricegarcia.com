@@ -1,0 +1,22 @@
+// The senses: sonar in the dark, a phone that feels itself move, a room built from points, another phone's eyes
+import { ST } from './shaders.js'; import { VIN } from '../../single-sun/src/core.js';
+// ---- sonar room: analytic, drawn only where a pulse has been
+export const EB = ST + `in vec2 vUv;out vec4 o;
+float bx3(vec3 o,vec3 d,vec3 b,out vec3 n){vec3 m=1./d,q=m*o,k=abs(m)*b,a=-q-k,e=-q+k;float t=max(max(a.x,a.y),a.z),f=min(min(e.x,e.y),e.z);n=-sign(d)*step(a.yzx,a.xyz)*step(a.zxy,a.xyz);return t>f||f<0.||t<0.?1e5:t;}
+float sp3(vec3 o,vec3 d,float r){float b=dot(o,d),h=b*b-dot(o,o)+r*r;return h<0.?1e5:-b-sqrt(h);}
+void main(){vec3 d=rayDir(vUv);d.y*=uMir;vec3 O=uCam;O.y*=uMir;d.y*=1.;vec3 c0=uCam;vec3 D=vec3(d.x,d.y,d.z);float T=1e5;vec3 N=vec3(0.),n;float t;
+ #define HIT(tt,nn) {t=tt;if(t>0.&&t<T){T=t;N=nn;}}
+ if(D.y<0.)HIT(-c0.y/D.y,vec3(0.,1.,0.)) HIT((-4.2-c0.z)/D.z,vec3(0.,0.,1.)) if(D.x>0.)HIT((3.6-c0.x)/D.x,vec3(-1.,0.,0.)) if(D.x<0.)HIT((-3.6-c0.x)/D.x,vec3(1.,0.,0.)) if(D.y>0.)HIT((5.2-c0.y)/D.y,vec3(0.,-1.,0.))
+ HIT(bx3(c0-vec3(-1.9,.55,-2.6),D,vec3(.75,.55,.6),n),n) HIT(bx3(c0-vec3(-1.95,1.28,-2.6),D,vec3(.42,.18,.4),n),n) HIT(bx3(c0-vec3(1.9,1.5,-3.2),D,vec3(.5,1.5,.45),n),n) HIT(bx3(c0-vec3(.9,.22,-1.7),D,vec3(.35,.22,.35),n),n)
+ vec3 S=vec3(1.75,.45,-1.5);t=sp3(c0-S,D,.45);if(t>0.&&t<T){T=t;N=normalize(c0+D*t-S);}S=vec3(-.8,.32,-1.9);t=sp3(c0-S,D,.32);if(t>0.&&t<T){T=t;N=normalize(c0+D*t-S);}
+ for(int k=0;k<3;k++){vec3 L=vec3(-2.6+float(k)*2.5,2.6,-4.);t=sp3(c0-L,D,.34);if(t>0.&&t<T){T=t;N=normalize(c0+D*t-L);}}
+ vec3 c=vec3(.0012,.0016,.003);if(T<1e4)c+=echoC(c0+D*T,N)*exp(-T*.03)*1.7;o=vec4(c,min(T,900.));}`;
+// ---- batched light lines: a, b, corner, colour+alpha, width px
+export const LNV = ST + `layout(location=0) in vec3 aA0;layout(location=1) in vec3 aB0;layout(location=2) in vec2 aC0;layout(location=3) in vec4 aD0;uniform vec2 uPx;out vec4 vC;out float vS;void main(){vec4 a=uVP*vec4(aA0*vec3(1.,uMir,1.),1.),b=uVP*vec4(aB0*vec3(1.,uMir,1.),1.);if(a.w<.05||b.w<.05){gl_Position=vec4(2.,2.,2.,1.);return;}vec2 p=a.xy/a.w,q=b.xy/b.w,d=(q-p)/uPx;d/=max(length(d),1e-4);vec2 n=vec2(-d.y,d.x);float w=aD0.w>1.5?3.4:1.9;vec4 r=aC0.x<.5?a:b;r.xy+=(n*aC0.y*w*2.+d*(aC0.x*2.-1.)*w)*uPx*r.w;gl_Position=r;vC=vec4(aD0.rgb,fract(min(aD0.w,1.999)-1e-4));if(aD0.w<=1.)vC.a=aD0.w;vS=aC0.y;}`;
+export const LNF = `precision highp float;in vec4 vC;in float vS;out vec4 o;void main(){float e=exp(-vS*vS*5.5);o=vec4(vC.rgb*vC.a*e*1.6,0.);}`;
+// ---- the scanned room
+export const PCV = ST + `layout(location=0) in vec4 aQ;layout(location=1) in vec4 aR;uniform vec4 uRo,uRm;uniform vec3 uLs;uniform float uPH;out vec4 vC;void main(){float c=cos(uRm.x),s=sin(uRm.x);float a=fract(atan(aQ.x,aQ.z)/6.2832+.5);float t=(uRm.y-a-aR.y*.10)*3.2;float k=clamp(t,0.,1.);k=1.-pow(1.-k,3.);vec3 q=vec3(aQ.x*c+aQ.z*s,aQ.y,aQ.z*c-aQ.x*s)*uRo.w+uRo.xyz;vec3 w=mix(uLs,q,k);w.y+=sin(k*3.14)*.12;w+=(aR.xzy-.5)*.35*(1.-k)*k;gl_Position=uVP*vec4(w*vec3(1.,uMir,1.),1.);if(t<=0.||uRm.w<.01){gl_Position=vec4(2.,2.,2.,1.);}
+ float nw=dot(normalize(vec3(aR.z*c+aR.w*s,0.,aR.w*c-aR.z*s)+1e-4),normalize(uCam-w));float hot=exp(-max(t-1.,0.)*1.4);vec3 col=mix(vec3(.10,.85,.80),vec3(.55,.35,1.),sat(aQ.y/1.25));col=mix(col,vec3(1.,.75,.35),aQ.w);vC=vec4(col*(.26+.34*aR.x)+vec3(.7,1.,1.)*hot*.34,1.);vC.rgb*=uRm.w;float z=gl_Position.w;gl_PointSize=clamp(uRo.w*.0085*uPH/(uTan.y*max(z,.1)),1.4,9.);}`;
+export const PCF = `precision highp float;in vec4 vC;out vec4 o;void main(){vec2 u=gl_PointCoord*2.-1.;float d=dot(u,u);if(d>1.)discard;o=vec4(vC.rgb*(1.-d*.55),0.);}`;
+// ---- what the other phone sees, turned into a picture
+export const FDF = ST + `in vec2 vUv;uniform sampler2D uFi;uniform vec4 uFv;out vec4 o;void main(){vec2 u=vec2(vUv.x,1.-vUv.y);float g=step(.985,h12(vec2(floor(u.y*46.),floor(uTime*24.))))*uFv.x;u.x+=g*.05*sin(uTime*90.);vec3 c=max(texture(uFi,u).rgb,0.);c=c*2.1;c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(sat(c),vec3(1./2.2));c*=1.-.35*dot(u-.5,u-.5)*2.;c+=(h12(gl_FragCoord.xy+fract(uTime)*77.)-.5)*.045;c=mix(c,vec3(h12(floor(u*vec2(80.,90.))+floor(uTime*30.)))*.5,uFv.x*.8);vec2 q=abs(u-.5);float cr=step(max(q.x-.455,q.y-.462),0.)*step(-.004,max(q.x-.455,q.y-.462))*step(.40,q.x)*step(.41,q.y);c=mix(c,vec3(1.),cr*.85);float rd=smoothstep(.020,.014,length((u-vec2(.085,.915))*vec2(.9,1.)));c=mix(c,vec3(1.,.18,.24),rd*(.55+.45*sin(uTime*5.)));o=vec4(c,1.);}`;
