@@ -72,7 +72,7 @@ test("Learn: lessons need real YouTube ids, the channel link is never invented, 
 
 test("style switcher: boot script is valid, always sets data-skin, only applies known styles, and sends legacy pages to the classic look", () => {
   const run = (path: string, search: string, saved: string | null, blocked = false) => {
-    const store: Record<string, string> = saved ? { "mg-skin": saved } : {};
+    const store: Record<string, string> = saved ? { "mg-skin-v2": saved } : {};
     const attrs: Record<string, string> = {};
     const blockedStorage = () => { throw new Error("storage blocked"); };
     const localStorage = blocked
@@ -90,12 +90,12 @@ test("style switcher: boot script is valid, always sets data-skin, only applies 
   assert.equal(run("/projects", "", "paper").attrs["data-kind"], "classic");
   for (const id of ["living-galaxy", "open-case", "rogue-instrument", "unauthorized-manual", "workshop", "paper", "terminal", "pop", "glass", "swiss", "arcade"]) {
     assert.equal(run("/projects", `?skin=${id}`, null).attrs["data-skin"], id, `shareable ?skin=${id} link`);
-    assert.equal(run("/projects", `?skin=${id}`, null).store["mg-skin"], id, `?skin=${id} is remembered`);
+    assert.equal(run("/projects", `?skin=${id}`, null).store["mg-skin-v2"], id, `?skin=${id} is remembered`);
   }
   assert.equal(run("/projects", "?skin=rogue-instrument", "paper").attrs["data-skin"], "rogue-instrument", "a shared link beats the saved choice");
   const reset = run("/projects", "?skin=default", "paper");
   assert.equal(reset.attrs["data-skin"], "living-galaxy", "?skin=default returns to the default look");
-  assert.equal(reset.store["mg-skin"], undefined, "...and forgets the saved choice");
+  assert.equal(reset.store["mg-skin-v2"], undefined, "...and forgets the saved choice");
   assert.equal(run("/projects", "?skin=<script>", null).attrs["data-skin"], "living-galaxy", "unknown values are ignored");
   assert.equal(run("/projects", "", "evil\"quote").attrs["data-skin"], "living-galaxy");
   assert.equal(run("/projects", "?skin=terminal", null, true).attrs["data-skin"], "terminal", "blocked storage still honours a shared link for the page");

@@ -55,7 +55,7 @@ export const isSkin = (v: unknown): v is SkinKey => typeof v === "string" && SIT
 export const kindOf = (id: string): SkinKind => (skinMeta(id).group === "identity" ? "identity" : "classic");
 export const skinMeta = (id: string) => SITE_SKINS.find((s) => s.id === id) ?? SITE_SKINS[0];
 
-export const STORAGE_KEY = "mg-skin";
+export const STORAGE_KEY = "mg-skin-v2";
 /** The skin that older standalone pages (and the preserved "classic" chrome around them) always use. */
 export const LEGACY_SKIN: SkinKey = "workshop";
 /** Pages that carry their own older styles keep the classic look. */
