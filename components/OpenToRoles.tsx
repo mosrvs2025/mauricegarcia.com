@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { openRoles } from "@/lib/profile";
 import { linkedInUrl } from "@/lib/site";
 
 /**
@@ -12,7 +13,7 @@ export function OpenToRoles() {
       <div className="studio-wrap open-roles-inner">
         <div className="open-roles-copy">
           <p className="eyebrow">Open to roles</p>
-          <p>Fraud prevention, AML, AI operations and operations. Greater LA / Long Beach or remote.</p>
+          <p>{openRoles.line}</p>
         </div>
         <p className="open-roles-links">
           {linkedin ? <a href={linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a> : null}

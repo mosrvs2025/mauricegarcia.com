@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Black, DM_Sans, Fraunces, IBM_Plex_Sans, Instrument_Sans, Manrope, Public_Sans, Saira_Condensed, Space_Grotesk } from "next/font/google";
+import { Archivo_Black, Bricolage_Grotesque, DM_Sans, Fraunces, IBM_Plex_Sans, Instrument_Sans, Manrope, Public_Sans, Saira_Condensed, Space_Grotesk } from "next/font/google";
 import { ActionTracker } from "@/components/ActionTracker";
+import { AlfieAssistant } from "@/components/AlfieAssistant";
 import { Analytics } from "@/components/Analytics";
 import { EngagementTracker } from "@/components/EngagementTracker";
 import { Footer } from "@/components/Footer";
+import { GalaxyBackdrop } from "@/components/GalaxyBackdrop";
 import { Header } from "@/components/Header";
 import { IntroOverlay } from "@/components/IntroOverlay";
 import { VercelTelemetry } from "@/components/VercelTelemetry";
@@ -24,10 +26,12 @@ import "./motion.css";
 import "./launcher.css";
 import "./play.css";
 import "./cabinet.css";
+import "./galaxy.css";
+import "./alfie.css";
 
 /*
  * Fonts, all self-hosted by next/font, only the weights each look uses. Only the default look's two faces
- * (Workshop: Fraunces + Instrument Sans) are preloaded; every other face is declared but preload:false, so the
+ * (Living Galaxy: Bricolage Grotesque + Instrument Sans) are preloaded; every other face is declared but preload:false, so the
  * browser fetches it only when a visitor actually switches to a skin that uses it. Semantic tokens
  * (--font-display, --font-sans) are set per skin in app/tokens.css.
  */
@@ -39,10 +43,12 @@ const archivoBlack = Archivo_Black({ subsets: ["latin"], variable: "--font-archi
 const publicSans = Public_Sans({ subsets: ["latin"], variable: "--font-public-sans", display: "swap", weight: "variable", preload: false });
 // Space Grotesk is also used by the /lab Neo-Pop demo; load it once here so lab/fonts.ts can reuse the variable.
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap", weight: ["400", "500"], preload: false });
-// Workshop (the default) plus Paper, Neo-Pop and Glass. Preloaded because Workshop is the first look visitors see.
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
+// Workshop, Paper and Glass display face.
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"], preload: false });
+// Living Galaxy (the default): the two faces a first visit needs, so they are the only ones preloaded.
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap", weight: "variable" });
 const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
-const fontVars = [manrope, dmSans, saira, plex, archivoBlack, publicSans, spaceGrotesk, fraunces, instrument].map((f) => f.variable).join(" ");
+const fontVars = [manrope, dmSans, saira, plex, archivoBlack, publicSans, spaceGrotesk, fraunces, bricolage, instrument].map((f) => f.variable).join(" ");
 
 export const viewport: Viewport = { themeColor: skinMeta(DEFAULT_SKIN).themeColor, colorScheme: "light dark" };
 
@@ -68,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
       </head>
       <body className="min-h-screen antialiased">
+        <GalaxyBackdrop />
         <IntroOverlay />
         <a href="#main" className="skip-link">Skip to content</a>
         <Analytics />
@@ -82,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <ContactRail />
         <Playground />
+        <AlfieAssistant />
         <FloatGuard />
       </body>
     </html>

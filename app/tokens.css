@@ -7,8 +7,8 @@
  *   Semantic tokens      --j-*       bg, surface, ink/text, muted, accent, link, light/shadow (material), status colours
  *   Type tokens          --j-display-* / --j-stretch / --font-display / --font-sans
  *
- * Workshop (classic) is the default look visitors see. Its tokens live on html[data-skin="workshop"] below (and in
- * app/skins.css for a few older-skin extras). The server and the boot script always set data-skin, so those tokens
+ * Living Galaxy is the default look visitors see. Its tokens live on html[data-skin="living-galaxy"] below; its glass
+ * recipes and backdrop are in app/galaxy.css. Workshop, the previous default, follows it. The server and the boot script always set data-skin, so those tokens
  * apply on a first visit and with JavaScript off. SOFTWORKS tokens also stay on :root as the identity base, and are
  * overridden whenever data-skin is set. MERCURY (rogue-instrument) and PARALLAX (unauthorized-manual) are defined
  * here too; the skin ids are kept so existing ?skin= links and saved choices still work. Material recipes and
@@ -95,7 +95,31 @@ html[data-skin="unauthorized-manual"] {
 }
 
 /*
- * Workshop (classic). The default look: dark and warm, Fraunces and Instrument Sans. Also what the older
+ * Living Galaxy. The default look, in the palette of the Ultimate+ app: a deep void, emerald-teal aurora, violet-indigo
+ * nebulae and starlight, with every surface cut from the same smoked glass. --g-* are its material values.
+ */
+html[data-skin="living-galaxy"] {
+  color-scheme: dark;
+  --j-bg: #070812; --j-surface: #10131f; --j-line: #262b40; --j-line-strong: #4b5375;
+  --j-text: #eef2ff; --j-muted: #b3bbd6; --j-accent: #3ee6c4; --j-accent-hover: #7af3da; --j-accent-ink: #04211b;
+  --j-link: #eef2ff; --j-link-hover: #3ee6c4;
+  --j-play: #3ee6c4; --j-play-ink: #04211b; --j-soft-accent: #1b1a3d;
+  --j-accent-rgb: 62,230,196; --j-text-rgb: 238,242,255; --j-shadow: none; --j-light: #ffffff; --j-outline: #4b5375;
+  --j-ok: #7af3c4; --j-warn: #ffd27a; --j-warn-bg: #2b2210; --j-warn-line: #7d6126; --j-danger-bg: #2d1220; --j-danger-line: #ff7d9c;
+  --j-radius: 26px; --j-radius-sm: 16px; --j-bw: 1px; --j-aurora: 0; --j-ease: cubic-bezier(.2,.8,.2,1);
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --j-stretch: 100%; --j-display-weight: 700; --j-display-track: -.04em; --j-display-case: none; --j-display-leading: 1;
+  --j-hero-size: clamp(2.9rem, 5vw, 4.55rem); --j-hero-size-m: clamp(2.05rem, 10.7vw, 3.6rem); --j-h1: clamp(2.6rem, 5.6vw, 4.6rem); --j-h2: clamp(2.1rem, 3.9vw, 3.4rem); --j-h3: clamp(1.3rem, 2vw, 1.55rem);
+  --j-kicker-track: .02em; --j-body-size: 1.0625rem; --j-body-leading: 1.65;
+  --g-aurora: #26b8a0; --g-mint: #3ee6c4; --g-indigo: #6c5ce7; --g-violet: #8b6bff; --g-lilac: #b9a8ff;
+  --g-glass: rgb(16 19 34 / .62); --g-glass-deep: rgb(11 13 25 / .86); --g-glass-solid: #0f1220;
+  --g-sheen: rgb(255 255 255 / .085); --g-hair: rgb(202 214 255 / .17); --g-hair-hot: rgb(202 240 255 / .36); --g-spec: rgb(255 255 255 / .22);
+  --g-drop: 0 24px 60px -28px rgb(0 0 0 / .85); --g-veil: 7 8 18;
+}
+
+/*
+ * Workshop (classic). Dark and warm, Fraunces and Instrument Sans. Also what the older
  * standalone pages (coaching, shop, ads, studio, lab, v) always show.
  */
 html[data-skin="workshop"] {
@@ -124,6 +148,9 @@ html[data-skin="workshop"] .display, html[data-skin="paper"] .display, html[data
   --lp-case: #05070a; --lp-case-edge: #3a424c; --lp-screen: #0f1620; --lp-screen-low: #0a0e15; --lp-tile: #1a2430; --lp-line: #2f3d4c; --lp-text: #eef3f7; --lp-muted: #a6b3c0;
   --lp-goo-a: #9a86f0; --lp-goo-b: #4fb4ec; --lp-band: #f2c063; --lp-face: #0b1019; --lp-eye: #ffffff;
 }
+
+/* Alfie, the assistant (components/alfie). The same character in every skin, so his colours are fixed; his panel uses the skin's tokens. */
+:root { --alfie-a:#3ef2c6; --alfie-b:#5c9bff; --alfie-c:#a777ff; --alfie-orb:#0e131f; --alfie-orb-deep:#05070d; --alfie-rim:#9fb8ff; --alfie-eye:#ffffff; }
 
 /* The dark plate for projects with no public picture (app/cabinet.css). It is a dark room in every skin, so these stay fixed. */
 :root { --plate-bg:#0b0a09; --plate-bar:#1d1a17; --plate-ink:#fff3e4; --plate-light:rgb(255 236 214 / .2); }

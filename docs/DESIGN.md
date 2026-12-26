@@ -1,8 +1,19 @@
-# Design system: three identities, three compositions
+# Design system: Living Galaxy, and three identities
 
-The site has one component tree and ten skins. Three of them are first-class **identities** and lead the switcher; seven older skins stay available under "More skins". Everything is driven by `<html data-skin="…" data-kind="identity|classic">`. Nothing is cloned per skin.
+The site has one component tree and eleven skins. **Living Galaxy** is the default and leads the switcher, followed by three first-class **identities**; seven older skins stay available under "More skins". Everything is driven by `<html data-skin="…" data-kind="identity|classic">`. Nothing is cloned per skin.
 
-The three identities are **different interface compositions, not token swaps**: each has its own navigation geometry, hero arrangement, project layout, material and motion. The approved spec is [`docs/redesign/spec.md`](redesign/spec.md); the before screenshots are in `docs/redesign/before/` and the after set in `docs/redesign/after/`.
+## Living Galaxy (the default)
+
+`living-galaxy` takes its palette from the Ultimate+ app: a deep void, emerald-teal aurora, violet-indigo nebulae and starlight. Two ideas carry it.
+
+- **One sky.** `components/GalaxyBackdrop.tsx` is a fixed, decorative layer: two small textures painted by `scripts/galaxy-nebula.py` (about 15 KB each, one per orientation) with CSS stars. Only `transform` and `opacity` animate, it stands still under reduced motion, and other skins never download it.
+- **One material.** Every card is the same smoked glass: `--glass` (a sheen over a translucent fill), a 1px `--g-hair` hairline and a lit top edge (`--glass-edge`). Hover lifts it and catches light; press gives a little. Real `backdrop-filter` is kept to a few surfaces (header, hero reel, contact form, Alfie, the phone rail), because blurring a dozen cards over a moving sky is what makes phones stutter.
+
+Type is Bricolage Grotesque for display and Instrument Sans for text. Section labels are sentence case. It uses the two-column hero (`data-kind="classic"`). Values are the `--g-*` tokens in `app/tokens.css`; recipes are in `app/galaxy.css`. The live strip, flagship grid and Alfie appear in every skin (`app/alfie.css`).
+
+## The three identities
+
+They are **different interface compositions, not token swaps**: each has its own navigation geometry, hero arrangement, project layout, material and motion. The approved spec is [`docs/redesign/spec.md`](redesign/spec.md); the before screenshots are in `docs/redesign/before/` and the after set in `docs/redesign/after/`.
 
 | Identity (`data-skin`) | Design system | Fonts (next/font) | Navigation | Hero | Work |
 | --- | --- | --- | --- | --- | --- |
@@ -12,7 +23,7 @@ The three identities are **different interface compositions, not token swaps**: 
 
 The ids are older than the names. They are kept so shared `?skin=` links and saved choices keep working.
 
-Older skins: `workshop` (the default look first-time visitors see, shown as "Workshop (classic)"), `paper`, `terminal`, `pop`, `glass`, `swiss`, `arcade`. They keep their own looks, typography and the older two-column hero with the `HomeShowcase` reel.
+Older skins: `workshop` (the default before Living Galaxy, shown as "Workshop (classic)"), `paper`, `terminal`, `pop`, `glass`, `swiss`, `arcade`. They keep their own looks, typography and the older two-column hero with the `HomeShowcase` reel.
 
 ## Where things live
 
@@ -20,7 +31,7 @@ Older skins: `workshop` (the default look first-time visitors see, shown as "Wor
 | --- | --- |
 | `lib/skin.ts` | Skin registry (ids, names, swatches, fonts, theme colours), default, legacy rules, and `SKIN_BOOT_SCRIPT` |
 | `lib/skin-client.ts` | `applySkin` (cross-fade via View Transitions, instant under reduced motion), font warm-up, `useSkin` |
-| `app/layout.tsx` | next/font setup. Only Fraunces and Instrument Sans (Workshop, the default) are preloaded; every other face is `preload: false` and only the weights the spec names are requested |
+| `app/layout.tsx` | next/font setup. Only Bricolage Grotesque and Instrument Sans (Living Galaxy, the default) are preloaded; every other face is `preload: false` and only the weights the spec names are requested |
 | `app/tokens.css` | `--brand-*` source values and the semantic `--j-*` tokens for each identity (the only place identity colours are written) |
 | `app/identities.css` | Material primitives and the three compositions. Sections: shared pieces, shared identity base, SOFTWORKS, MERCURY, PARALLAX, motion and fallbacks |
 | `app/skins.css` | Switcher UI and the seven older skins' overrides |
@@ -41,7 +52,7 @@ Older skins: `workshop` (the default look first-time visitors see, shown as "Wor
 
 ### How a skin is chosen
 
-`SKIN_BOOT_SCRIPT` runs in `<head>` before first paint and always sets `data-skin` (and `data-kind`), from the shareable `?skin=<id>` link, then the saved choice (`localStorage["mg-skin"]`), then the default. `?skin=default` forgets the saved choice. Legacy routes (`coaching`, `ai-receptionist`, `shop`, `ads`, `studio`, `lab`, `v`) always show `workshop`; on those pages the switcher saves the choice and takes the visitor home to see it. Alt+Shift+S opens the switcher; 1 to 3 pick an identity while it is open. The server renders `data-skin="workshop"`, so with JavaScript off the site is Workshop.
+`SKIN_BOOT_SCRIPT` runs in `<head>` before first paint and always sets `data-skin` (and `data-kind`), from the shareable `?skin=<id>` link, then the saved choice (`localStorage["mg-skin"]`), then the default. `?skin=default` forgets the saved choice. Legacy routes (`coaching`, `ai-receptionist`, `shop`, `ads`, `studio`, `lab`, `v`) always show `workshop`; on those pages the switcher saves the choice and takes the visitor home to see it. Alt+Shift+S opens the switcher; 1 to 4 pick a look while it is open. The server renders `data-skin="living-galaxy"`, so with JavaScript off the site is Living Galaxy.
 
 ### Adding or changing a skin
 

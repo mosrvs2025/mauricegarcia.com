@@ -58,7 +58,8 @@ test("existing capabilities were not removed: studio, sync, learn, lab, skins, c
   // The seven older skins must stay; the three identities (Open Case, Rogue Instrument, Unauthorized Manual) lead the list.
   for (const id of ["workshop", "paper", "terminal", "pop", "glass", "swiss", "arcade"]) assert.ok(SITE_SKINS.some((s) => s.id === id), `skin ${id} was removed`);
   for (const id of ["open-case", "rogue-instrument", "unauthorized-manual"]) assert.ok(SITE_SKINS.some((s) => s.id === id), `identity ${id} was removed`);
-  assert.equal(SITE_SKINS.length, 10, "site styles were removed or added without updating the guardrail");
+  assert.ok(SITE_SKINS.some((s) => s.id === "living-galaxy"), "the flagship look was removed");
+  assert.equal(SITE_SKINS.length, 11, "site styles were removed or added without updating the guardrail");
   assert.ok(fs.readdirSync("app/lab/[skin]").length > 0);
 });
 

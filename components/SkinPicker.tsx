@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { applySkin, syncSkinToRoute, useSkin } from "@/lib/skin-client";
-import { CLASSIC_SKINS, IDENTITY_SKINS, LEGACY_PREFIXES, STORAGE_KEY, skinMeta, type SkinKey } from "@/lib/skin";
+import { CLASSIC_SKINS, LEAD_SKINS, LEGACY_PREFIXES, STORAGE_KEY, skinMeta, type SkinKey } from "@/lib/skin";
 
 export const IDENTITY_SHORTCUT_LABEL = "Alt+Shift+S";
 const OPEN_EVENT = "mg-identity-open";
@@ -36,11 +36,11 @@ export function SkinRuntime() {
 
 type Radio = { id: SkinKey; name: string; note: string; swatch: readonly string[]; specimen: string; fonts: readonly string[] };
 
-/** The three identities as large previews: each card is set in its own display face, so opening the menu also fetches those fonts. */
+/** Living Galaxy and the three identities as large previews: each card is set in its own display face, so opening the menu also fetches those fonts. */
 function IdentityCards({ skin, onPick }: { skin: SkinKey; onPick: (id: SkinKey) => void }) {
   return (
     <ul className="j-id-list" role="radiogroup" aria-label="Site identity">
-      {(IDENTITY_SKINS as readonly Radio[]).map((s, i) => (
+      {(LEAD_SKINS as readonly Radio[]).map((s, i) => (
         <li key={s.id}>
           <button type="button" role="radio" aria-checked={s.id === skin} className="j-id" data-id={s.id} onClick={() => onPick(s.id)}>
             <span className="j-id-prev" aria-hidden="true" style={{ background: s.swatch[0], color: s.swatch[1], fontFamily: `var(${s.fonts[0]}), system-ui, sans-serif` }}>
@@ -72,8 +72,8 @@ function ClassicSkins({ skin, onPick }: { skin: SkinKey; onPick: (id: SkinKey) =
 }
 
 /**
- * The identity switcher: Softworks, Mercury and Parallax first (ids open-case, rogue-instrument, unauthorized-manual), "More skins" for the older ones.
- * Reachable from the header (desktop and the mobile menu) and the footer on every page, plus Alt+Shift+S, and 1 to 3 while open.
+ * The identity switcher: Living Galaxy, then Softworks, Mercury and Parallax (ids open-case, rogue-instrument, unauthorized-manual), "More skins" for the older ones.
+ * Reachable from the header (desktop and the mobile menu) and the footer on every page, plus Alt+Shift+S, and 1 to 4 while open.
  * Remembered per browser; also shareable as ?skin=.
  */
 export function SkinPicker({ mobile = false }: { mobile?: boolean }) {
@@ -95,7 +95,7 @@ export function SkinPicker({ mobile = false }: { mobile?: boolean }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { setOpen(false); btn.current?.focus(); return; }
       const n = Number(e.key);
-      if (n >= 1 && n <= IDENTITY_SKINS.length && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); pick(IDENTITY_SKINS[n - 1].id, () => setOpen(false)); }
+      if (n >= 1 && n <= LEAD_SKINS.length && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); pick(LEAD_SKINS[n - 1].id, () => setOpen(false)); }
     };
     const onDown = (e: MouseEvent) => { if (!(e.target as Element).closest(".j-skin")) setOpen(false); };
     document.addEventListener("keydown", onKey); document.addEventListener("mousedown", onDown);
@@ -112,7 +112,7 @@ export function SkinPicker({ mobile = false }: { mobile?: boolean }) {
       </button>
       {open && (
         <div className="j-skin-menu" id={menuId} ref={menu} role="group" aria-label="Choose a site identity">
-          <p className="j-skin-head"><span>Site identity</span>{!mobile && <span className="j-skin-kbd"><kbd>{IDENTITY_SHORTCUT_LABEL}</kbd> to open · <kbd>1</kbd>–<kbd>3</kbd> to pick</span>}</p>
+          <p className="j-skin-head"><span>Site identity</span>{!mobile && <span className="j-skin-kbd"><kbd>{IDENTITY_SHORTCUT_LABEL}</kbd> to open · <kbd>1</kbd>–<kbd>{LEAD_SKINS.length}</kbd> to pick</span>}</p>
           <IdentityCards skin={skin} onPick={(id) => pick(id, () => setOpen(false))} />
           <button type="button" className="j-more-toggle" aria-expanded={more} aria-controls={`${menuId}-more`} onClick={() => setMore(!more)}>
             More skins ({CLASSIC_SKINS.length}) <span aria-hidden="true">{more ? "−" : "+"}</span>
@@ -126,7 +126,7 @@ export function SkinPicker({ mobile = false }: { mobile?: boolean }) {
   );
 }
 
-/** A quiet always-visible row for the footer: the three identities, and the older skins under a disclosure. Works on every page. */
+/** A quiet always-visible row for the footer: Living Galaxy and the three identities, and the older skins under a disclosure. Works on every page. */
 export function FooterIdentity() {
   const skin = useSkin();
   const [more, setMore] = useState(false);
@@ -134,7 +134,7 @@ export function FooterIdentity() {
     <div className="j-foot-id" role="group" aria-label="Site identity">
       <p className="eyebrow">Identity <span className="j-muted">· or press {IDENTITY_SHORTCUT_LABEL}</span></p>
       <div className="j-foot-id-row" role="radiogroup" aria-label="Choose an identity">
-        {(IDENTITY_SKINS as readonly Radio[]).map((s) => (
+        {(LEAD_SKINS as readonly Radio[]).map((s) => (
           <button key={s.id} type="button" role="radio" aria-checked={s.id === skin} data-id={s.id} onClick={() => pick(s.id)}>
             <span className="j-skin-dots" aria-hidden="true">{s.swatch.map((c) => <i key={c} style={{ background: c }} />)}</span>{s.name}
           </button>

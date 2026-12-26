@@ -14,7 +14,7 @@ Preserve the live demos, interactive project presentation, media previews and si
 
 ## Design system
 
-The site has three switchable identities (SOFTWORKS, MERCURY and PARALLAX; their ids are still `open-case`, `rogue-instrument` and `unauthorized-manual`) and seven older skins, all driven by tokens. Workshop (classic, id `workshop`) is the default look first-time visitors see. Each identity is its own composition (navigation geometry, hero, project layout, material, motion); see `docs/redesign/spec.md`. Read `docs/DESIGN.md` before changing any styling, and extend the tokens or shared rules instead of adding one-off overrides. Annotations must be true and sourced.
+The site opens in Living Galaxy (id `living-galaxy`, styles in `app/galaxy.css`), the default look first-time visitors see. It also has three switchable identities (SOFTWORKS, MERCURY and PARALLAX; their ids are still `open-case`, `rogue-instrument` and `unauthorized-manual`) and seven older skins, all driven by tokens. Workshop (classic, id `workshop`) was the default before it and is still what the legacy pages show. Each identity is its own composition (navigation geometry, hero, project layout, material, motion); see `docs/redesign/spec.md`. Read `docs/DESIGN.md` before changing any styling, and extend the tokens or shared rules instead of adding one-off overrides. Annotations must be true and sourced.
 
 ## Non-negotiables (any agent or contributor)
 

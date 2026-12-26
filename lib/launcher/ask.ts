@@ -1,8 +1,8 @@
 import { abs, site } from "@/lib/site";
 
 /**
- * One-tap handoff, the way the launcher does it: this site never answers a question itself and never sends one
- * anywhere. It builds a link to the visitor's own assistant; the question travels only when they tap it.
+ * One-tap handoff, the way the launcher does it: this demo never answers a question itself and never sends one
+ * anywhere (Alfie, the site assistant, is separate: docs/ALFIE.md). It builds a link to the visitor's own assistant; the question travels only when they tap it.
  */
 export type Assistant = { id: "claude" | "chatgpt" | "gemini" | "grok"; name: string; /** false: the site has no documented way to fill in its box, so the question is only copied. */ prefill: boolean; url: (prompt: string) => string };
 

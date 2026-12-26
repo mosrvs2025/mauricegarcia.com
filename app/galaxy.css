@@ -1,0 +1,135 @@
+/*
+ * Living Galaxy: the default look. One idea, borrowed from the Ultimate+ app: a living sky, and everything you touch is
+ * the same smoked glass in front of it. Values are the --g-* tokens in app/tokens.css.
+ *
+ * Only a few surfaces blur what is behind them (header, the hero reel, menus, Alfie, the contact form). The rest use the
+ * same fill, hairline and lit top edge without the filter: over a slow, soft sky they look alike and cost nothing.
+ */
+.galaxy { display:none; }
+html[data-skin="living-galaxy"] body { background:transparent; }
+html[data-skin="living-galaxy"] .galaxy { display:block; position:fixed; z-index:-1; inset:0; height:100lvh; overflow:hidden; pointer-events:none; contain:strict; }
+.galaxy i { position:absolute; inset:0; display:block; }
+.gx-cloud { inset:-12% !important; background:url("/skins/galaxy-wide.webp") center/cover no-repeat; animation:gx-drift 96s ease-in-out infinite alternate; }
+.gx-glow { inset:-20% !important; background:radial-gradient(38% 34% at 76% 22%, var(--g-violet), transparent 70%), radial-gradient(34% 30% at 18% 74%, var(--g-aurora), transparent 72%); opacity:.13; animation:gx-breathe 38s ease-in-out infinite alternate; }
+.gx-stars { inset:-6% !important; background-image:radial-gradient(1.3px 1.3px at 24px 38px, var(--j-text), transparent), radial-gradient(1px 1px at 142px 96px, var(--j-text), transparent), radial-gradient(1px 1px at 226px 210px, var(--g-lilac), transparent), radial-gradient(1.6px 1.6px at 300px 64px, var(--j-text), transparent), radial-gradient(1px 1px at 84px 262px, var(--g-mint), transparent), radial-gradient(1px 1px at 338px 300px, var(--j-text), transparent); background-size:367px 341px; opacity:.6; }
+.gx-twinkle { background-size:523px 479px; background-position:120px 80px; animation:gx-twinkle 7s ease-in-out infinite alternate; }
+/* Keeps the sky dim enough to read over, and dimmest where the page's text sits. */
+.gx-veil { background:linear-gradient(90deg, rgb(var(--g-veil) / .62), rgb(var(--g-veil) / .28) 62%, rgb(var(--g-veil) / .4)); }
+@keyframes gx-drift { from { transform:translate3d(-2.5%,-1.5%,0) scale(1.02); } to { transform:translate3d(2.5%,2%,0) scale(1.12) rotate(1.4deg); } }
+@keyframes gx-breathe { to { transform:translate3d(-7%,6%,0) scale(1.15); opacity:.22; } }
+@keyframes gx-twinkle { from { opacity:.15; } to { opacity:.7; } }
+@media (max-width:760px) { .gx-cloud { background-image:url("/skins/galaxy-tall.webp"); } .gx-veil { background:rgb(var(--g-veil) / .55); } }
+@media (prefers-reduced-motion:reduce) { .galaxy i { animation:none; } }
+@media (forced-colors:active) { html[data-skin="living-galaxy"] .galaxy { display:none; } }
+
+/* ---------------- Glass ---------------- */
+html[data-skin="living-galaxy"] {
+  --glass:linear-gradient(180deg, var(--g-sheen), transparent 46%), var(--g-glass);
+  --glass-edge:inset 0 1px 0 var(--g-spec), inset 0 -1px 0 rgb(0 0 0 / .3);
+}
+html[data-skin="living-galaxy"] :is(.j-surface, .j-panel, .j-cap, .j-callout, .j-feat, .j-tile-link, .j-lead, .home-showcase, .cab-grid, .cab-tray, .connect-panel, .wd-link, .fl-card, .j-empty, .atmo, .alfie-trigger, .ca-btn, .j-tick, .cx-btn:not(.cx-email)) { background:var(--glass); border-color:var(--g-hair); box-shadow:var(--glass-edge), var(--g-drop); }
+html[data-skin="living-galaxy"] :is(.atmo, .alfie-trigger, .ca-btn, .j-tick, .cx-btn:not(.cx-email)) { box-shadow:var(--glass-edge); }
+html[data-skin="living-galaxy"] :is(.j-skin-menu, .ca-panel, .secret-shelf, .j-lightbox) { background:linear-gradient(180deg, var(--g-sheen), transparent 30%), var(--g-glass-solid); border-color:var(--g-hair-hot); box-shadow:var(--glass-edge), var(--g-drop); }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  html[data-skin="living-galaxy"] :is(.site-header, .alfie-panel, .cx-rail) { -webkit-backdrop-filter:blur(22px) saturate(1.5); backdrop-filter:blur(22px) saturate(1.5); }
+  @media (min-width:761px) { html[data-skin="living-galaxy"] :is(.home-showcase, .connect-panel, .alfie-pill) { -webkit-backdrop-filter:blur(18px) saturate(1.4); backdrop-filter:blur(18px) saturate(1.4); } }
+}
+/* Pressing glass: it lifts and catches light on hover, and gives a little under a finger. */
+html[data-skin="living-galaxy"] :is(.j-panel, .j-cap, .j-feat, .j-tile-link, .wd-link, .fl-card, .alfie-trigger, .j-tick):hover { border-color:var(--g-hair-hot); box-shadow:inset 0 1px 0 rgb(255 255 255 / .38), 0 30px 70px -30px color-mix(in srgb, var(--g-violet) 60%, black); }
+html[data-skin="living-galaxy"] :is(.btn, .cx-btn, .fl-go, .nav-cta, .menu-toggle, .alfie-pill, .alfie-chip, .j-chips button):active { transform:scale(.97); }
+
+/* ---------------- Chrome ---------------- */
+html[data-skin="living-galaxy"] .site-header { top:12px; width:min(1328px, calc(100% - 32px)); margin:12px auto 0; border:1px solid var(--g-hair); border-radius:24px; background:linear-gradient(180deg, var(--g-sheen), transparent 60%), var(--g-glass-deep); box-shadow:var(--glass-edge), var(--g-drop); }
+html[data-skin="living-galaxy"] .nav-bar { width:auto; height:72px; margin:0; padding:0 16px 0 14px; }
+html[data-skin="living-galaxy"] .desktop-nav { color:var(--j-muted); gap:22px; }
+html[data-skin="living-galaxy"] .desktop-nav a::after { height:2px; border-radius:2px; background:linear-gradient(90deg, var(--g-mint), var(--g-violet)); }
+html[data-skin="living-galaxy"] .brand-mark { font-size:2.3rem; }
+html[data-skin="living-galaxy"] .brand-name { font-family:var(--font-display); font-weight:700; font-size:.82rem; letter-spacing:.02em; line-height:1.15; }
+html[data-skin="living-galaxy"] .nav-cta { border-color:transparent; background:var(--j-text); color:var(--j-bg); font-weight:600; }
+html[data-skin="living-galaxy"] .nav-cta:hover { background:var(--g-mint); }
+html[data-skin="living-galaxy"] .cx-rail { background:var(--g-glass-deep); border-top-color:var(--g-hair); box-shadow:inset 0 1px 0 var(--g-sheen); }
+html[data-skin="living-galaxy"] .cx-rail .cx-btn { border-radius:16px; }
+html[data-skin="living-galaxy"] .alfie-pill { border-color:var(--g-hair-hot); background:linear-gradient(180deg, var(--g-sheen), transparent 60%), var(--g-glass-deep); box-shadow:var(--glass-edge), var(--g-drop); }
+html[data-skin="living-galaxy"] .alfie-panel { border-color:var(--g-hair-hot); background:linear-gradient(180deg, var(--g-sheen), transparent 22%), var(--g-glass-deep); box-shadow:var(--glass-edge), 0 40px 110px -30px rgb(0 0 0 / .95); }
+html[data-skin="living-galaxy"] .j-footer { border-top-color:var(--g-hair); background:rgb(var(--g-veil) / .6); }
+
+/* ---------------- Type and controls ---------------- */
+html[data-skin="living-galaxy"] .display { font-variation-settings:"wdth" 92; }
+html[data-skin="living-galaxy"] .eyebrow { color:var(--g-lilac); font-size:.95rem; font-weight:600; letter-spacing:0; text-transform:none; }
+html[data-skin="living-galaxy"] :is(.showcase-chrome, .wd-num, .j-facts dt, .j-block > h2, .ca-kind, .ca-panel-kind) { letter-spacing:.01em; text-transform:none; font-size:.86rem; }
+html[data-skin="living-galaxy"] :is(.showcase-caption .eyebrow, .showcase-note, .secret-top .eyebrow, .secret-footnote) { font-size:.84rem; }
+html[data-skin="living-galaxy"] :is(.home-title, .j-title) em { font-style:normal; }
+html[data-skin="living-galaxy"] .home-title em { background:linear-gradient(96deg, var(--g-mint), var(--alfie-b) 52%, var(--g-lilac)); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; padding-bottom:.08em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+html[data-skin="living-galaxy"] :is(.j-link:hover, .j-row h3 a:hover) { color:var(--g-mint); }
+html[data-skin="living-galaxy"] .btn { min-height:52px; border-radius:16px; letter-spacing:0; }
+html[data-skin="living-galaxy"] .btn-sm { min-height:44px; padding-block:.55rem; }
+html[data-skin="living-galaxy"] .btn-fill { background:linear-gradient(180deg, color-mix(in srgb, var(--g-mint) 82%, white), var(--g-mint)); color:var(--j-accent-ink); box-shadow:inset 0 1px 0 rgb(255 255 255 / .6), 0 14px 34px -16px var(--g-mint); }
+html[data-skin="living-galaxy"] .btn-fill:hover { box-shadow:inset 0 1px 0 rgb(255 255 255 / .8), 0 18px 44px -14px var(--g-mint); }
+html[data-skin="living-galaxy"] :is(.btn-quiet, .btn-ghost, .fl-go, .j-chips button) { border-color:var(--g-hair-hot); }
+html[data-skin="living-galaxy"] .fl-ultimate .fl-go { border-color:transparent; }
+html[data-skin="living-galaxy"] :is(.j-input, .j-form input:not([type=radio]):not([type=checkbox]), .j-form select, .j-form textarea, .j-search input, .j-search select, .alfie-form input, .alfie-form textarea, .alfie-ask) { background:rgb(var(--g-veil) / .72); border-color:var(--j-line-strong); }
+html[data-skin="living-galaxy"] ::selection { background:var(--g-violet); color:white; }
+html[data-skin="living-galaxy"] .j-section { padding-block:104px; }
+html[data-skin="living-galaxy"] .j-section + .j-section { border-top:0; }
+html[data-skin="living-galaxy"] .j-head h2 { font-size:var(--j-h2); line-height:1.02; }
+html[data-skin="living-galaxy"] .j-ticker { border-block-color:var(--g-hair); background:rgb(var(--g-veil) / .5); }
+html[data-skin="living-galaxy"] .j-tag { border-color:var(--g-hair-hot); }
+
+/* ---------------- Home ---------------- */
+html[data-skin="living-galaxy"] .home-opening :is(.j-field, .j-aurora) { display:none; }
+html[data-skin="living-galaxy"] .home-hero.j-hero { grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding-block:36px 72px; }
+html[data-skin="living-galaxy"] .home-hero .home-title { font-size:var(--j-hero-size); line-height:.99; letter-spacing:-.045em; margin-top:22px; }
+html[data-skin="living-galaxy"] .home-hero .lede { font-size:1.14rem; line-height:1.6; color:var(--j-text); }
+html[data-skin="living-galaxy"] .showcase-chrome i { background:var(--g-mint); box-shadow:0 0 12px var(--g-mint); }
+html[data-skin="living-galaxy"] .showcase-view { background:var(--g-glass-deep); }
+html[data-skin="living-galaxy"] .cab-front { background:linear-gradient(180deg, var(--g-sheen), transparent 40%), var(--g-glass-solid); border-color:var(--g-hair); box-shadow:inset 0 1px 0 var(--g-spec); }
+html[data-skin="living-galaxy"] .cab-slot { background:linear-gradient(180deg, var(--g-mint), var(--g-indigo) 20px, transparent 44px); }
+html[data-skin="living-galaxy"] .cab-tray { border-color:var(--g-hair-hot); }
+html[data-skin="living-galaxy"] .ask { padding:clamp(24px,4.6vw,64px); border:1px solid var(--g-hair-hot); border-radius:34px; background:radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--g-indigo) 34%, transparent), transparent 70%), radial-gradient(60% 80% at 0% 100%, color-mix(in srgb, var(--g-aurora) 24%, transparent), transparent 70%), var(--g-glass-deep); box-shadow:var(--glass-edge), var(--g-drop); }
+html[data-skin="living-galaxy"] .ask-steps li { border-top-color:var(--g-hair); }
+html[data-skin="living-galaxy"] .ask-steps li:first-child { border-top:0; }
+
+html[data-skin="living-galaxy"] .tr-stats dt { font-weight:700; letter-spacing:-.04em; color:var(--j-text); }
+html[data-skin="living-galaxy"] :is(.tr-stats, .tr-stats > div) { border-color:var(--g-hair); }
+html[data-skin="living-galaxy"] .wd-grid { --track-products:var(--alfie-b); --track-labs:var(--g-lilac); --track-experiences:var(--g-mint); }
+html[data-skin="living-galaxy"] .us-note { margin-top:14px; }
+
+/* /connect */
+html[data-skin="living-galaxy"] .connect-head h1 { font-size:var(--j-h1); line-height:.98; }
+html[data-skin="living-galaxy"] .connect-panel { border-radius:28px; }
+
+@media (max-width:900px) { html[data-skin="living-galaxy"] .home-hero.j-hero { grid-template-columns:minmax(0,1fr); padding-block:22px 40px; } html[data-skin="living-galaxy"] .home-hero .home-title { font-size:clamp(2.65rem, 9vw, 4.4rem); } }
+@media (max-width:760px) {
+  html[data-skin="living-galaxy"] .site-header { top:8px; width:calc(100% - 20px); margin-top:8px; border-radius:20px; }
+  html[data-skin="living-galaxy"] .nav-bar { height:62px; padding:0 8px 0 12px; gap:10px; }
+  /* His face and his name say it; the monogram would only squeeze them. */
+  html[data-skin="living-galaxy"] .brand-mark { display:none; }
+  html[data-skin="living-galaxy"] .brand-cluster { gap:10px; }
+  html[data-skin="living-galaxy"] .brand-name { font-size:1rem; line-height:1.02; letter-spacing:-.01em; }
+  html[data-skin="living-galaxy"] .j-footer-grid { grid-template-columns:1fr 1fr; gap:32px 20px; } html[data-skin="living-galaxy"] .j-footer-grid > :is(:first-child, :last-child) { grid-column:1/-1; }
+  html[data-skin="living-galaxy"] .tr-stats > div { align-items:center; gap:16px; } html[data-skin="living-galaxy"] .tr-stats dt { font-size:2.3rem; }
+  html[data-skin="living-galaxy"] .menu-toggle { min-height:44px; padding:0 14px; border:1px solid var(--g-hair-hot); border-radius:13px; font-weight:600; }
+  html[data-skin="living-galaxy"] .j-section { padding-block:60px; }
+  html[data-skin="living-galaxy"] .home-hero .home-title { font-size:var(--j-hero-size-m); }
+  html[data-skin="living-galaxy"] .home-hero .lede { font-size:1.06rem; }
+  html[data-skin="living-galaxy"] .ask { border-radius:26px; }
+}
+@media (prefers-reduced-transparency:reduce) { html[data-skin="living-galaxy"] { --g-glass:var(--g-glass-solid); --g-glass-deep:var(--g-glass-solid); } }
+
+/* Build log: the same ledger, on glass. */
+html[data-skin="living-galaxy"] .bl-strip { border:1px solid var(--g-hair); border-radius:26px; background:var(--glass); box-shadow:var(--glass-edge), var(--g-drop); padding:6px clamp(16px,2.4vw,30px); }
+html[data-skin="living-galaxy"] .bl-strip li { border-color:var(--g-hair); } html[data-skin="living-galaxy"] .bl-strip li:last-child { border-bottom:0; }
+html[data-skin="living-galaxy"] :is(.bl-project, .bl-month, .bl-no, .bl-strip time, .bl-head .bl-count) { letter-spacing:.01em; text-transform:none; font-size:.88rem; font-weight:500; }
+html[data-skin="living-galaxy"] .bl-status { border-width:1px; border-radius:999px; letter-spacing:0; text-transform:none; font-size:.82rem; }
+html[data-skin="living-galaxy"] .bl-filter { border-color:var(--g-hair-hot); border-radius:18px; overflow:hidden; }
+
+/* Finish */
+html[data-skin="living-galaxy"] .home-hero .home-title { text-wrap:balance; }
+html[data-skin="living-galaxy"] .brand-name { color:var(--j-text); }
+html[data-skin="living-galaxy"] .connect-head > .lede + p { margin-top:16px; line-height:1.6; color:var(--j-muted); }
+html[data-skin="living-galaxy"] :is(.j-form, .j-search, .connect-form) :is(input:not([type=radio]):not([type=checkbox]), select, textarea) { border-radius:14px; }
+html[data-skin="living-galaxy"] :is(.j-about img, .j-photos img, .j-figure img, .j-prose img) { border-radius:22px; }
+html[data-skin="living-galaxy"] .mobile-menu { border:0; border-top:1px solid var(--g-hair); border-radius:0 0 19px 19px; background:var(--g-glass-solid); }
+html[data-skin="living-galaxy"] .mobile-menu > a > span { color:var(--g-mint); }
+@media (max-width:760px) { html[data-skin="living-galaxy"] .brand .brand-name { display:block; } }
+@media (max-width:359px) { html[data-skin="living-galaxy"] .brand .brand-name { font-size:.84rem; } html[data-skin="living-galaxy"] .nav-bar { gap:6px; padding:0 7px 0 8px; } html[data-skin="living-galaxy"] .brand-cluster { gap:7px; } html[data-skin="living-galaxy"] .nav-cta { padding-inline:10px; } html[data-skin="living-galaxy"] .menu-toggle { padding:0 10px; } }

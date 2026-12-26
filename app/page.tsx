@@ -23,6 +23,9 @@ import { LatestBuild } from "@/components/LatestBuild";
 import { HeroWork } from "@/components/HeroWork";
 import { OpenToRoles } from "@/components/OpenToRoles";
 import { DepthDrift } from "@/components/DepthDrift";
+import { AlfieTrigger } from "@/components/alfie/AlfieTrigger";
+import { Flagships, FLAGSHIPS } from "@/components/Flagships";
+import { LiveAtmosphere } from "@/components/LiveAtmosphere";
 import { BuildLogStrip } from "@/components/BuildLogStrip";
 import { getUltimateRelease } from "@/lib/github-releases";
 import { LauncherStage } from "@/components/launcher/LauncherStage";
@@ -57,6 +60,7 @@ export default async function HomePage() {
         <div className="j-aurora" aria-hidden="true"><i /><i /><i /></div>
         <HeroField />
         <div className="hero-atmos" aria-hidden="true"><i /><i /></div>
+        <div className="studio-wrap atmo-row"><LiveAtmosphere /></div>
         <div className="studio-wrap j-hero home-hero">
           {lead?.image && (
             <div className="hero-backplane" aria-hidden="true">
@@ -96,6 +100,7 @@ export default async function HomePage() {
               <div className="j-actions">
                 <Link href="#cabinet" className="btn btn-fill j-shine j-pressable">Open a drawer <span aria-hidden="true">↘</span></Link>
                 <Link href="/connect" className="j-link j-arrow">Work with me</Link>
+                <AlfieTrigger place="hero" />
               </div>
               <div className="home-curiosity" data-float-clear><SurpriseMe demos={demos} /><Link href="/v/game" className="j-link" data-track="game_version">Play this site as a game</Link><SecretShelf /></div>
             </div>
@@ -110,6 +115,8 @@ export default async function HomePage() {
         </div>
         <DepthDrift target=".home-opening" />
       </section>
+
+      <Flagships projects={all.map(toCard)} />
 
       <Cabinet items={cabinet} total={all.length} />
 
@@ -205,7 +212,7 @@ export default async function HomePage() {
       <OpenToRoles />
 
       <WorldDoors worlds={(["experiences", "products", "labs"] as const).map((track) => {
-        const shown = new Set([...showcase.map((c) => c.slug), ...(latest ? [latest.slug] : []), ...(spotlight ? [spotlight.slug] : []), ...(hub ? [hub.slug] : [])]);
+        const shown = new Set<string>([...FLAGSHIPS.map((f) => f.slug), ...showcase.map((c) => c.slug), ...(latest ? [latest.slug] : []), ...(spotlight ? [spotlight.slug] : []), ...(hub ? [hub.slug] : [])]);
         const rest = [...featuredByTrack(track), ...projectsByTrack(track).filter((p) => p.tier !== "featured")].filter((p) => !shown.has(p.slug));
         return { track, lead: { experiences: "Games and worlds built to be played.", products: "Software for real problems.", labs: "Experiments that start with “what if?”" }[track], total: projectsByTrack(track).length, projects: rest.map(toCard) };
       })} />
@@ -218,7 +225,7 @@ export default async function HomePage() {
             <p className="eyebrow">Work with me</p>
             <h2 className="display" id="work-h">Got something worth building?</h2>
             <p className="lede">A business that runs on spreadsheets, a product nobody has made, or something you can&apos;t quite explain yet.</p>
-            <p className="j-actions"><Link href="/connect" className="btn btn-fill j-shine j-pressable">Start a project</Link><Link href="/services" className="j-link j-arrow">What I build</Link></p>
+            <p className="j-actions"><Link href="/connect" className="btn btn-fill j-shine j-pressable">Start a project</Link><Link href="/services" className="j-link j-arrow">What I build</Link><AlfieTrigger place="home_contact" lead>Leave a note with Alfie</AlfieTrigger></p>
           </div>
           <ol className="ask-steps">
             <li><b>You tell me the idea.</b> A few rough lines are enough. I read every message myself.</li>

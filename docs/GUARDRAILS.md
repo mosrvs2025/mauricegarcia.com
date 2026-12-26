@@ -13,6 +13,7 @@ Automated checks that stop careless edits, by any agent or person, from undoing 
 | Contact flow and email safety (message and email required, name optional) | `scripts/contact.test.cjs`, `tests/redesign.test.ts` |
 | Three identities stay distinct compositions; one contact flow; no raw colours in identity CSS | `tests/redesign.test.ts`, `docs/redesign/spec.md` |
 | Identity switcher, default skin, boot script, fonts and tokens | `tests/portfolio.test.ts`, `tests/motion.test.ts`, `docs/DESIGN.md` |
+| Alfie: published facts only, no price talk, private leads, no visitor text in logs or analytics | `tests/alfie.test.ts`, `docs/ALFIE.md` |
 | Owner review of every change | `.github/CODEOWNERS` plus branch protection |
 
 Run everything locally with `npm run verify`. CI runs the same checks on every PR.
