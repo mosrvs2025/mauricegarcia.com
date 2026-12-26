@@ -12,6 +12,7 @@ export function Footer() {
           <p className="display j-footer-mark">{site.name}</p>
           <p>Experience Engineer, creative technologist and independent builder.</p>
           <p className="j-muted">© {new Date().getFullYear()} {site.name}</p>
+          <p className="j-muted j-footer-data">Weather by <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a>, place by <a href="https://www.geojs.io/" rel="noopener noreferrer">GeoJS</a>.</p>
           <FooterGrokCredit />
         </div>
         <nav aria-label="Footer">

@@ -20,7 +20,7 @@ export default function ConnectPage() {
         <ContactActions variant="page" />
         <p style={{ marginTop: 22 }}><Link className="j-link j-arrow" href="/services">See what I build</Link></p>
       </header>
-      <section className="connect-panel j-surface" aria-label="Send a message">
+      <section className="connect-panel j-surface" data-float-clear aria-label="Send a message">
         <ConnectForm />
       </section>
     </div>

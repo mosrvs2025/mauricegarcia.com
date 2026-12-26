@@ -17,7 +17,7 @@ export function HeroField() {
     let w = 0, h = 0, cols = 0, rows = 0, dpr = 1;
     const pointer = { x: -999, y: -999, active: false };
     const ripples: { x: number; y: number; t: number }[] = [];
-    let raf = 0, visible = true, last = 0;
+    let raf = 0, shown = true, last = 0;
     let acc = "255,122,77", txt = "243,237,227";
     const colors = () => { const cs = getComputedStyle(document.documentElement); acc = cs.getPropertyValue("--j-accent-rgb").trim() || acc; txt = cs.getPropertyValue("--j-text-rgb").trim() || txt; };
     colors();
@@ -44,7 +44,7 @@ export function HeroField() {
     };
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
-      if (!visible || t - last < 33) return; // ~30fps is plenty and keeps phones cool
+      if (!shown || document.hidden || t - last < 33) return; // ~30fps is plenty and keeps phones cool
       last = t; draw(t);
     };
     const rel = (e: PointerEvent) => { const b = host.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
@@ -57,14 +57,12 @@ export function HeroField() {
     window.addEventListener("mg-skin", onSkin);
     if (reduce) { draw(0); const ro = new ResizeObserver(() => { size(); draw(0); }); ro.observe(host); return () => { ro.disconnect(); window.removeEventListener("mg-skin", onSkin); }; }
     const ro = new ResizeObserver(size); ro.observe(host);
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }); io.observe(host);
-    const vis = () => { visible = !document.hidden; };
-    document.addEventListener("visibilitychange", vis);
+    const io = new IntersectionObserver(([e]) => { shown = e.isIntersecting; }); io.observe(canvas); // the canvas, not the hero: skins that hide it cost nothing
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerdown", down, { passive: true });
     document.addEventListener("pointerleave", leave);
     raf = requestAnimationFrame(loop);
-    return () => { window.removeEventListener("mg-skin", onSkin); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", vis); window.removeEventListener("pointermove", move); window.removeEventListener("pointerdown", down); document.removeEventListener("pointerleave", leave); };
+    return () => { window.removeEventListener("mg-skin", onSkin); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); window.removeEventListener("pointermove", move); window.removeEventListener("pointerdown", down); document.removeEventListener("pointerleave", leave); };
   }, []);
   return <canvas ref={ref} className="j-field" aria-hidden="true" />;
 }

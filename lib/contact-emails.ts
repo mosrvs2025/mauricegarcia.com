@@ -7,11 +7,11 @@ function frame(title: string, content: string) {
 }
 
 /** The owner notification (with the message) and the visitor confirmation (without it). All visitor text is escaped. */
-export function contactEmails(inquiry: Inquiry, now = new Date()) {
+export function contactEmails(inquiry: Inquiry, now = new Date(), source = "mauricegarcia.com/connect") {
   const received = now.toLocaleString("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" }) + " Pacific";
   const who = inquiry.name || inquiry.email;
   const details = [
-    ["Name", inquiry.name], ["Email", inquiry.email], ["Received", received], ["Source", "mauricegarcia.com/connect"],
+    ["Name", inquiry.name], ["Email", inquiry.email], ["Received", received], ["Source", source],
   ].filter((row): row is [string, string] => Boolean(row[1]));
   const rows = details.map(([key, value]) => `<tr><th scope="row" style="text-align:left;vertical-align:top;padding:8px 12px 8px 0;color:#626961">${escape(key)}</th><td style="padding:8px 0;overflow-wrap:anywhere">${escape(value)}</td></tr>`).join("");
   const reply = `mailto:${encodeURIComponent(inquiry.email)}?subject=${encodeURIComponent("Re: your message")}`;

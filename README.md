@@ -16,7 +16,7 @@ Each browser tab plays a short intro once (about 3.4 seconds). A black hole fade
 | --- | --- | --- | --- |
 | ![The black hole swirling at centre](docs/screenshots/intro-1-black-hole.webp) | ![The black hole expanding to swallow the screen](docs/screenshots/intro-2-swallow.webp) | ![The mg wordmark on black](docs/screenshots/intro-3-wordmark.webp) | ![Rust and dark bands retracting upward](docs/screenshots/intro-4-curtains.webp) |
 
-- **Instant.** The overlay is painted from inline CSS before hydration (background `#12100D` in the default Workshop style), so nothing flashes. Scroll is locked while it plays.
+- **Instant.** The overlay is painted from inline CSS before hydration (background `#070812` in the default Living Galaxy style), so nothing flashes. Scroll is locked while it plays.
 - **Once per tab.** It uses `sessionStorage`, has an 8 second failsafe, and can be skipped with a click or Esc. `?intro=1` replays it and `?intro=0` suppresses it. `/studio` and `/api` never get it.
 - **Skin-aware.** The disk and the three bands take their colours from the active style's own variables, so each of the seven styles has its own palette (rust to gold in Workshop).
 - **Page transitions.** Clicking an internal link navigates directly and no longer plays the curtain/black-hole transition (the optional `?intro=1` intro remains available).
@@ -26,7 +26,7 @@ The black hole itself is a small CSS-only component (`components/BlackHole.tsx`,
 
 ### Three switchable identities
 
-First-time visitors land on Workshop (classic): a dark, warm look with a tappable square field in the hero (`?skin=workshop`). SOFTWORKS (architectural neumorphism), MERCURY (liquid chrome) and PARALLAX (layered glass) still restyle the whole site from one component tree, each with its own navigation, hero and project layout. Switch from the header, the footer or with Alt+Shift+S; share one with `?skin=open-case`, `?skin=rogue-instrument` or `?skin=unauthorized-manual`. The seven older skins, including Workshop, stay under "More skins". See [docs/DESIGN.md](docs/DESIGN.md).
+First-time visitors land on Living Galaxy: smoked glass over a slow nebula, in the palette of the Ultimate+ app (`?skin=living-galaxy`). SOFTWORKS (architectural neumorphism), MERCURY (liquid chrome) and PARALLAX (layered glass) still restyle the whole site from one component tree, each with its own navigation, hero and project layout. Switch from the header, the footer or with Alt+Shift+S; share one with `?skin=open-case`, `?skin=rogue-instrument` or `?skin=unauthorized-manual`. The seven older skins, including Workshop, stay under "More skins". See [docs/DESIGN.md](docs/DESIGN.md).
 
 | SOFTWORKS | MERCURY | PARALLAX |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ First-time visitors land on Workshop (classic): a dark, warm look with a tappabl
 
 ### Styles
 
-Under "More skins" in the identity switcher: Workshop (classic, the default), Paper & Ink, Terminal, Neo-Pop, Glass Aurora, Swiss Grid and Arcade. The choice is remembered per browser and `?skin=terminal` links straight to one. `/lab` shows the same content as full-page design demos.
+Under "More skins" in the identity switcher: Workshop (classic, the previous default), Paper & Ink, Terminal, Neo-Pop, Glass Aurora, Swiss Grid and Arcade. The choice is remembered per browser and `?skin=terminal` links straight to one. `/lab` shows the same content as full-page design demos.
 
 | Paper & Ink | Terminal | Neo-Pop |
 | --- | --- | --- |

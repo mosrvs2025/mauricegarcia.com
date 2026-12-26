@@ -21,3 +21,8 @@ export const careerStats: Stat[] = [
 ];
 
 export const confirmedStats = () => careerStats.filter((s) => s.status === "confirmed" && s.value);
+
+/** The roles the owner is open to, in his own words. Shown on the home page strip and used by Alfie. */
+export const openRoles = {
+  line: "Fraud prevention, AML, AI operations and operations. Greater LA / Long Beach or remote.",
+} as const;

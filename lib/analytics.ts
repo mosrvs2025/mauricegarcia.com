@@ -5,7 +5,8 @@ import { track as vercelTrack } from "@vercel/analytics";
  * message text are ever sent. Respects Do Not Track and Global Privacy Control.
  */
 export type TrackEvent = "demo_visit" | "source_click" | "project_to_contact" | "connect_intent" | "connect_submit" | "feed_click" | "post_read" | "surprise_me" | "style_switch"
-  | "outbound_click" | "ultimate_apk_download" | "ultimate_release_click" | "scroll_depth" | "engaged_time" | "drawer_open" | "drawer_to_contact" | "connect_start" | "connect_error" | "web_vital";
+  | "outbound_click" | "ultimate_apk_download" | "ultimate_release_click" | "scroll_depth" | "engaged_time" | "drawer_open" | "drawer_to_contact" | "connect_start" | "connect_error" | "web_vital"
+  | "alfie_open" | "alfie_message" | "alfie_nav_click" | "alfie_lead_start" | "alfie_lead_submit";
 
 export function track(event: TrackEvent, params: Record<string, string> = {}) {
   if (typeof window === "undefined") return;
@@ -24,6 +25,12 @@ export function trackVercel(name: string, props: Record<string, string> = {}) {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
   if (nav.doNotTrack === "1" || nav.globalPrivacyControl) return;
   vercelTrack(name, props);
+}
+
+/** The same aggregate event to GA4 and Vercel. Used by Alfie: topics, targets and counts only, never what a visitor typed. */
+export function trackBoth(event: TrackEvent, params: Record<string, string> = {}) {
+  track(event, params);
+  trackVercel(event, params);
 }
 
 /** Version tag inside a GitHub release URL (/releases/download/v3.33.0/X.apk or /releases/tag/v3.33.0), else "". */

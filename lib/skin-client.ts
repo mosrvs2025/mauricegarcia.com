@@ -61,13 +61,16 @@ export async function applySkin(id: SkinKey, opts: { remember?: boolean } = {}) 
   track("style_switch", { style: id });
 }
 
+/** True while the page is on a legacy route, whose Workshop look is not the visitor's choice. */
+let onLegacy = false;
+
 /** Applies the right skin for the current route: legacy pages always show the classic look, everything else the remembered choice. */
 export function syncSkinToRoute(pathname: string) {
-  if (LEGACY_PREFIXES.test(pathname)) return setSkinAttribute(LEGACY_SKIN);
+  if (LEGACY_PREFIXES.test(pathname)) { onLegacy = true; return setSkinAttribute(LEGACY_SKIN); }
   const saved = readSavedSkin();
   // No saved choice: keep a skin this page was opened with (?skin= with blocked storage), but never carry the classic look over from a legacy page.
-  const shown = activeSkin();
-  setSkinAttribute(saved ?? (shown !== LEGACY_SKIN ? shown : DEFAULT_SKIN));
+  setSkinAttribute(saved ?? (onLegacy ? DEFAULT_SKIN : activeSkin()));
+  onLegacy = false;
 }
 
 /** The skin choice for UI (switcher state). Re-reads whenever any control changes the page's skin. */

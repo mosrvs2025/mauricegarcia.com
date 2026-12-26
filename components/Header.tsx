@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
+import { AlfieTrigger } from "./alfie/AlfieTrigger";
 import { ContactActions } from "./ContactActions";
 import { InstagramPortrait } from "./InstagramPortrait";
 import { SkinPicker, SkinRuntime } from "./SkinPicker";
@@ -105,6 +106,7 @@ export function Header() {
           {[...links, { href: "/connect", label: "Work with me" }].map((l) => (
             <Link href={l.href} key={l.href} aria-current={current(l.href)}>{l.label}<span aria-hidden="true">→</span></Link>
           ))}
+          <div className="menu-alfie" onClick={() => setOpen(false)}><AlfieTrigger place="menu" /></div>
           <SkinPicker mobile />
         </nav>
       )}
