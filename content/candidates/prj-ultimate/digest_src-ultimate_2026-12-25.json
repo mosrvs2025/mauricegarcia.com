@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-25",
+  "eventAt": "2026-12-25T23:59:59.000Z",
+  "title": "Ultimate+: 15 merged pull requests, 2026-12-25 to 2026-12-25",
+  "summary": "15 merged pull requests were completed between 2026-12-25 and 2026-12-25.",
+  "changed": "3.53.0: every day, a livelier Alfie, and apps that land; 3.52.0: Goodnight, Alfie; 3.50.0: Buttons that can't do their job say why; 3.51.0: open any place, and teach Movement your steps; 3.49.0: Back up and restore",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-26T02:56:41.654Z",
+    "contentHash": "b2563bec99f124a9b3834a1d625d2971"
+  }
+}
