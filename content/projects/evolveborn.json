@@ -24,7 +24,7 @@
     "Clearing site data clears your save."
   ],
   "links": {
-    "demo": "https://evolveborn.vercel.app",
+    "demo": "https://evolveborn.mauricegarcia.com",
     "repo": "https://github.com/mosrvs2025/evolveborn",
     "other": []
   },
@@ -48,7 +48,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://evolveborn.vercel.app",
+      "url": "https://evolveborn.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     },

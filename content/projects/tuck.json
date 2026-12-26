@@ -25,7 +25,7 @@
     "Tuck is a working name only."
   ],
   "links": {
-    "demo": "https://tuck-finance-demo.vercel.app",
+    "demo": "https://tuck.mauricegarcia.com",
     "other": []
   },
   "repoVisibility": "private",
@@ -48,7 +48,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://tuck-finance-demo.vercel.app",
+      "url": "https://tuck.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     }

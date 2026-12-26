@@ -24,7 +24,7 @@
   "links": {
     "repo": "https://github.com/mosrvs2025/donkeykong",
     "other": [],
-    "demo": "https://donkeykong-two.vercel.app"
+    "demo": "https://thornwild.mauricegarcia.com"
   },
   "repoVisibility": "public",
   "ai": {
@@ -59,7 +59,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://donkeykong-two.vercel.app",
+      "url": "https://thornwild.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     },

@@ -23,7 +23,7 @@
     "Online play wasn't tested."
   ],
   "links": {
-    "demo": "https://lineage-rts.vercel.app",
+    "demo": "https://lineage.mauricegarcia.com",
     "repo": "https://github.com/mosrvs2025/lineage-rts",
     "other": []
   },
@@ -60,7 +60,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://lineage-rts.vercel.app",
+      "url": "https://lineage.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     },

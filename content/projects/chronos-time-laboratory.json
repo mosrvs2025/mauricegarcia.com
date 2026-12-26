@@ -23,7 +23,7 @@
     "The visuals are illustrations, not simulations to scale."
   ],
   "links": {
-    "demo": "https://chronos-time-laboratory.vercel.app",
+    "demo": "https://chronos.mauricegarcia.com",
     "other": []
   },
   "repoVisibility": "none",
@@ -46,7 +46,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://chronos-time-laboratory.vercel.app",
+      "url": "https://chronos.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     }

@@ -26,7 +26,7 @@
     "The source is private."
   ],
   "links": {
-    "demo": "https://learnai-wheat.vercel.app",
+    "demo": "https://cognition.mauricegarcia.com",
     "other": []
   },
   "repoVisibility": "private",
@@ -50,7 +50,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://learnai-wheat.vercel.app",
+      "url": "https://cognition.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     }

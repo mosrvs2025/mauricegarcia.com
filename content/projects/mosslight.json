@@ -24,7 +24,7 @@
     "Sound is off until you turn it on."
   ],
   "links": {
-    "demo": "https://mosslight-xi.vercel.app",
+    "demo": "https://mosslight.mauricegarcia.com",
     "repo": "https://github.com/mosrvs2025/mosslight",
     "other": []
   },
@@ -48,7 +48,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://mosslight-xi.vercel.app",
+      "url": "https://mosslight.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     },

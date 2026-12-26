@@ -23,7 +23,7 @@
   "links": {
     "repo": "https://github.com/mosrvs2025/aetherwake",
     "other": [],
-    "demo": "https://realms-skyfall.vercel.app"
+    "demo": "https://realms.mauricegarcia.com"
   },
   "repoVisibility": "public",
   "ai": {
@@ -45,7 +45,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://realms-skyfall.vercel.app",
+      "url": "https://realms.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     },
