@@ -23,7 +23,7 @@
   "links": {
     "repo": "https://github.com/mosrvs2025/chairgame",
     "other": [],
-    "demo": "https://chairgame-ten.vercel.app"
+    "demo": "https://sitonme.mauricegarcia.com"
   },
   "repoVisibility": "public",
   "ai": {
@@ -45,7 +45,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://chairgame-ten.vercel.app",
+      "url": "https://sitonme.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     },

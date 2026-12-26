@@ -23,7 +23,7 @@
     "Quality and performance vary a lot between devices."
   ],
   "links": {
-    "demo": "https://echofield-five.vercel.app",
+    "demo": "https://echofield.mauricegarcia.com",
     "repo": "https://github.com/mosrvs2025/Echofield",
     "other": []
   },
@@ -47,7 +47,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://echofield-five.vercel.app",
+      "url": "https://echofield.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     },

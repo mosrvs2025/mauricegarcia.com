@@ -73,8 +73,8 @@ export const labProducts: LabProduct[] = [
     pitch: "Turn an infinite canvas into visual project proposals with pricing and client approval.",
     audience: "Independent builders and agencies closing work",
     status: "live",
-    preferredDemo: "https://scopecanvas.vercel.app/demo",
-    fallbackDemo: "https://scopecanvas.vercel.app/demo",
+    preferredDemo: "https://scopecanvas.mauricegarcia.com/demo",
+    fallbackDemo: "https://scopecanvas.mauricegarcia.com/demo",
     applicationCategory: "BusinessApplication",
   },
   {
@@ -83,8 +83,8 @@ export const labProducts: LabProduct[] = [
     pitch: "A visual fraud investigation board for assembling evidence and following a case through.",
     audience: "Fraud investigators and analysts",
     status: "live",
-    preferredDemo: "https://casecanvas-nine.vercel.app/demo",
-    fallbackDemo: "https://casecanvas-nine.vercel.app/demo",
+    preferredDemo: "https://casecanvas.mauricegarcia.com/demo",
+    fallbackDemo: "https://casecanvas.mauricegarcia.com/demo",
     applicationCategory: "FinanceApplication",
   },
   {
@@ -93,8 +93,8 @@ export const labProducts: LabProduct[] = [
     pitch: "Approval controls so AI agents cannot act until a human signs off.",
     audience: "Teams putting agents into production",
     status: "live",
-    preferredDemo: "https://agentlatch.vercel.app/demo",
-    fallbackDemo: "https://agentlatch.vercel.app/demo",
+    preferredDemo: "https://agentlatch.mauricegarcia.com/demo",
+    fallbackDemo: "https://agentlatch.mauricegarcia.com/demo",
     applicationCategory: "DeveloperApplication",
   },
 ];

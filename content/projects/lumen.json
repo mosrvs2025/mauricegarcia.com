@@ -32,7 +32,7 @@
         "url": "https://github.com/excalidraw/excalidraw"
       }
     ],
-    "demo": "https://excalidraw-six-delta.vercel.app"
+    "demo": "https://lumen.mauricegarcia.com"
   },
   "repoVisibility": "public",
   "upstream": {
@@ -73,7 +73,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://excalidraw-six-delta.vercel.app",
+      "url": "https://lumen.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     },

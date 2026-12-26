@@ -26,7 +26,7 @@
     "The source is private."
   ],
   "links": {
-    "demo": "https://emulator-nu-pearl.vercel.app",
+    "demo": "https://gamefusion.mauricegarcia.com",
     "other": []
   },
   "repoVisibility": "private",
@@ -62,7 +62,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://emulator-nu-pearl.vercel.app",
+      "url": "https://gamefusion.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     }

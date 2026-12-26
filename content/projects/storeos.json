@@ -24,7 +24,7 @@
     "I haven't tested it in a real store."
   ],
   "links": {
-    "demo": "https://storeosant.vercel.app/",
+    "demo": "https://storeos.mauricegarcia.com/",
     "repo": "https://github.com/mosrvs2025/storeOSant",
     "other": []
   },
@@ -48,7 +48,7 @@
   "evidence": [
     {
       "label": "Hosted app (loads, checked 2026-10-29)",
-      "url": "https://storeosant.vercel.app/",
+      "url": "https://storeos.mauricegarcia.com/",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     },

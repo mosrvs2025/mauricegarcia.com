@@ -24,7 +24,7 @@
     "These are concepts, not a finished app."
   ],
   "links": {
-    "demo": "https://dashboard-worlds.vercel.app",
+    "demo": "https://moos.mauricegarcia.com",
     "other": []
   },
   "repoVisibility": "none",
@@ -47,7 +47,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://dashboard-worlds.vercel.app",
+      "url": "https://moos.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     }

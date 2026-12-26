@@ -23,7 +23,7 @@
   "links": {
     "repo": "https://github.com/mosrvs2025/buzzwords",
     "other": [],
-    "demo": "https://buzzwords-nine.vercel.app"
+    "demo": "https://buzzwords.mauricegarcia.com"
   },
   "repoVisibility": "public",
   "ai": {
@@ -46,7 +46,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://buzzwords-nine.vercel.app",
+      "url": "https://buzzwords.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     },

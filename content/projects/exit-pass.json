@@ -28,7 +28,7 @@
   "links": {
     "repo": "https://github.com/mosrvs2025/checkout",
     "other": [],
-    "demo": "https://checkout-eight-self.vercel.app"
+    "demo": "https://exitpass.mauricegarcia.com"
   },
   "repoVisibility": "public",
   "ai": {
@@ -51,7 +51,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://checkout-eight-self.vercel.app",
+      "url": "https://exitpass.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     },

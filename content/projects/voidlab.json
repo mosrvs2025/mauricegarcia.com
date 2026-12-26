@@ -24,7 +24,7 @@
     "I've checked that it loads and runs, not every feature."
   ],
   "links": {
-    "demo": "https://voidlab-tawny.vercel.app",
+    "demo": "https://voidlab.mauricegarcia.com",
     "other": []
   },
   "repoVisibility": "none",
@@ -47,7 +47,7 @@
   "evidence": [
     {
       "label": "Hosted build (loads, checked 2026-10-29)",
-      "url": "https://voidlab-tawny.vercel.app",
+      "url": "https://voidlab.mauricegarcia.com",
       "kind": "demo",
       "verifiedAt": "2026-10-29"
     }
