@@ -13,13 +13,18 @@ html[data-skin="living-galaxy"] .galaxy { display:block; position:fixed; z-index
 .gx-glow { inset:-20% !important; background:radial-gradient(38% 34% at 76% 22%, var(--g-violet), transparent 70%), radial-gradient(34% 30% at 18% 74%, var(--g-aurora), transparent 72%); opacity:.13; animation:gx-breathe 38s ease-in-out infinite alternate; }
 .gx-stars { inset:-6% !important; background-image:radial-gradient(1.3px 1.3px at 24px 38px, var(--j-text), transparent), radial-gradient(1px 1px at 142px 96px, var(--j-text), transparent), radial-gradient(1px 1px at 226px 210px, var(--g-lilac), transparent), radial-gradient(1.6px 1.6px at 300px 64px, var(--j-text), transparent), radial-gradient(1px 1px at 84px 262px, var(--g-mint), transparent), radial-gradient(1px 1px at 338px 300px, var(--j-text), transparent); background-size:367px 341px; opacity:.6; }
 .gx-twinkle { background-size:523px 479px; background-position:120px 80px; animation:gx-twinkle 7s ease-in-out infinite alternate; }
+/* The touchable sky (components/GalaxyWater.tsx). Once it draws, it fades in and the painted one behind it stops working. */
+.gx-water { position:absolute; inset:0; opacity:0; }
+.gx-water canvas { display:block; width:100%; height:100%; }
+.galaxy[data-live] .gx-water { opacity:1; transition:opacity 1.1s ease; }
+.galaxy[data-live] i:not(.gx-veil) { visibility:hidden; animation-play-state:paused; transition:visibility 0s 1.2s; }
 /* Keeps the sky dim enough to read over, and dimmest where the page's text sits. */
 .gx-veil { background:linear-gradient(90deg, rgb(var(--g-veil) / .62), rgb(var(--g-veil) / .28) 62%, rgb(var(--g-veil) / .4)); }
 @keyframes gx-drift { from { transform:translate3d(-2.5%,-1.5%,0) scale(1.02); } to { transform:translate3d(2.5%,2%,0) scale(1.12) rotate(1.4deg); } }
 @keyframes gx-breathe { to { transform:translate3d(-7%,6%,0) scale(1.15); opacity:.22; } }
 @keyframes gx-twinkle { from { opacity:.15; } to { opacity:.7; } }
-@media (max-width:760px) { .gx-cloud { background-image:url("/skins/galaxy-tall.webp"); } .gx-veil { background:rgb(var(--g-veil) / .55); } }
-@media (prefers-reduced-motion:reduce) { .galaxy i { animation:none; } }
+@media (max-width:760px) { .gx-cloud { background-image:url("/skins/galaxy-tall.webp"); } .gx-veil { background:rgb(var(--g-veil) / .55); } .galaxy[data-live] .gx-veil { background:rgb(var(--g-veil) / .44); } }
+@media (prefers-reduced-motion:reduce) { .galaxy i { animation:none; } .gx-water { display:none; } }
 @media (forced-colors:active) { html[data-skin="living-galaxy"] .galaxy { display:none; } }
 
 /* ---------------- Glass ---------------- */
@@ -80,6 +85,8 @@ html[data-skin="living-galaxy"] .home-opening :is(.j-field, .j-aurora) { display
 html[data-skin="living-galaxy"] .home-hero.j-hero { grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding-block:36px 72px; }
 html[data-skin="living-galaxy"] .home-hero .home-title { font-size:var(--j-hero-size); line-height:.99; letter-spacing:-.045em; margin-top:22px; }
 html[data-skin="living-galaxy"] .home-hero .lede { font-size:1.14rem; line-height:1.6; color:var(--j-text); }
+/* Hero text with no glass behind it carries its own shade, so it stays readable while a finger's wake passes under it. */
+html[data-skin="living-galaxy"] .home-hero :is(.lede, .j-link, .hero-meta p, .home-curiosity button) { text-shadow:0 0 3px rgb(var(--g-veil) / .85), 0 0 9px rgb(var(--g-veil) / .7); }
 html[data-skin="living-galaxy"] .showcase-chrome i { background:var(--g-mint); box-shadow:0 0 12px var(--g-mint); }
 html[data-skin="living-galaxy"] .showcase-view { background:var(--g-glass-deep); }
 html[data-skin="living-galaxy"] .cab-front { background:linear-gradient(180deg, var(--g-sheen), transparent 40%), var(--g-glass-solid); border-color:var(--g-hair); box-shadow:inset 0 1px 0 var(--g-spec); }
