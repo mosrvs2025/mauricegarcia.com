@@ -1,0 +1,21 @@
+{
+  "id": "upd-00b9d4ee277f",
+  "slug": "2026-12-26-ultimate-6-merged-pull-requests-2026-12-26-to-2026-12-26",
+  "title": "Ultimate+: 6 merged pull requests, 2026-12-26 to 2026-12-26",
+  "summary": "6 merged pull requests were completed between 2026-12-26 and 2026-12-26.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "3.59.0: Home is a galaxy, Echo and room scans rebuilt, docs brought up to date; 3.56.0: small screen recordings with taps and a pen, a fuller watch face, and…; 3.55.0: the dash cam reads signs, keeps to your lane and knows when you've…; Ultimate Shade for Home • live priority alerts, controls and Fold layout; Bring Alfie back by tapping his face above the Home globe",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-26T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-26",
+    "importedAt": "2026-12-27T00:40:13.772Z"
+  }
+}
