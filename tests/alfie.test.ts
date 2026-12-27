@@ -99,6 +99,33 @@ test("the store: Supabase first, then KV, always a private log line and a memory
   assert.equal(redact("mail me@site.com or +1 (555) 010-9999 ok"), "mail [email] or [number] ok");
 });
 
+test("Supabase sends modern secret keys only as apikey and keeps Bearer auth for legacy JWTs", async () => {
+  const info = console.info; console.info = () => undefined;
+  const lead = { id: "11111111-1111-4111-8111-111111111111", at: "2026-12-25T00:00:00.000Z", name: "Test Person", email: "visitor@example.com", projectIdea: "A test project", page: "/contact", sessionId: "contact-form" };
+  try {
+    for (const key of ["sb_secret_test_only", "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIn0.test"]) {
+      Object.assign(process.env, { SUPABASE_URL: "https://db.example.com", SUPABASE_SERVICE_ROLE_KEY: ` ${key} ` });
+      const calls: { method: string; headers: Headers }[] = [];
+      globalThis.fetch = async (_url, init) => {
+        const method = init?.method ?? "GET";
+        calls.push({ method, headers: new Headers(init?.headers) });
+        return method === "GET" ? Response.json([]) : new Response(null, { status: 201 });
+      };
+      assert.equal((await saveLead(lead)).durable, true);
+      assert.equal((await saveInteraction({ id: lead.id, at: lead.at, sessionId: lead.sessionId, action: "open", topic: "none", page: "/" })).durable, true);
+      assert.deepEqual(await listLeads(), { leads: [], backend: "supabase" });
+      assert.deepEqual(calls.map((c) => c.method), ["POST", "POST", "GET"]);
+      for (const call of calls) {
+        assert.equal(call.headers.get("apikey"), key);
+        assert.equal(call.headers.get("content-type"), "application/json");
+        if (key.startsWith("sb_secret_")) assert.equal(call.headers.has("authorization"), false);
+        else assert.equal(call.headers.get("authorization"), `Bearer ${key}`);
+      }
+      assert.equal(calls[0].headers.get("prefer"), "return=minimal");
+    }
+  } finally { console.info = info; }
+});
+
 test("leads are private: only the exact admin token opens them", () => {
   const token = "a-long-enough-admin-token";
   assert.equal(bearerIsAdmin(`Bearer ${token}`, token), true);

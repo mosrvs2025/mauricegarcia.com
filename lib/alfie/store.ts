@@ -45,7 +45,7 @@ const fromRow = (r: Record<string, unknown>) => Object.fromEntries(Object.entrie
 
 function supabase(path: string, init: RequestInit = {}) {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY!.trim();
-  return fetch(`${base(process.env.SUPABASE_URL!)}/rest/v1/${path}`, { ...init, cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS), headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...init.headers } });
+  return fetch(`${base(process.env.SUPABASE_URL!)}/rest/v1/${path}`, { ...init, cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS), headers: { apikey: key, ...(key.startsWith("sb_secret_") ? {} : { Authorization: `Bearer ${key}` }), "Content-Type": "application/json", ...init.headers } });
 }
 async function kv(commands: (string | number)[][]) {
   const res = await fetch(`${base(process.env.KV_REST_API_URL!)}/pipeline`, { method: "POST", cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS), headers: { Authorization: `Bearer ${process.env.KV_REST_API_TOKEN!.trim()}`, "Content-Type": "application/json" }, body: JSON.stringify(commands) });
