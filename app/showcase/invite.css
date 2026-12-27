@@ -1,0 +1,7 @@
+/* The home page's way into /showcase: above the fold in every skin, coloured by the skin's own tokens. */
+.sc-invite-row { display:flex; justify-content:flex-start; position:relative; z-index:2; margin-top:12px; }
+.sc-invite { display:inline-flex; align-items:center; gap:12px; min-height:56px; padding:6px 22px 6px 6px; border:1px solid var(--j-line-strong); border-radius:min(var(--j-radius),999px); background:var(--j-surface); color:var(--j-text); }
+.sc-invite:hover { border-color:var(--j-accent); }
+.sc-invite i { display:grid; place-items:center; width:44px; height:44px; border-radius:min(var(--j-radius),999px); background:var(--j-accent); color:var(--j-accent-ink); font-style:normal; font-size:.9rem; }
+.sc-invite span { display:grid; line-height:1.25; }
+.sc-invite b { font-weight:700; } .sc-invite small { font-size:.82rem; color:var(--j-muted); }

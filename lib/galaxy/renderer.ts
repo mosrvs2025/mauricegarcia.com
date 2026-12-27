@@ -1,7 +1,12 @@
 import { GAS, SKY, VERTEX } from "./shaders";
 import { MAX_RINGS, Pond, Rings, renderScale } from "./water";
 
-export type Galaxy = { start(): void; stop(): void; destroy(): void };
+export type Galaxy = {
+  start(): void; stop(): void; destroy(): void;
+  /** A tap or a drag made by code (the showcase demos itself). Pointer input is already heard on window. */
+  tap(x: number, y: number): void;
+  stroke(x0: number, y0: number, x1: number, y1: number): void;
+};
 
 type Gl = WebGLRenderingContext | WebGL2RenderingContext;
 type Program = { id: WebGLProgram; u: (name: string) => WebGLUniformLocation | null };
@@ -261,6 +266,8 @@ export function createGalaxy(host: HTMLElement, onLive: (live: boolean) => void)
 
   return {
     start, stop,
+    tap(x, y) { rings.add(x, y, performance.now() / 1000); pond.drop(x, y, 30, 0.5, 0.3); shine(x, y, 1); },
+    stroke(x0, y0, x1, y1) { glide({ x: x0, y: y0 }, x1, y1, true); },
     destroy() {
       stop(); sizes.disconnect(); setLive(false);
       canvas.removeEventListener("webglcontextlost", onLost); canvas.removeEventListener("webglcontextrestored", onRestored);

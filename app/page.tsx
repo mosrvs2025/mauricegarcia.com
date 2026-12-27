@@ -31,6 +31,8 @@ import { getUltimateRelease } from "@/lib/github-releases";
 import { LauncherStage } from "@/components/launcher/LauncherStage";
 import { launcherApps } from "@/lib/launcher/apps";
 
+import "./showcase/invite.css";
+
 export const revalidate = 900;
 
 // The animated grid is decorative: load it after the page is interactive so it never delays first paint.
@@ -61,6 +63,9 @@ export default async function HomePage() {
         <HeroField />
         <div className="hero-atmos" aria-hidden="true"><i /><i /></div>
         <div className="studio-wrap atmo-row"><LiveAtmosphere /></div>
+        <div className="studio-wrap sc-invite-row" data-float-clear>
+          <Link href="/showcase" className="sc-invite j-pressable"><i aria-hidden="true">▶</i><span><b>Playable showcase</b><small>Touch the app and the games</small></span></Link>
+        </div>
         <div className="studio-wrap j-hero home-hero">
           {lead?.image && (
             <div className="hero-backplane" aria-hidden="true">

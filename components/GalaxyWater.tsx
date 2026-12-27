@@ -16,7 +16,8 @@ export function GalaxyWater() {
     const root = document.documentElement;
     const blocked = [matchMedia("(prefers-reduced-motion: reduce)"), matchMedia("(forced-colors: active)")];
     let galaxy: Galaxy | null = null, asked = false, gone = false;
-    const showing = () => root.getAttribute("data-skin") === "living-galaxy" && !blocked.some((m) => m.matches);
+    // data-immersive: a full-screen page (the showcase) covers this sky, so it must not spend the battery.
+    const showing = () => root.getAttribute("data-skin") === "living-galaxy" && !root.hasAttribute("data-immersive") && !blocked.some((m) => m.matches);
     const onLive = (live: boolean) => { sky.toggleAttribute("data-live", live); };
 
     const update = () => {
@@ -34,7 +35,7 @@ export function GalaxyWater() {
     };
 
     const skin = new MutationObserver(update);
-    skin.observe(root, { attributes: true, attributeFilter: ["data-skin"] });
+    skin.observe(root, { attributes: true, attributeFilter: ["data-skin", "data-immersive"] });
     document.addEventListener("visibilitychange", update);
     blocked.forEach((m) => m.addEventListener("change", update));
     // After the page has settled, so the sky never competes with the first paint.
