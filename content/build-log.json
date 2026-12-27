@@ -1,5 +1,23 @@
 [
   {
+    "id": "playable-showcase-for-ultimate-android-and-games",
+    "date": "2026-12-27",
+    "project": "Ultimate Android",
+    "title": "Playable showcase for Ultimate Android and games",
+    "summary": "An interactive seven-chapter reel where visitors can touch the Living Galaxy, play with Alfie, Echo and Magic Wand, and try ECHOTIDE, THUNDERSEED, THE LAST PRINT and more games.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Play the showcase",
+        "url": "https://www.mauricegarcia.com/showcase",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "game"
+    ]
+  },
+  {
     "id": "nine-drawers-one-is-locked-one-is-yours",
     "date": "2026-12-24",
     "project": "mauricegarcia.com",
