@@ -1,59 +1,45 @@
 /**
- * The playable showcase reel (/showcase): chapters, timing and the few pieces of arithmetic its scenes share.
+ * The playable showcase (/showcase): its sections, the demo clock and the few pieces of arithmetic its scenes share.
  * Pure, with no DOM, so it is tested on its own (tests/showcase.test.ts).
  */
 
 export type ChapterId = "galaxy" | "alfie" | "echo" | "echotide" | "thunderseed" | "lastprint" | "arcade";
 
-export type Chapter = { id: ChapterId; kicker: string; title: string; line: string; hint: string; seconds: number };
+/** `tab` is the short name in the project switcher; `id` is also the section's anchor, so links like /showcase#echotide work. */
+export type Chapter = { id: ChapterId; tab: string; kicker: string; title: string; line: string; hint: string; seconds: number };
 
 export const CHAPTERS: readonly Chapter[] = [
-  { id: "galaxy", kicker: "Ultimate Android", title: "A galaxy you can touch", line: "Your home screen is a living sky, on the phone and the wrist.", hint: "Tap for ripples. Drag to leave a wake.", seconds: 9 },
-  { id: "alfie", kicker: "Ultimate Android", title: "Meet Alfie", line: "Pick up the phone and Alfie says who needs you.", hint: "Try a prompt below. Nothing is ever sent.", seconds: 13 },
-  { id: "echo", kicker: "Ultimate Android", title: "Echo and the wand", line: "Set the volume by hand, or play notes in the air.", hint: "Drag up and down, or across.", seconds: 12 },
-  { id: "echotide", kicker: "Game", title: "ECHOTIDE", line: "Forge elements, terraform planets and set off supernovas. Every change ripples across 7 scales, from a star down to an atom.", hint: "Tap above the water to leap. Flick to flip.", seconds: 11 },
-  { id: "thunderseed", kicker: "Game", title: "THUNDERSEED", line: "Fly into a supercell, down to a molecule, and ride your lightning out.", hint: "Drag to fly. Tap to call lightning.", seconds: 11 },
-  { id: "lastprint", kicker: "Game", title: "THE LAST PRINT", line: "A living woodblock print is fading. Brush it back to life.", hint: "Drag across the paper to paint.", seconds: 11 },
-  { id: "arcade", kicker: "More games", title: "Keep playing", line: "Checkout lanes, store shifts and a fight in your room.", hint: "Tap the groceries to scan them.", seconds: 10 },
+  { id: "galaxy", tab: "Galaxy", kicker: "Ultimate Android", title: "A galaxy you can touch", line: "Your home screen is a living sky, on the phone and the wrist.", hint: "Tap for ripples. Drag to leave a wake.", seconds: 9 },
+  { id: "alfie", tab: "Alfie", kicker: "Ultimate Android", title: "Meet Alfie", line: "Pick up the phone and Alfie says who needs you.", hint: "Try a prompt below. Nothing is ever sent.", seconds: 13 },
+  { id: "echo", tab: "Echo", kicker: "Ultimate Android", title: "Echo and the wand", line: "Set the volume by hand, or play notes in the air.", hint: "Drag across the dial, or use the buttons.", seconds: 12 },
+  { id: "echotide", tab: "ECHOTIDE v7", kicker: "Game", title: "ECHOTIDE", line: "Forge elements, terraform planets and set off supernovas. Every change ripples across 7 scales, from a star down to an atom.", hint: "Tap above the water to leap. Swipe sideways to flip.", seconds: 11 },
+  { id: "thunderseed", tab: "Thunderseed", kicker: "Game", title: "THUNDERSEED", line: "Fly into a supercell, down to a molecule, and ride your lightning out.", hint: "Drag to fly. Tap to call lightning.", seconds: 11 },
+  { id: "lastprint", tab: "Last Print", kicker: "Game", title: "THE LAST PRINT", line: "A living woodblock print is fading. Brush it back to life.", hint: "Drag across the paper to paint.", seconds: 11 },
+  { id: "arcade", tab: "More games", kicker: "More games", title: "Keep playing", line: "Checkout lanes, store shifts and a fight in your room.", hint: "Tap the groceries to scan them.", seconds: 10 },
 ];
 
-/** How long a chapter waits after the visitor's last touch before the reel moves on by itself. */
+/** How long the scripted demo waits after the visitor's last touch before it takes over again. */
 export const HOLD_SECONDS = 14;
 
-export type Reel = { index: number; elapsed: number; playing: boolean; hold: number };
+/** The demo clock of the one section that is running. It loops inside that section: nothing ever changes page on its own. */
+export type Demo = { elapsed: number; hold: number };
 
-export const startReel = (autoplay: boolean): Reel => ({ index: 0, elapsed: 0, playing: autoplay, hold: 0 });
+export const startDemo = (): Demo => ({ elapsed: 0, hold: 0 });
 
-export const wrap = (i: number, n = CHAPTERS.length) => ((i % n) + n) % n;
+/** The visitor touched the scene: freeze the demo for a while. */
+export const interact = (d: Demo): Demo => ({ ...d, hold: HOLD_SECONDS });
 
-/** Moves to a chapter from its start. Play/pause is the visitor's choice and survives the move. */
-export const goTo = (r: Reel, index: number): Reel => ({ ...r, index: wrap(index), elapsed: 0, hold: 0 });
-
-/** The scrubber: a fraction (0..1) along the whole bar picks a chapter, and how far into it. */
-export function seek(r: Reel, f: number): Reel {
-  const at = Math.max(0, Math.min(0.99999, f)) * CHAPTERS.length, index = Math.floor(at);
-  return { ...r, index, elapsed: (at - index) * CHAPTERS[index].seconds, hold: 0 };
-}
-
-/** Moves within the current chapter by some seconds, for the keyboard. */
-export const nudge = (r: Reel, seconds: number): Reel => ({ ...r, elapsed: Math.max(0, Math.min(CHAPTERS[r.index].seconds - 0.05, r.elapsed + seconds)), hold: 0 });
-
-/** The visitor touched the scene: freeze the clock here for a while. */
-export const interact = (r: Reel): Reel => ({ ...r, hold: HOLD_SECONDS });
-
-export const resume = (r: Reel): Reel => ({ ...r, playing: true, hold: 0 });
+export const resume = (d: Demo): Demo => ({ ...d, hold: 0 });
 
 /** Advances the clock. `touching` keeps a hold fresh while a finger stays on the glass. */
-export function tick(r: Reel, dt: number, touching = false): Reel {
-  if (touching) return interact(r);
-  if (r.hold > 0) return { ...r, hold: Math.max(0, r.hold - dt) };
-  if (!r.playing) return r;
-  const elapsed = r.elapsed + dt;
-  return elapsed >= CHAPTERS[r.index].seconds ? goTo(r, r.index + 1) : { ...r, elapsed };
+export function tick(d: Demo, dt: number, seconds: number, playing: boolean, touching = false): Demo {
+  if (touching) return interact(d);
+  if (d.hold > 0) return { ...d, hold: Math.max(0, d.hold - dt) };
+  return playing ? { ...d, elapsed: (d.elapsed + dt) % seconds } : d;
 }
 
-/** The scripted demo only drives a scene while the reel is playing and the visitor is not. */
-export const demoing = (r: Reel) => r.playing && r.hold === 0;
+/** The scripted demo only drives a scene while demos are on and the visitor is not playing. */
+export const demoing = (d: Demo, playing: boolean) => playing && d.hold === 0;
 
 /** The watch wand's spells and their default actions, from the app's WandSpells.kt. */
 export const SPELLS = [
@@ -99,15 +85,28 @@ export const NOTES = [
 /** Which note sits at a fraction (0..1) across the air. */
 export const noteAt = (f: number) => Math.max(0, Math.min(NOTES.length - 1, Math.floor(f * NOTES.length)));
 
-export const OTHER_GAMES = [
-  { title: "Checkout VR", line: "First-person checkout lane", href: "https://checkout-vr.vercel.app" },
-  { title: "Store Shift Tycoon", line: "Run a live grocery shift", href: "https://store-shift-tycoon.vercel.app" },
-  { title: "Bag Rush Mobile", line: "Fast bagging arcade", href: "https://bag-rush-mobile.vercel.app" },
-  { title: "Grocery Shift", line: "3D supermarket sim", href: "https://grocery-shift-opus.vercel.app" },
-] as const;
+/** Every game plays on this site, at /showcase/<slug>, inside components/showcase's player. `src` is only ever a frame source. */
+export const GAMES = {
+  echotide: { title: "ECHOTIDE", tag: "v7.0.0", src: "https://echotide-dolphin.vercel.app/" },
+  thunderseed: { title: "THUNDERSEED", src: "https://thunderseed-stormflight.vercel.app" },
+  "last-print": { title: "THE LAST PRINT", src: "https://the-last-print-inkworld.vercel.app" },
+  "checkout-vr": { title: "Checkout VR", src: "https://checkout-vr.vercel.app" },
+  "store-shift-tycoon": { title: "Store Shift Tycoon", src: "https://store-shift-tycoon.vercel.app" },
+  "bag-rush-mobile": { title: "Bag Rush Mobile", src: "https://bag-rush-mobile.vercel.app" },
+  "grocery-shift": { title: "Grocery Shift", src: "https://grocery-shift-opus.vercel.app" },
+} as const;
+
+export type GameSlug = keyof typeof GAMES;
 
 export const PLAY_LINKS = {
   echotide: "/showcase/echotide",
-  thunderseed: "https://thunderseed-stormflight.vercel.app",
-  lastprint: "https://the-last-print-inkworld.vercel.app",
+  thunderseed: "/showcase/thunderseed",
+  lastprint: "/showcase/last-print",
 } as const;
+
+export const OTHER_GAMES = [
+  { title: "Checkout VR", line: "First-person checkout lane", href: "/showcase/checkout-vr" },
+  { title: "Store Shift Tycoon", line: "Run a live grocery shift", href: "/showcase/store-shift-tycoon" },
+  { title: "Bag Rush Mobile", line: "Fast bagging arcade", href: "/showcase/bag-rush-mobile" },
+  { title: "Grocery Shift", line: "3D supermarket sim", href: "/showcase/grocery-shift" },
+] as const;

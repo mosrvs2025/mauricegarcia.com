@@ -7,7 +7,7 @@ const outfit = Outfit({ subsets: ["latin"], display: "swap", weight: "variable" 
 
 export const metadata: Metadata = {
   title: "Playable showcase",
-  description: "An interactive reel of Ultimate Android and Maurice Moe's games: touch a living galaxy, meet Alfie, make a dolphin leap, fly into a storm and paint a fading print back to life.",
+  description: "Ultimate Android and Maurice Moe's games on one page: jump to any of them, touch a living galaxy, meet Alfie, make a dolphin leap, fly into a storm and paint a fading print back to life.",
 };
 
 export default function ShowcasePage() {

@@ -195,8 +195,11 @@ export function createGalaxy(host: HTMLElement, onLive: (live: boolean) => void)
   }
   function lookAt(x: number, y: number) { if (!rest && width) { lean.tx = (x / width) * 2 - 1; lean.ty = (y / height) * 2 - 1; } }
 
+  /** Window coordinates to the host's own, which differ when the host is a box inside a scrolling page. */
+  const local = (clientX: number, clientY: number) => { const r = host.getBoundingClientRect(); return { x: clientX - r.left, y: clientY - r.top }; };
+
   const onDown = (e: PointerEvent) => {
-    const { clientX: x, clientY: y } = e;
+    const { x, y } = local(e.clientX, e.clientY);
     rings.add(x, y, performance.now() / 1000);
     pond.drop(x, y, 30, 0.5, 0.3);
     shine(x, y, 1); lookAt(x, y);
@@ -205,16 +208,16 @@ export function createGalaxy(host: HTMLElement, onLive: (live: boolean) => void)
   // Touch pointers are cancelled as soon as the page scrolls, so fingers are followed by touchmove and all else by pointermove.
   const onMove = (e: PointerEvent) => {
     if (e.pointerType === "touch" || fingers.size) return;
-    const at = { x: e.clientX, y: e.clientY };
+    const at = local(e.clientX, e.clientY);
     if (mouse) glide(mouse, at.x, at.y, e.buttons > 0);
     mouse = at; lookAt(at.x, at.y);
   };
   const onLeave = () => { mouse = null; };
   const onTouch = (e: TouchEvent) => {
     for (const t of Array.from(e.changedTouches)) {
-      const from = fingers.get(t.identifier);
-      if (from && e.type === "touchmove") { glide(from, t.clientX, t.clientY, true); lookAt(t.clientX, t.clientY); }
-      fingers.set(t.identifier, { x: t.clientX, y: t.clientY });
+      const from = fingers.get(t.identifier), at = local(t.clientX, t.clientY);
+      if (from && e.type === "touchmove") { glide(from, at.x, at.y, true); lookAt(at.x, at.y); }
+      fingers.set(t.identifier, at);
     }
   };
   const onLift = (e: TouchEvent) => { for (const t of Array.from(e.changedTouches)) fingers.delete(t.identifier); };

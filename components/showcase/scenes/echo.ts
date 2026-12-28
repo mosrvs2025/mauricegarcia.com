@@ -2,7 +2,7 @@ import { livingSky } from "./backdrop";
 import { classifyGesture, noteAt, NOTES, SPELLS, type SpellKey } from "@/lib/showcase/reel";
 import { clamp, cues, rand, rings, TAU, type Env, type Frame, type Point, type Scene } from "./types";
 
-/** Chapter 3: Echo (a volume dial and air notes you drive with a drag) and the watch's magic wand. */
+/** Chapter 3: Echo (a volume dial and air notes you drive with a drag; sideways works too, since a touch swipe up scrolls the page) and the watch's magic wand. */
 export function echoScene(env: Env, host: HTMLElement, reduced: boolean): Scene {
   const sky = livingSky(host, reduced);
   let f: Frame = { W: 0, H: 0, art: { x: 0, y: 0, w: 0, h: 0 } };
@@ -107,7 +107,7 @@ export function echoScene(env: Env, host: HTMLElement, reduced: boolean): Scene 
     move(p, held) {
       if (!held || !start) return;
       hand = p; gesture.push(p); trail.push({ ...p, age: 0 });
-      if (mode === "volume") setVolume(startVolume + (start.y - p.y) / (f.art.h * 0.6));
+      if (mode === "volume") setVolume(startVolume + (start.y - p.y + p.x - start.x) / (f.art.h * 0.6));
       else if (mode === "notes") play(p);
     },
     up() { if (mode === "wand" && start) cast(classifyGesture(gesture)); start = null; hand = null; if (mode === "notes") note = -1; },
@@ -121,7 +121,8 @@ export function echoScene(env: Env, host: HTMLElement, reduced: boolean): Scene 
       return false;
     },
     act(id) {
-      if (id === "volume" || id === "notes" || id === "wand") { setMode(id); env.sfx.chime(); }
+      if (id === "quieter" || id === "louder") { mode = "volume"; setVolume(volume + (id === "louder" ? 0.1 : -0.1)); report(); }
+      else if (id === "volume" || id === "notes" || id === "wand") { setMode(id); env.sfx.chime(); }
       else if (SPELLS.some((s) => s.key === id)) { mode = "wand"; cast(id as SpellKey); }
     },
     dispose: sky.dispose,

@@ -36,7 +36,7 @@ export function EchotideDetails({ onOpen }: { onOpen: () => void }) {
             <div><dt>Late Cretaceous</dt><dd>Become a T-Rex, Velociraptor, Pteranodon or Mosasaurus.</dd></div>
             <div><dt>3D Creature Lab</dt><dd>Design your own animal and see how it survives in each biome.</dd></div>
           </dl>
-          <a className="sc-cta" href="/showcase/echotide" target="_blank" rel="noopener noreferrer" data-track="demo_visit">Play ECHOTIDE v7 <span aria-hidden="true">↗</span></a>
+          <a className="sc-cta" href="/showcase/echotide" data-track="demo_visit">Play ECHOTIDE v7 <span aria-hidden="true">↗</span></a>
         </div>
       </dialog>
     </div>
