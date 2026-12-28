@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { CHAPTERS, OTHER_GAMES, PLAY_LINKS, SPELLS, demoing, interact, resume, startDemo, tick, type Chapter, type ChapterId } from "@/lib/showcase/reel";
+import { OTHER_GAMES, PLAY_LINKS, SPELLS, demoing, interact, resume, startDemo, tick, type Chapter, type ChapterId } from "@/lib/showcase/reel";
+import type { Release } from "@/lib/showcase/release";
 import { site } from "@/lib/site";
 import type { Sfx } from "./audio";
 import { alfieScene } from "./scenes/alfie";
@@ -27,6 +28,9 @@ const make = (id: ChapterId, env: Env, host: HTMLElement, reduced: boolean): Sce
 
 type Props = {
   chapter: Chapter;
+  /** All sections in order, for the links either side. */
+  chapters: readonly Chapter[];
+  release: Release;
   index: number;
   /** Only the section most on screen runs a scene; the others show their still poster. */
   live: boolean;
@@ -40,7 +44,7 @@ type Props = {
 };
 
 /** One project: its words, a touchable scene, its controls, and labelled links to the sections either side. */
-export function Section({ chapter, index, live, reduced, playing, resumes, sfx, onSound }: Props) {
+export function Section({ chapter, chapters, release, index, live, reduced, playing, resumes, sfx, onSound }: Props) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const water = useRef<HTMLDivElement>(null);
@@ -143,14 +147,14 @@ export function Section({ chapter, index, live, reduced, playing, resumes, sfx, 
   // The browser cancels a touch when it becomes a scroll: a tap that never started stays unstarted.
   const cancel = (e: React.PointerEvent) => { pending.current = null; if (touching.current) up(e); };
 
-  const prev = CHAPTERS[index - 1], next = CHAPTERS[index + 1];
+  const prev = chapters[index - 1], next = chapters[index + 1];
   const play = (href: string, label: string) => <a className="sc-cta" href={href} data-track="demo_visit">{label} <span aria-hidden="true">→</span></a>;
   const preview = (id === "echo" && ui.pick === "wand") || (id === "alfie" && !!ui.pick && ui.pick !== "plain");
 
   return (
     <section id={id} className="sc-section" data-chapter={id} data-live={live || undefined} aria-labelledby={`${id}-title`}>
       <div className="sc-head">
-        <p className="sc-kicker">{chapter.kicker}{id === "echotide" && <span className="sc-tag">v7.0.0</span>}{preview && <span className="sc-tag">Preview</span>}</p>
+        <p className="sc-kicker">{chapter.kicker}{id === "echotide" && <span className="sc-tag">{release.tag}</span>}{preview && <span className="sc-tag">Preview</span>}</p>
         <h2 id={`${id}-title`}>{chapter.title}</h2>
         <p className="sc-line">{chapter.line}</p>
       </div>
@@ -225,7 +229,7 @@ export function Section({ chapter, index, live, reduced, playing, resumes, sfx, 
         {id === "echotide" && (
           <>
             <div className="sc-actions">{play(PLAY_LINKS.echotide, "Play ECHOTIDE")}<button className="sc-ghost" {...press("leap")}>Leap</button><button className="sc-ghost" {...press("flip")}>Flip</button><button className="sc-ghost" {...press("sonar")}>Sonar</button></div>
-            <EchotideDetails onOpen={engage} />
+            <EchotideDetails release={release} onOpen={engage} />
           </>
         )}
         {id === "thunderseed" && <div className="sc-actions">{play(PLAY_LINKS.thunderseed, "Play THUNDERSEED")}<button className="sc-ghost" {...press("strike")}>Strike</button><button className="sc-ghost" {...press("dive")}>Dive deeper</button></div>}
@@ -254,7 +258,7 @@ export function Section({ chapter, index, live, reduced, playing, resumes, sfx, 
       <nav className="sc-nav" aria-label={`Around ${chapter.tab}`}>
         {prev ? <a className="sc-prev" href={`#${prev.id}`}><small>← Previous</small><b>{prev.tab}</b></a> : <span />}
         {next ? <a className="sc-next" href={`#${next.id}`}><small>Next →</small><b>{next.tab}</b></a>
-          : <a className="sc-next" href={`#${CHAPTERS[0].id}`}><small>Back to top ↑</small><b>{CHAPTERS[0].tab}</b></a>}
+          : <a className="sc-next" href={`#${chapters[0].id}`}><small>Back to top ↑</small><b>{chapters[0].tab}</b></a>}
       </nav>
     </section>
   );

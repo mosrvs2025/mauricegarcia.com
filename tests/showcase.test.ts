@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { CHAPTERS, GAMES, HOLD_SECONDS, OTHER_GAMES, PLAY_LINKS, SPELLS, classifyGesture, demoing, interact, noteAt, NOTES, resume, startDemo, tick } from "../lib/showcase/reel";
+import { CHAPTERS, chaptersFor, GAMES, HOLD_SECONDS, OTHER_GAMES, PLAY_LINKS, SPELLS, classifyGesture, demoing, interact, noteAt, NOTES, resume, startDemo, tick } from "../lib/showcase/reel";
+import { REVALIDATE_SECONDS } from "../lib/showcase/release-source";
 import sitemap from "../app/sitemap";
 
 const read = (f: string) => fs.readFileSync(f, "utf8");
@@ -78,12 +79,17 @@ test("showcase: every chapter has a scene, sound is opt-out-respecting and file-
   assert.ok(sitemap().some((e) => e.url.endsWith("/showcase")));
 });
 
-test("showcase: ECHOTIDE presents v7 and plays on the same site", () => {
-  const reel = read("components/showcase/Section.tsx");
+test("showcase: ECHOTIDE labels come from the release data, and it plays on the same site", () => {
+  const section = read("components/showcase/Section.tsx");
   const details = read("components/showcase/EchotideDetails.tsx");
-  assert.match(reel, /v7\.0\.0/);
-  assert.match(reel, /<EchotideDetails/);
+  const play = read("app/showcase/[game]/page.tsx");
+  assert.match(section, /\{release\.tag\}/);
+  assert.match(section, /<EchotideDetails release=\{release\}/);
+  assert.match(play, /echotideRelease\(\)\)\.tag/);
+  for (const use of [/ECHOTIDE \$\{release\.major\} highlights/, /Explore ECHOTIDE \{release\.major\}/, /\{release\.tag\}/, /new in \{release\.major\}/, /Play ECHOTIDE \{release\.major\}/, /release\.chips\.map/, /release\.highlights\.map/]) assert.match(details, use);
+  for (const f of [...source, "tests/showcase.test.ts"]) assert.doesNotMatch(read(f), /ECHOTIDE v\d|\bv\d+\.\d+\.\d+/, `${f} pins a version`);
+  assert.equal(chaptersFor("vNEXT").find((c) => c.id === "echotide")?.tab, "ECHOTIDE vNEXT");
+  for (const page of ["app/showcase/page.tsx", "app/showcase/[game]/page.tsx"]) assert.match(read(page), new RegExp(`export const revalidate = ${REVALIDATE_SECONDS};`));
   for (const feature of ["Quantum Forge", "Terraforming", "God mode", "Abyssal mode", "Echo Bond", "Xbox controller", "Late Cretaceous"]) assert.ok(details.includes(feature), feature);
-  assert.ok(fs.existsSync("app/showcase/[game]/page.tsx"));
   assert.ok(GAMES.echotide);
 });

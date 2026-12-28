@@ -22,6 +22,8 @@ for (const p of loadPosts().filter(hidden)) terms.push({ term: p.slug, why: `pos
 for (const l of loadLessons().filter(hidden)) terms.push({ term: l.slug, why: `lesson ${l.id} is not shown`, word: false }, { term: l.title, why: `lesson ${l.id} title`, word: false });
 for (const s of loadSources().filter((s) => s.visibility === "private")) terms.push({ term: s.repo, why: `private source ${s.id}`, word: false });
 for (const t of (process.env.LEAK_TERMS || "").split(",").map((s) => s.trim()).filter((s) => s.length >= 4)) terms.push({ term: t, why: "LEAK_TERMS", word: true });
+// The showcase reads its game source from a server-only variable; the built site must not name it.
+if (process.env.ECHOTIDE_SOURCE_REPO) terms.push({ term: process.env.ECHOTIDE_SOURCE_REPO.trim(), why: "ECHOTIDE_SOURCE_REPO", word: false });
 // Unlisted items may have a page but must not appear in lists, feeds or the sitemap.
 const unlisted = [...loadProjects(), ...loadUpdates(), ...loadPosts(), ...loadLessons()].filter((i) => isShown(i) && !isListed(i));
 

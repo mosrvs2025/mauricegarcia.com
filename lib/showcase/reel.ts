@@ -12,11 +12,14 @@ export const CHAPTERS: readonly Chapter[] = [
   { id: "galaxy", tab: "Galaxy", kicker: "Ultimate Android", title: "A galaxy you can touch", line: "Your home screen is a living sky, on the phone and the wrist.", hint: "Tap for ripples. Drag to leave a wake.", seconds: 9 },
   { id: "alfie", tab: "Alfie", kicker: "Ultimate Android", title: "Meet Alfie", line: "Pick up the phone and Alfie says who needs you.", hint: "Try a prompt below. Nothing is ever sent.", seconds: 13 },
   { id: "echo", tab: "Echo", kicker: "Ultimate Android", title: "Echo and the wand", line: "Set the volume by hand, or play notes in the air.", hint: "Drag across the dial, or use the buttons.", seconds: 12 },
-  { id: "echotide", tab: "ECHOTIDE v7", kicker: "Game", title: "ECHOTIDE", line: "Forge elements, terraform planets and set off supernovas. Every change ripples across 7 scales, from a star down to an atom.", hint: "Tap above the water to leap. Swipe sideways to flip.", seconds: 11 },
+  { id: "echotide", tab: "ECHOTIDE", kicker: "Game", title: "ECHOTIDE", line: "Forge elements, terraform planets and set off supernovas. Every change ripples across 7 scales, from a star down to an atom.", hint: "Tap above the water to leap. Swipe sideways to flip.", seconds: 11 },
   { id: "thunderseed", tab: "Thunderseed", kicker: "Game", title: "THUNDERSEED", line: "Fly into a supercell, down to a molecule, and ride your lightning out.", hint: "Drag to fly. Tap to call lightning.", seconds: 11 },
   { id: "lastprint", tab: "Last Print", kicker: "Game", title: "THE LAST PRINT", line: "A living woodblock print is fading. Brush it back to life.", hint: "Drag across the paper to paint.", seconds: 11 },
   { id: "arcade", tab: "More games", kicker: "More games", title: "Keep playing", line: "Checkout lanes, store shifts and a fight in your room.", hint: "Tap the groceries to scan them.", seconds: 10 },
 ];
+
+/** The sections with ECHOTIDE's tab carrying the current major version, with the major version after the name. */
+export const chaptersFor = (major: string): Chapter[] => CHAPTERS.map((c) => (c.id === "echotide" ? { ...c, tab: `${c.tab} ${major}` } : c));
 
 /** How long the scripted demo waits after the visitor's last touch before it takes over again. */
 export const HOLD_SECONDS = 14;
@@ -87,7 +90,7 @@ export const noteAt = (f: number) => Math.max(0, Math.min(NOTES.length - 1, Math
 
 /** Every game plays on this site, at /showcase/<slug>, inside components/showcase's player. `src` is only ever a frame source. */
 export const GAMES = {
-  echotide: { title: "ECHOTIDE", tag: "v7.0.0", src: "https://echotide-dolphin.vercel.app/" },
+  echotide: { title: "ECHOTIDE", src: "https://echotide-dolphin.vercel.app/" },
   thunderseed: { title: "THUNDERSEED", src: "https://thunderseed-stormflight.vercel.app" },
   "last-print": { title: "THE LAST PRINT", src: "https://the-last-print-inkworld.vercel.app" },
   "checkout-vr": { title: "Checkout VR", src: "https://checkout-vr.vercel.app" },
