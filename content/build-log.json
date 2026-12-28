@@ -23,6 +23,29 @@
     ]
   },
   {
+    "id": "easier-showcase-navigation",
+    "date": "2026-12-27",
+    "project": "mauricegarcia.com",
+    "title": "Easier showcase navigation",
+    "summary": "The interactive showcase is now a scrolling page with a sticky project switcher and labeled Previous and Next buttons. All interactive demos, including ECHOTIDE v7, remain available.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Open the showcase",
+        "url": "https://www.mauricegarcia.com/showcase",
+        "kind": "live"
+      },
+      {
+        "label": "Pull request #75",
+        "url": "https://github.com/mosrvs2025/mauricegarcia.com/pull/75",
+        "kind": "pr"
+      }
+    ],
+    "tags": [
+      "showcase"
+    ]
+  },
+  {
     "id": "playable-showcase-for-ultimate-android-and-games",
     "date": "2026-12-26",
     "project": "Ultimate Android",
