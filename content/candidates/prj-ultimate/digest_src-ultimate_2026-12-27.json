@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-27",
+  "eventAt": "2026-12-27T23:59:59.000Z",
+  "title": "Ultimate+: 18 merged pull requests, 2026-12-27 to 2026-12-27",
+  "summary": "18 merged pull requests were completed between 2026-12-27 and 2026-12-27.",
+  "changed": "3.74.0: a watch app you spin; 3.73.0: race your best set; 3.72.0: your watch learns your fingers from the camera; 3.71.0: Places remembers when you come and go; 3.70.0: Squeeze finds the smallest size that still looks the same",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-28T06:13:10.763Z",
+    "contentHash": "c45f0f1cce729bae2bfab3b24c211932"
+  }
+}
