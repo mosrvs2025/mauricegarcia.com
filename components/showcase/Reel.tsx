@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CHAPTERS } from "@/lib/showcase/reel";
+import { CHAPTERS, chaptersFor } from "@/lib/showcase/reel";
+import type { Release } from "@/lib/showcase/release";
 import { site } from "@/lib/site";
 import { Sfx } from "./audio";
 import { Section } from "./Section";
@@ -10,7 +11,8 @@ import { Section } from "./Section";
  * The playable showcase: one ordinary scrolling page, one section per project, with a sticky switcher that names them all.
  * Only the section most on screen builds and animates its scene, so there is never more than one canvas loop or WebGL sky.
  */
-export function Reel({ font }: { font: string }) {
+export function Reel({ font, release }: { font: string; release: Release }) {
+  const chapters = chaptersFor(release.major);
   const root = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLElement>(null);
   const sfx = useRef<Sfx | null>(null);
@@ -96,14 +98,14 @@ export function Reel({ font }: { font: string }) {
           <button type="button" className="sc-toggle" onClick={toggleSound} aria-pressed={sound}>{sound ? "Sound on" : "Sound off"}</button>
         </div>
         <nav className="sc-tabs" aria-label="Jump to a project">
-          {CHAPTERS.map((c, i) => <a key={c.id} href={`#${c.id}`} aria-current={i === current ? "location" : undefined}>{c.tab}</a>)}
+          {chapters.map((c, i) => <a key={c.id} href={`#${c.id}`} aria-current={i === current ? "location" : undefined}>{c.tab}</a>)}
           <Link href="/projects">All projects</Link>
         </nav>
       </header>
 
       <h1 className="sc-only">Playable showcase</h1>
-      {CHAPTERS.map((c, i) => (
-        <Section key={c.id} chapter={c} index={i} live={live === i} reduced={reduced} playing={playing} resumes={resumes} sfx={sfx} onSound={setSound} />
+      {chapters.map((c, i) => (
+        <Section key={c.id} chapter={c} chapters={chapters} release={release} index={i} live={live === i} reduced={reduced} playing={playing} resumes={resumes} sfx={sfx} onSound={setSound} />
       ))}
     </div>
   );

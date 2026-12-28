@@ -109,7 +109,7 @@ html:has(.sc-root) body { padding:0; }
   .sc-section { padding:10px 14px; }
 }
 
-/* ECHOTIDE v7 */
+/* ECHOTIDE details */
 .sc-echo { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; }
 .sc-echo-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin:0; padding:0; list-style:none; }
 .sc-echo-chips li { padding:3px 9px; border:1px solid var(--sc-hair); border-radius:20px; background:var(--sc-glass); color:#bff7ec; font-size:.74rem; }
