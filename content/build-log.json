@@ -1,5 +1,28 @@
 [
   {
+    "id": "echotide-v7-on-the-showcase",
+    "date": "2026-12-28",
+    "project": "ECHOTIDE",
+    "title": "ECHOTIDE v7 on the showcase",
+    "summary": "The showcase now covers ECHOTIDE v7: forge elements, terraform planets, trigger supernovas, and play the full game directly on mauricegarcia.com.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Play ECHOTIDE v7",
+        "url": "https://www.mauricegarcia.com/showcase/echotide",
+        "kind": "live"
+      },
+      {
+        "label": "Pull request #73",
+        "url": "https://github.com/mosrvs2025/mauricegarcia.com/pull/73",
+        "kind": "pr"
+      }
+    ],
+    "tags": [
+      "game"
+    ]
+  },
+  {
     "id": "playable-showcase-for-ultimate-android-and-games",
     "date": "2026-12-26",
     "project": "Ultimate Android",
