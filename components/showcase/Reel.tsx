@@ -8,6 +8,7 @@ import { alfieScene } from "./scenes/alfie";
 import { arcadeScene } from "./scenes/arcade";
 import { echoScene } from "./scenes/echo";
 import { echotideScene } from "./scenes/echotide";
+import { EchotideDetails } from "./EchotideDetails";
 import { galaxyScene } from "./scenes/galaxy";
 import { lastprintScene } from "./scenes/lastprint";
 import { thunderseedScene } from "./scenes/thunderseed";
@@ -206,7 +207,7 @@ export function Reel({ font }: { font: string }) {
       </header>
 
       <div className="sc-head">
-        <p className="sc-kicker">{chapter.kicker}{(id === "echo" && ui.pick === "wand") || (id === "alfie" && ui.pick && ui.pick !== "plain") ? <span className="sc-tag">Preview</span> : null}</p>
+        <p className="sc-kicker">{chapter.kicker}{id === "echotide" && <span className="sc-tag">v7.0.0</span>}{(id === "echo" && ui.pick === "wand") || (id === "alfie" && ui.pick && ui.pick !== "plain") ? <span className="sc-tag">Preview</span> : null}</p>
         <h1>{chapter.title}</h1>
         <p className="sc-line">{chapter.line}</p>
       </div>
@@ -272,6 +273,7 @@ export function Reel({ font }: { font: string }) {
 
         {id === "galaxy" && <div className="sc-actions"><a className="sc-cta" href="/ultimate">Watch it in action <span aria-hidden="true">→</span></a><Link className="sc-ghost" href="/projects/ultimate">About the app</Link></div>}
 
+        {id === "echotide" && <EchotideDetails onOpen={engage} />}
         {id === "echotide" && <div className="sc-actions"><button className="sc-ghost" {...press("leap")}>Leap</button><button className="sc-ghost" {...press("flip")}>Flip</button><button className="sc-ghost" {...press("sonar")}>Sonar</button>{playLink(PLAY_LINKS.echotide, "Play ECHOTIDE")}</div>}
         {id === "thunderseed" && <div className="sc-actions"><button className="sc-ghost" {...press("strike")}>Strike</button><button className="sc-ghost" {...press("dive")}>Dive deeper</button>{playLink(PLAY_LINKS.thunderseed, "Play THUNDERSEED")}</div>}
         {id === "lastprint" && <div className="sc-actions"><button className="sc-ghost" {...press("fade")}>Fade</button><button className="sc-ghost" {...press("bloom")}>Bloom</button>{playLink(PLAY_LINKS.lastprint, "Play The Last Print")}</div>}

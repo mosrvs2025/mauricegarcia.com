@@ -101,3 +101,25 @@ html:has(.sc-root) body { padding:0; }
   .sc-art { margin:0 8px 8px 0; } .sc-head { padding:0 14px; } .sc-head h1 { font-size:1.3rem; } .sc-line, .sc-shots, .sc-small, .sc-note { display:none; }
   .sc-dock { overflow-y:auto; align-content:start; margin:6px 8px; padding:8px; }
 }
+
+/* ECHOTIDE v7 */
+.sc-echo { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; }
+.sc-echo-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin:0; padding:0; list-style:none; }
+.sc-echo-chips li { padding:3px 9px; border:1px solid var(--sc-hair); border-radius:20px; background:var(--sc-glass); color:#bff7ec; font-size:.74rem; }
+.sc-root .sc-echo-more { min-height:36px; padding:0 10px; color:#ffd166; font-size:.85rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+.sc-echo-dialog { width:min(620px, calc(100% - 24px)); max-height:calc(100dvh - 24px); margin:auto; padding:0; overflow:auto; border:1px solid var(--sc-hair); border-radius:22px; background:#0b1020; color:var(--sc-ink); font-family:var(--sc-font); user-select:text; }
+.sc-echo-dialog::backdrop { background:rgb(3 5 12 / .76); }
+.sc-echo-panel { padding:20px; }
+.sc-echo-top { position:sticky; top:-20px; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#0b1020; padding-bottom:8px; }
+.sc-echo-top h2 { display:flex; align-items:center; gap:10px; margin:0; font-size:1.6rem; }
+.sc-echo-panel p, .sc-echo-panel dd { color:#dce4ff; font-size:.92rem; line-height:1.45; }
+.sc-echo-panel h3 { margin:20px 0 10px; color:var(--sc-mint); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+.sc-echo-panel dl { display:grid; gap:12px; margin:0; }
+.sc-echo-panel dt { font-weight:700; }
+.sc-echo-panel dd { margin:2px 0 0; }
+.sc-echo-panel > .sc-cta { margin-top:22px; width:100%; }
+.sc-root.sc-echo-play { display:flex; flex-direction:column; font-family:var(--font-dm-sans, system-ui), system-ui, sans-serif; }
+.sc-echo-playbar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 14px; font-size:.9rem; font-weight:600; }
+.sc-echo-play iframe { flex:1; width:100%; min-height:0; border:0; background:#0b4b64; }
+@media (max-width:899px) { .sc-echo-chips { display:none; } }
+@media (min-width:900px) { .sc-echo, .sc-echo-chips { justify-content:flex-start; } }

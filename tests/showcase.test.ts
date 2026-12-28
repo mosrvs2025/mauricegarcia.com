@@ -59,7 +59,8 @@ test("showcase: wand spells match the app's nine, and gestures read as them", ()
 });
 
 test("showcase: live links are hrefs only, never words on the page, and no GitHub or pricing", () => {
-  for (const url of [...Object.values(PLAY_LINKS), ...OTHER_GAMES.map((g) => g.href)]) assert.match(url, /^https:\/\/[a-z-]+\.vercel\.app$/);
+  assert.equal(PLAY_LINKS.echotide, "/showcase/echotide");
+  for (const url of [PLAY_LINKS.thunderseed, PLAY_LINKS.lastprint, ...OTHER_GAMES.map((g) => g.href)]) assert.match(url, /^https:\/\/[a-z-]+\.vercel\.app$/);
   for (const f of source) {
     const text = read(f);
     assert.doesNotMatch(text, />[^<>{}\n]*vercel\.app/i, `${f} shows a deployment address`);
@@ -79,4 +80,13 @@ test("showcase: every chapter has a scene, sound is opt-out-respecting and file-
   assert.match(read("app/page.tsx"), /href="\/showcase"/);
   assert.match(read("public/ultimate/index.html"), /href="\/showcase"/);
   assert.ok(sitemap().some((e) => e.url.endsWith("/showcase")));
+});
+
+test("showcase: ECHOTIDE presents v7 and plays on the same site", () => {
+  const reel = read("components/showcase/Reel.tsx");
+  const details = read("components/showcase/EchotideDetails.tsx");
+  assert.match(reel, /v7\.0\.0/);
+  assert.match(reel, /<EchotideDetails/);
+  for (const feature of ["Quantum Forge", "Terraforming", "God mode", "Abyssal mode", "Echo Bond", "Xbox controller", "Late Cretaceous"]) assert.ok(details.includes(feature), feature);
+  assert.ok(fs.existsSync("app/showcase/echotide/page.tsx"));
 });

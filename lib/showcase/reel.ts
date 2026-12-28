@@ -11,7 +11,7 @@ export const CHAPTERS: readonly Chapter[] = [
   { id: "galaxy", kicker: "Ultimate Android", title: "A galaxy you can touch", line: "Your home screen is a living sky, on the phone and the wrist.", hint: "Tap for ripples. Drag to leave a wake.", seconds: 9 },
   { id: "alfie", kicker: "Ultimate Android", title: "Meet Alfie", line: "Pick up the phone and Alfie says who needs you.", hint: "Try a prompt below. Nothing is ever sent.", seconds: 13 },
   { id: "echo", kicker: "Ultimate Android", title: "Echo and the wand", line: "Set the volume by hand, or play notes in the air.", hint: "Drag up and down, or across.", seconds: 12 },
-  { id: "echotide", kicker: "Game", title: "ECHOTIDE", line: "Swim as a dolphin across 7 scales, from a star down to an atom.", hint: "Tap above the water to leap. Flick to flip.", seconds: 11 },
+  { id: "echotide", kicker: "Game", title: "ECHOTIDE", line: "Forge elements, terraform planets and set off supernovas. Every change ripples across 7 scales, from a star down to an atom.", hint: "Tap above the water to leap. Flick to flip.", seconds: 11 },
   { id: "thunderseed", kicker: "Game", title: "THUNDERSEED", line: "Fly into a supercell, down to a molecule, and ride your lightning out.", hint: "Drag to fly. Tap to call lightning.", seconds: 11 },
   { id: "lastprint", kicker: "Game", title: "THE LAST PRINT", line: "A living woodblock print is fading. Brush it back to life.", hint: "Drag across the paper to paint.", seconds: 11 },
   { id: "arcade", kicker: "More games", title: "Keep playing", line: "Checkout lanes, store shifts and a fight in your room.", hint: "Tap the groceries to scan them.", seconds: 10 },
@@ -107,7 +107,7 @@ export const OTHER_GAMES = [
 ] as const;
 
 export const PLAY_LINKS = {
-  echotide: "https://echotide-dolphin.vercel.app",
+  echotide: "/showcase/echotide",
   thunderseed: "https://thunderseed-stormflight.vercel.app",
   lastprint: "https://the-last-print-inkworld.vercel.app",
 } as const;
