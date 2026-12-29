@@ -1,10 +1,10 @@
 {
   "id": "upd-3261a6669570",
   "slug": "2026-12-20-ultimate-6-merged-pull-requests-2026-12-20-to-2026-12-20",
-  "title": "Ultimate+: 5 merged pull requests, 2026-12-20 to 2026-12-20",
-  "summary": "5 merged pull requests were completed between 2026-12-20 and 2026-12-20.",
+  "title": "Ultimate+: 1 merged pull request, 2026-12-20 to 2026-12-20",
+  "summary": "1 merged pull request was completed between 2026-12-20 and 2026-12-20.",
   "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
-  "body": "Squeeze • Queue batches, compare fullscreen and fix cramped results; 3.8.0: Drive player (139) + Squeeze queue and compare (135); 3.7.0: your own dock, dock search, playing card; 3.6.0: smart dock and live line on Home; 3.5.0: dash cam clip handover, heat/memory relief, interruption reports…",
+  "body": "Squeeze • Queue batches, compare fullscreen and fix cramped results",
   "kind": "progress",
   "projectId": "prj-ultimate",
   "status": "draft",
@@ -16,6 +16,6 @@
     "origin": "sync",
     "sourceId": "src-ultimate",
     "eventId": "digest:src-ultimate:2026-12-20",
-    "importedAt": "2026-12-28T16:29:46.467Z"
+    "importedAt": "2026-12-29T01:03:33.616Z"
   }
 }

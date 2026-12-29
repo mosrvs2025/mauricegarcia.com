@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-28",
+  "eventAt": "2026-12-28T23:59:59.000Z",
+  "title": "Ultimate+: 15 merged pull requests, 2026-12-28 to 2026-12-28",
+  "summary": "15 merged pull requests were completed between 2026-12-28 and 2026-12-28.",
+  "changed": "3.92.0: quick tools by the thumb, clean speech, and the recorder on the watch; 3.91.0: Alfie notices when today is different; 3.90.0: Drive mode watches that you stay awake; Living Frame: a spare phone shows your pictures (3.89.0); Reads ahead, and learns from your chats (3.88.0)",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-29T01:03:33.616Z",
+    "contentHash": "a6a9cac83a76d5e5caa28846875ed245"
+  }
+}
