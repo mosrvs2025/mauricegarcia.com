@@ -1,5 +1,23 @@
 [
   {
+    "id": "ultimate-android-downloads-stay-up-to-date",
+    "date": "2026-12-29",
+    "project": "Ultimate Android",
+    "title": "Ultimate Android downloads stay up to date",
+    "summary": "The Ultimate Android download page on mosrvs.com now reads the latest GitHub release and refreshes about every 10 minutes, so visitors always get the newest version and download links.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Get Ultimate",
+        "url": "https://mosrvs.com/ultimate",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "android"
+    ]
+  },
+  {
     "id": "echotide-showcase-stays-up-to-date-automatically",
     "date": "2026-12-29",
     "project": "ECHOTIDE",
