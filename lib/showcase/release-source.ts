@@ -2,6 +2,7 @@
  * Reads the latest release from the game's source and turns developer notes into visitor copy. Pure apart from the
  * injected `fetch`, so it is tested on its own. Only lib/showcase/echotide-source.ts (server only) may supply the repo.
  */
+import { parse } from "@babel/parser";
 import { VERSION, curatedFor, toRelease, type Highlight, type Release } from "./release";
 
 /** How long a fetched file is reused, in seconds. The showcase pages export the same number. */
@@ -36,7 +37,10 @@ export function parseFeed(xml: string): Commit[] {
     const title = decode(entry.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "").trim();
     const html = decode(entry.match(/<content[^>]*>([\s\S]*?)<\/content>/)?.[1] ?? "").trim();
     const message = decode(html.replace(/^<pre[^>]*>|<\/pre>$/g, ""));
-    return { title, body: message.split("\n").slice(1).join("\n").trim() };
+    const [subject, ...body] = message.split("\n");
+    const prefix = title.replace(/(?:…|\.{3})$/, "");
+    const full = prefix !== title && subject.startsWith(prefix) && subject.length > title.length;
+    return { title: full ? subject.trim() : title, body: body.join("\n").trim() };
   });
 }
 
@@ -58,6 +62,38 @@ const TECHNICAL = [
   /\b(local ?storage|session ?storage|indexed ?db|hud|dom|z-index|css|schema|serializ\w*|state machine|api|webgl|shader|npm|regression|fixture)\b/i,
 ];
 
+/** Read only literal player copy. In particular, never evaluate icon expressions. */
+function playerNotes(source: string, version: string): Highlight[] {
+  try {
+    const { program } = parse(source, { sourceType: "module", plugins: ["typescript"] });
+    const declarations = program.body.flatMap((statement) => {
+      const node = statement.type === "ExportNamedDeclaration" ? statement.declaration : statement;
+      return node?.type === "VariableDeclaration" && node.kind === "const" ? node.declarations : [];
+    });
+    const value = (name: string) => declarations.find(({ id }) => id.type === "Identifier" && id.name === name)?.init;
+    const newsVersion = value("VERSION");
+    const items = value("ITEMS");
+    if (newsVersion?.type !== "StringLiteral" || newsVersion.value !== version.split(".")[0] || items?.type !== "ArrayExpression") return [];
+
+    const notes: Highlight[] = [];
+    for (const item of items.elements) {
+      if (item?.type !== "ArrayExpression" || item.elements.length !== 3) return [];
+      const [icon, label, description] = item.elements;
+      if (!icon || icon.type === "SpreadElement" || label?.type !== "StringLiteral" || description?.type !== "StringLiteral") return [];
+      const title = label.value.trim(), text = description.value.trim();
+      if (!title || !text || title.length > 80 || text.length > 300) continue;
+      // "Test your skills" is player copy. Keep the stricter rules for developer notes.
+      if ([title, text].some((s) => ATTRIBUTION.test(s) || TECHNICAL.some((r) => r.test(s)) ||
+        BOOKKEEPING.test(s.replace(/\btest\b/gi, "")) ||
+        /\b(unit|integration|automated|smoke) test\b|\btest (suite|coverage|cases?|runner|files?|passed|failed)\b/i.test(s))) continue;
+      notes.push({ title, text });
+    }
+    return notes;
+  } catch {
+    return [];
+  }
+}
+
 const clip = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** One developer bullet as a short visitor line, or null if it is not for visitors. */
@@ -71,7 +107,7 @@ export function cleanLine(raw: string): Highlight | null {
   const split = line.match(/^([^:.]{3,40}):\s+(.+)$/) ?? line.match(/^(.{3,40}?)\s+[—–-]\s+(.+)$/);
   const text = clip(split ? split[2] : line);
   if (text.length < 12 || text.length > 200) return null;
-  return { ...(split && { title: clip(split[1]) }), text: `${text}.`.replace(/([!?])\.$/, "$1") };
+  return { ...(split && { title: clip(split[1]) }), text: `${text}.`.replace(/([!?…])\.$/, "$1") };
 }
 
 /** Bullets, with wrapped continuation lines joined back on. Without bullets, the first sentence of each paragraph. */
@@ -127,12 +163,19 @@ export async function loadRelease(repo: string | undefined, fetcher: Fetcher = f
   const version = parseVersion((await get(`${raw}/package.json`)) ?? "");
   if (!version) return null;
   if (curatedFor(version)) return toRelease(version);
+  // Match whole names so a short owner handle doesn't suppress unrelated words.
+  const identifiers = repo.split("/").map((id) => new RegExp(`(?<![\\w-])${id.replaceAll(".", "\\.")}(?![\\w-])`, "i"));
+  const safe = (notes: Highlight[]) => notes.filter(({ title = "", text }) =>
+    !identifiers.some((id) => [title, text].some((s) => id.test(s))));
+  const news = await get(`${raw}/src/ui/News.ts`);
+  const players = news ? safe(playerNotes(news, version)) : [];
+  if (players.length) return toRelease(version, players);
   const commits = commitNotes(parseFeed((await get(`https://github.com/${repo}/commits/main.atom`)) ?? ""), version);
-  let notes = commits.notes;
-  if (!notes.length) notes = readmeNotes((await get(`${raw}/README.md`)) ?? "", version, commits.headline);
+  let notes = safe(commits.notes);
+  if (!notes.length) notes = safe(readmeNotes((await get(`${raw}/README.md`)) ?? "", version, commits.headline));
   if (!notes.length && commits.headline) {
     const line = cleanLine(commits.headline);
-    if (line) notes = [line];
+    if (line) notes = safe([line]);
   }
   return toRelease(version, notes);
 }

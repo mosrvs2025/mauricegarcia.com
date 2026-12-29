@@ -116,3 +116,52 @@ test("release: the source repository stays on the server", () => {
   assert.match(fs.readFileSync("lib/showcase/echotide-source.ts", "utf8"), /^import "server-only";$/m);
   assert.match(fs.readFileSync(".env.example", "utf8"), /^ECHOTIDE_SOURCE_REPO=$/m, "the example carries no value");
 });
+
+test("release: matching player notes win without executing code or requesting developer notes", async () => {
+  const news = `
+    const KEY = 'news', VERSION = '13';
+    const ITEMS: [string, string, string][] = [
+      [svg('a,b]', fail()), 'Pilot\\'s choice', "Test your aim with \\"Dive\\"."],
+      [PAD, "What's new", 'Turn faster!'],
+      [PAD, "Secret", "Visit Example-Owner now."],
+      [PAD, "example-game", "Try the new controls."],
+      [PAD, "Credits", "Another contributor."],
+      [PAD, "Storage", "Saved in localStorage."],
+    ];
+    throw Error("must never run");
+  `;
+  const { fetcher, asked } = fake({ "/package.json": '{"version":"13.0.1"}', "/src/ui/News.ts": news, "main.atom": feed(BODY.replace("v12", "v13")) });
+  const release = await loadRelease(REPO, fetcher);
+  assert.deepEqual(release?.highlights, [
+    { title: "Pilot's choice", text: 'Test your aim with "Dive".' },
+    { title: "What's new", text: "Turn faster!" },
+  ]);
+  assert.equal(asked.length, 2);
+});
+
+test("release: stale, malformed, dynamic and unsafe news fall back to safe developer copy", async () => {
+  for (const news of [
+    "const VERSION='11', ITEMS=[[i,'Old','Previous news.']];",
+    "const VERSION='12', ITEMS=[[i,'Broken','Missing bracket.'];",
+    "const VERSION='12', ITEMS=[[i,'Dynamic',getText()]];",
+    "const VERSION='12', ITEMS=[[i,'Source','example-game']];",
+  ]) {
+    const { fetcher } = fake({
+      "/package.json": '{"version":"12.0.0"}', "/src/ui/News.ts": news,
+      "main.atom": feed("ECHOTIDE v12: Night Tides\n\n- Visit example-owner/example-game"),
+      "/README.md": "## v12\n- Follow the stars home",
+    });
+    assert.deepEqual((await loadRelease(REPO, fetcher))?.highlights, [{ text: "Follow the stars home." }]);
+  }
+});
+
+test("release: recover a full feed subject when available and never add a period to an ellipsis", async () => {
+  const title = "ECHOTIDE v12: Intuitive controls…";
+  const full = "ECHOTIDE v12: Intuitive controls and a new menu";
+  for (const subject of [full, title]) {
+    const { fetcher } = fake({ "/package.json": '{"version":"12.0.0"}', "main.atom": feed(subject).replace(subject, title) });
+    assert.deepEqual((await loadRelease(REPO, fetcher))?.highlights, [
+      { text: subject === full ? "Intuitive controls and a new menu." : "Intuitive controls…" },
+    ]);
+  }
+});
