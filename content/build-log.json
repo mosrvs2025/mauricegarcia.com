@@ -1,5 +1,24 @@
 [
   {
+    "id": "down-to-the-letter-2-richer-graphics-and-hidden-discoveries",
+    "date": "2026-12-30",
+    "project": "Down to the Letter",
+    "title": "Down to the Letter 2: richer graphics and hidden discoveries",
+    "summary": "The zoomable DNA game now has cinematic lighting, movement at all 11 scales, 66 field notes, a hidden discovery at every scale, and a guided journey from a moonlit flower down to atoms.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Play the game",
+        "url": "https://dna.mauricegarcia.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "game",
+      "education"
+    ]
+  },
+  {
     "id": "down-to-the-letter-a-zoomable-3d-dna-game",
     "date": "2026-12-30",
     "project": "Down to the Letter",
