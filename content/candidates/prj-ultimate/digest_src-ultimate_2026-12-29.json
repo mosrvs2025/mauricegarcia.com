@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-29",
+  "eventAt": "2026-12-29T23:59:59.000Z",
+  "title": "Ultimate+: 13 merged pull requests, 2026-12-29 to 2026-12-29",
+  "summary": "13 merged pull requests were completed between 2026-12-29 and 2026-12-29.",
+  "changed": "Ultimate 4.2.0: exact numbers, a place for the weather, spaces by voice, and…; Ultimate 4.1.0: Alfie answers straighter, a report for Claude, and less battery; Echo, Movement and World Scan • handle uncertain sensor readings; Alfie • stretch against the wall before peeling free; 4.0.0: several things in one sentence, Cymatics, watch corners, and Codex's…",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-30T03:29:50.580Z",
+    "contentHash": "c7a8cc4036a939b46dae454a7cea9b57"
+  }
+}
