@@ -164,26 +164,44 @@ function longerHistory(json: string): Commit[] {
   }
 }
 
-const noise = /\b(wip|fixups?|fix(es|ed)?|squash|revert|debug|checks?|cleanup|hotfix|work in progress|pull request|testing|broken|todo)\b/i;
+const noise = /\b(wip|unfinished|incomplete|maintenance|fixups?|fix(es|ed)?|squash|revert|debug|checks?|cleanup|hotfix|work in progress|pull request|testing|broken|todo)\b/i;
 const subject = (s: string) => s.replace(/\s*\(([^()]*)\)$/, (all, aside: string) =>
   ATTRIBUTION.test(aside) ? "" : all).replace(/^(?:Merge )?ECHOTIDE:\s*|^Merge ECHOTIDE\s+|^feat(?:\([^)]*\))?!?:\s*/i, "").trim();
+
+function mergeSummary(commit: Commit, inline: string | undefined): string {
+  if (!inline) {
+    // Older PR subjects contain branch names. Only their body is visitor copy.
+    if (/^Merge pull request #\d+ /i.test(commit.title)) return subject(commit.body.split("\n")[0]);
+    if (/^(?:Merge ECHOTIDE\b|feat(?:\([^)]*\))?!?:|ECHOTIDE:.*\(#\d+\)$)/i.test(commit.title)) {
+      return subject(commit.title.replace(/\s*\(#\d+\)$/, ""));
+    }
+    return "";
+  }
+
+  const title = subject(inline).replace(/^ECHOTIDE\s+/i, "");
+  // Remove only a final, separately joined fix. Keep earlier feature conjunctions.
+  const feature = title.replace(/\s+and\s+(?:(?!and\b)[\w-]+\s+){0,4}fix(?:es)?$/i, "");
+  const check = feature === title ? title : title.replace(/fix(?:es)?$/i, "");
+  if (noise.test(check) || BOOKKEEPING.test(title)) return "";
+  const description = commit.body.split("\n").map((line) => line.trim())
+    .find((line) => line && !/^(?:model|co-authored-by|signed-off-by|reviewed-by):/i.test(line));
+  return description ? subject(description) : feature;
+}
 
 function additions(history: Commit[], players: Highlight[]): Highlight[] {
   const result: Highlight[] = [];
   const covered = words(players.map(({ title, text }) => title + " " + text).join(" "));
   for (const commit of history) {
-    // Use the PR summary, never its branch name. Ignore ordinary implementation commits.
-    const merge = /^Merge pull request #\d+ /i.test(commit.title);
-    if (!merge && !/^(?:Merge ECHOTIDE\b|feat(?:\([^)]*\))?!?:|ECHOTIDE:.*\(#\d+\)$)/i.test(commit.title)) continue;
-    const summary = subject(merge ? commit.body.split("\n")[0] : commit.title.replace(/\s*\(#\d+\)$/, ""));
-    if (noise.test(summary) || /…$|\.\.\.$|\bv\d+\b/i.test(summary)) continue;
+    const inline = commit.title.match(/^Merge pull request #\d+:\s*(.+)$/i)?.[1];
+    const summary = mergeSummary(commit, inline);
+    if (!summary || noise.test(summary) || /…$|\.\.\.$|\bv\d+\b/i.test(summary)) continue;
     const line = cleanLine(summary);
     if (!line) continue;
     const topic = [...words(summary)].filter((w) => !["with", "from", "that", "into", "more"].includes(w));
     if (!topic.length || topic.filter((w) => covered.has(w)).length >= Math.min(2, topic.length)) continue;
 
     // A matching feature commit can have a richer opening paragraph than the merge.
-    const detail = history.find((c) => c !== commit && subject(c.title) === summary);
+    const detail = inline ? undefined : history.find((c) => c !== commit && subject(c.title) === summary);
     const intro = detail?.body.split(/\n\s*\n/)[0].replace(/\s+/g, " ").trim() ?? "";
     const concise = intro.length > 200 ? intro.replace(/\s*\([^()]{60,}\)/g, "") : intro;
     const visitorIntro = concise.replace(/\s+streamed one at a time\b/gi, "");

@@ -201,3 +201,26 @@ test("release: one cached history lookup when the release has aged out, fail clo
     assert.equal(asked.length, 4);
   }
 });
+
+test("release: colon merges use descriptive copy or their own feature title", async () => {
+  const merge = (title: string, body = "Model: Claude") =>
+    `Merge pull request #42: ECHOTIDE ${title} (Claude Opus 5.6 Medium)\n\n${body}`;
+  const { fetcher } = fake({ ...future, "main.atom": feed(
+    merge("WIP: distant mountains", "Adds distant mountains"),
+    merge("unfinished coastal villages and camera fix"),
+    merge("night lighting fixes", "Adds brighter lights"),
+    merge("maintenance for boats"), merge("example-game sailing routes"),
+    merge("secret locations", "Visit example-owner today"),
+    merge("sunrise and sunset and fog-layer fix"),
+    "ECHOTIDE: sunrise and sunset\n\nUnrelated implementation details.",
+    merge("seasonal weather", ""),
+    merge("hidden treasures", "Adds Coral Cove, buried gold, ancient ruins."),
+    "ECHOTIDE v22: Steering",
+  ) });
+  assert.deepEqual((await loadRelease(REPO, fetcher))?.highlights, [
+    { text: "Sunrise and sunset." },
+    { text: "Seasonal weather." },
+    { title: "Coral Cove", text: "Buried gold, ancient ruins." },
+    { title: "Steering", text: "Change controller pitch in settings." },
+  ]);
+});
