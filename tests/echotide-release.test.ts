@@ -117,7 +117,7 @@ test("release: the source repository stays on the server", () => {
   assert.match(fs.readFileSync(".env.example", "utf8"), /^ECHOTIDE_SOURCE_REPO=$/m, "the example carries no value");
 });
 
-test("release: matching player notes win without executing code or requesting developer notes", async () => {
+test("release: matching player notes win without executing code when there are no later features", async () => {
   const news = `
     const KEY = 'news', VERSION = '13';
     const ITEMS: [string, string, string][] = [
@@ -136,7 +136,7 @@ test("release: matching player notes win without executing code or requesting de
     { title: "Pilot's choice", text: 'Test your aim with "Dive".' },
     { title: "What's new", text: "Turn faster!" },
   ]);
-  assert.equal(asked.length, 2);
+  assert.equal(asked.length, 3);
 });
 
 test("release: stale, malformed, dynamic and unsafe news fall back to safe developer copy", async () => {
@@ -163,5 +163,41 @@ test("release: recover a full feed subject when available and never add a period
     assert.deepEqual((await loadRelease(REPO, fetcher))?.highlights, [
       { text: subject === full ? "Intuitive controls and a new menu." : "Intuitive controls…" },
     ]);
+  }
+});
+
+const future = {
+  "/package.json": '{"version":"22.0.0"}',
+  "/src/ui/News.ts": "const VERSION='22', ITEMS=[[i,'Steering','Change controller pitch in settings.']];",
+};
+
+test("release: later merges enrich player news once, without branch names, attribution or maintenance", async () => {
+  const title = "ECHOTIDE: polar voyages, hidden islands and storms (Claude Opus 5.6 Medium)";
+  const merge = (s: string) => "Merge pull request #4 from example-owner/topic\n\n" + s;
+  const { fetcher, asked } = fake({ ...future, "main.atom": feed(
+    merge(title), title + "\n\nSail north to find\nnew islands and a Discovery Codex.\n\nModel: Codex",
+    merge(title), merge("Controller pitch by default"), merge("WIP: experimental weather"),
+    merge("Fixup! island textures"), merge("Written with Codex"), merge("Visit example-game today"),
+    "feat: Moon races, night trails, glowing buoys", "Merge ECHOTIDE v22: Steering",
+    "feat: Older features stay hidden",
+  ) });
+  assert.deepEqual((await loadRelease(REPO, fetcher))?.highlights, [
+    { title: "Polar voyages", text: "Sail north to find new islands and a Discovery Codex." },
+    { title: "Moon races", text: "Night trails, glowing buoys." },
+    { title: "Steering", text: "Change controller pitch in settings." },
+  ]);
+  assert.equal(asked.length, 3);
+});
+
+test("release: one cached history lookup when the release has aged out, fail closed on missing boundaries", async () => {
+  const feature = "feat: Explore the hidden lagoon";
+  const history = (...messages: string[]) => JSON.stringify(messages.map((message) => ({ commit: { message } })));
+  for (const data of [history(feature, "ECHOTIDE v22: Steering"), history(feature), history(feature, "v21"), "bad json", null]) {
+    const { fetcher, asked } = fake({ ...future, "main.atom": feed(feature),
+      ...(data ? { "/commits?per_page=100": data } : {}) });
+    const release = await loadRelease(REPO, fetcher);
+    assert.equal(release?.highlights.at(-1)?.title, "Steering");
+    assert.equal(release?.highlights.length, data?.includes("v22") ? 2 : 1);
+    assert.equal(asked.length, 4);
   }
 });

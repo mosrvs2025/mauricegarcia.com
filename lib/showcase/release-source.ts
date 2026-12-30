@@ -53,7 +53,7 @@ function names(text: string, version: string): boolean {
 /** Bullets or paragraphs about the project rather than the game. */
 const BOOKKEEPING = /\b(tests?|specs?|readme|changelog|docs?|documentation|package(-lock)?|bump(s|ed)?|versions?|lint|typecheck|build|ci|deploy(ed|ment)?|refactor(s|ed|ing)?|chore|merged?|commit|branch|pr)\b/i;
 /** Attribution and trailers. */
-const ATTRIBUTION = /^(model|co-authored-by|signed-off-by|generated (with|by)|reviewed-by|author|credits?)\b|\b(claude|anthropic|opus|sonnet|haiku|fable|gpt|openai|gemini|grok|codex|copilot)\b|@/i;
+const ATTRIBUTION = /^(model|co-authored-by|signed-off-by|generated (with|by)|reviewed-by|author|credits?)\b|\b(claude|anthropic|opus|sonnet|haiku|fable|gpt|openai|gemini|grok|(?<!discovery )codex|copilot)\b|@/i;
 /** Internals: identifiers, paths, storage, layout plumbing. A line that still has any of these is dropped, not patched up. */
 const TECHNICAL = [
   /[`{}<>\\=|]|\w\(|\(\)|=>|::|https?:/,
@@ -146,6 +146,61 @@ export function readmeNotes(readme: string, version: string, subtitle = ""): Hig
   return section ? cleanNotes(section.body) : [];
 }
 
+// Newest first. Never cross into another release or guess when the marker is missing.
+function laterCommits(history: Commit[], version: string): Commit[] | null {
+  const boundary = history.findIndex(({ title }) => /^(?:Merge )?(?:ECHOTIDE\s+|release\s+)?v\d+\b/i.test(title));
+  if (boundary < 0) return null;
+  return names(history[boundary].title, version) ? history.slice(0, boundary) : [];
+}
+
+function longerHistory(json: string): Commit[] {
+  try {
+    return JSON.parse(json).map(({ commit }: { commit: { message: string } }) => {
+      const [title, ...body] = commit.message.split("\n");
+      return { title, body: body.join("\n").trim() };
+    });
+  } catch {
+    return [];
+  }
+}
+
+const noise = /\b(wip|fixups?|fix(es|ed)?|squash|revert|debug|checks?|cleanup|hotfix|work in progress|pull request|testing|broken|todo)\b/i;
+const subject = (s: string) => s.replace(/\s*\(([^()]*)\)$/, (all, aside: string) =>
+  ATTRIBUTION.test(aside) ? "" : all).replace(/^(?:Merge )?ECHOTIDE:\s*|^Merge ECHOTIDE\s+|^feat(?:\([^)]*\))?!?:\s*/i, "").trim();
+
+function additions(history: Commit[], players: Highlight[]): Highlight[] {
+  const result: Highlight[] = [];
+  const covered = words(players.map(({ title, text }) => title + " " + text).join(" "));
+  for (const commit of history) {
+    // Use the PR summary, never its branch name. Ignore ordinary implementation commits.
+    const merge = /^Merge pull request #\d+ /i.test(commit.title);
+    if (!merge && !/^(?:Merge ECHOTIDE\b|feat(?:\([^)]*\))?!?:|ECHOTIDE:.*\(#\d+\)$)/i.test(commit.title)) continue;
+    const summary = subject(merge ? commit.body.split("\n")[0] : commit.title.replace(/\s*\(#\d+\)$/, ""));
+    if (noise.test(summary) || /…$|\.\.\.$|\bv\d+\b/i.test(summary)) continue;
+    const line = cleanLine(summary);
+    if (!line) continue;
+    const topic = [...words(summary)].filter((w) => !["with", "from", "that", "into", "more"].includes(w));
+    if (!topic.length || topic.filter((w) => covered.has(w)).length >= Math.min(2, topic.length)) continue;
+
+    // A matching feature commit can have a richer opening paragraph than the merge.
+    const detail = history.find((c) => c !== commit && subject(c.title) === summary);
+    const intro = detail?.body.split(/\n\s*\n/)[0].replace(/\s+/g, " ").trim() ?? "";
+    const concise = intro.length > 200 ? intro.replace(/\s*\([^()]{60,}\)/g, "") : intro;
+    const visitorIntro = concise.replace(/\s+streamed one at a time\b/gi, "");
+    const richer = !/^[-*#]/.test(visitorIntro) && !noise.test(visitorIntro) && cleanLine(visitorIntro);
+    const label = line.text.split(",")[0];
+    if (richer && !line.title && label.length <= 40 && !richer.title) {
+      result.push({ title: clip(label), text: richer.text });
+    } else if (!line.title && label.length <= 24 && line.text.split(",").length >= 3) {
+      result.push({ title: clip(label), text: clip(line.text.slice(label.length + 1).trim()) });
+    } else {
+      result.push(line);
+    }
+    topic.forEach((w) => covered.add(w));
+  }
+  return result;
+}
+
 export type Fetcher = (url: string, init: RequestInit & { next?: { revalidate: number } }) => Promise<Response>;
 
 /** The latest release, or null when the version cannot be read. Notes are fetched only for releases without curated copy. */
@@ -169,8 +224,16 @@ export async function loadRelease(repo: string | undefined, fetcher: Fetcher = f
     !identifiers.some((id) => [title, text].some((s) => id.test(s))));
   const news = await get(`${raw}/src/ui/News.ts`);
   const players = news ? safe(playerNotes(news, version)) : [];
-  if (players.length) return toRelease(version, players);
-  const commits = commitNotes(parseFeed((await get(`https://github.com/${repo}/commits/main.atom`)) ?? ""), version);
+  const history = parseFeed((await get(`https://github.com/${repo}/commits/main.atom`)) ?? "");
+  if (players.length) {
+    // Only spend an API request if the short Atom window has lost the release marker.
+    const later = laterCommits(history, version) ?? (history.length
+      ? laterCommits(longerHistory((await get(`https://api.github.com/repos/${repo}/commits?per_page=100`)) ?? ""), version)
+      : null);
+    const extra = safe(additions(later ?? [], players)).slice(0, 4);
+    return toRelease(version, extra.length ? [...extra, ...players].slice(0, 6) : players);
+  }
+  const commits = commitNotes(history, version);
   let notes = safe(commits.notes);
   if (!notes.length) notes = safe(readmeNotes((await get(`${raw}/README.md`)) ?? "", version, commits.headline));
   if (!notes.length && commits.headline) {
