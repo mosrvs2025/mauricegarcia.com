@@ -3,9 +3,9 @@
   "projectId": "prj-ultimate",
   "eventId": "digest:src-ultimate:2026-12-22",
   "eventAt": "2026-12-22T23:59:59.000Z",
-  "title": "Ultimate+: 2 merged pull requests, 2026-12-22 to 2026-12-22",
-  "summary": "2 merged pull requests were completed between 2026-12-22 and 2026-12-22.",
-  "changed": "Blueprint Spectrum • Compare phone Wi-Fi and wrist motion across Mesh; Drive • Automatic GPS trips without video and one-tap return",
+  "title": "Ultimate+: 1 merged pull request, 2026-12-22 to 2026-12-22",
+  "summary": "1 merged pull request was completed between 2026-12-22 and 2026-12-22.",
+  "changed": "Blueprint Spectrum • Compare phone Wi-Fi and wrist motion across Mesh",
   "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
   "status": "in-progress",
   "state": "draft",
@@ -16,7 +16,7 @@
   },
   "provenance": {
     "origin": "sync",
-    "importedAt": "2026-12-30T03:29:50.580Z",
-    "contentHash": "554ba52e883fa2441651dbe6500abd2a"
+    "importedAt": "2026-12-30T11:49:05.101Z",
+    "contentHash": "5385b3aaf93683c1916edfc47b603e42"
   }
 }
