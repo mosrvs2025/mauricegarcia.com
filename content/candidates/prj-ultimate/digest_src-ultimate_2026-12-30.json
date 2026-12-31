@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2026-12-30",
+  "eventAt": "2026-12-30T23:59:59.000Z",
+  "title": "Ultimate+: 2 merged pull requests, 2026-12-30 to 2026-12-30",
+  "summary": "2 merged pull requests were completed between 2026-12-30 and 2026-12-30.",
+  "changed": "Ultimate 4.4.0: Air Band, draw instruments in the air and loop them; Ultimate 4.3.0: Air Strings, an instrument in the air and on the watch",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2026-12-31T01:00:14.564Z",
+    "contentHash": "b66e055bfa7465376ca339735d10d2ca"
+  }
+}

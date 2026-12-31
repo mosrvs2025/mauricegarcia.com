@@ -1,0 +1,21 @@
+{
+  "id": "upd-b26899d49fc0",
+  "slug": "2026-12-30-ultimate-2-merged-pull-requests-2026-12-30-to-2026-12-30",
+  "title": "Ultimate+: 2 merged pull requests, 2026-12-30 to 2026-12-30",
+  "summary": "2 merged pull requests were completed between 2026-12-30 and 2026-12-30.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "Ultimate 4.4.0: Air Band, draw instruments in the air and loop them; Ultimate 4.3.0: Air Strings, an instrument in the air and on the watch",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-30T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-30",
+    "importedAt": "2026-12-31T01:00:14.564Z"
+  }
+}
