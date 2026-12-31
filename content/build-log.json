@@ -1,5 +1,23 @@
 [
   {
+    "id": "book-worlds-story-mode-narrator-and-map-journeys",
+    "date": "2026-12-31",
+    "project": "Book Worlds",
+    "title": "Book Worlds: story mode, narrator and map journeys",
+    "summary": "Travel across a 3D map of each book while a narrator reads aloud, and tap characters and objects to learn more in Story mode or VR.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Explore",
+        "url": "https://books.mauricegarcia.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "3d"
+    ]
+  },
+  {
     "id": "konstellos-a-constellation-of-experiments",
     "date": "2026-12-31",
     "project": "Konstellos",
