@@ -1,5 +1,23 @@
 [
   {
+    "id": "konstellos-a-constellation-of-experiments",
+    "date": "2026-12-31",
+    "project": "Konstellos",
+    "title": "Konstellos: a constellation of experiments",
+    "summary": "A new home for all my visual and 3D experiments. Fly through a 3D star map where each star is a world, game or XR build, or browse the grid on your phone.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Explore",
+        "url": "https://konstellos.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "3d"
+    ]
+  },
+  {
     "id": "book-worlds-v1-books-mauricegarcia-com",
     "date": "2026-12-30",
     "project": "Book Worlds",
