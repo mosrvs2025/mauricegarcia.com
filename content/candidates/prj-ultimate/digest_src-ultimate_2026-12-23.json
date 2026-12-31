@@ -3,9 +3,9 @@
   "projectId": "prj-ultimate",
   "eventId": "digest:src-ultimate:2026-12-23",
   "eventAt": "2026-12-23T23:59:59.000Z",
-  "title": "Ultimate+: 7 merged pull requests, 2026-12-23 to 2026-12-23",
-  "summary": "7 merged pull requests were completed between 2026-12-23 and 2026-12-23.",
-  "changed": "3.24.0: a helper with a face, check-ins and reminders; 3.23.0: talk to Ultimate; Drive walkthrough • recent trips, bump replay, shared Wi-Fi logs and compact…; 3.22.0: Drive walkthrough, Effects settings that work, big icons and one-tap…; 3.21.0: home effects, and room for your favourites",
+  "title": "Ultimate+: 4 merged pull requests, 2026-12-23 to 2026-12-23",
+  "summary": "4 merged pull requests were completed between 2026-12-23 and 2026-12-23.",
+  "changed": "3.24.0: a helper with a face, check-ins and reminders; 3.23.0: talk to Ultimate; Drive walkthrough • recent trips, bump replay, shared Wi-Fi logs and compact…; 3.22.0: Drive walkthrough, Effects settings that work, big icons and one-tap…",
   "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
   "status": "in-progress",
   "state": "draft",
@@ -16,7 +16,7 @@
   },
   "provenance": {
     "origin": "sync",
-    "importedAt": "2026-12-31T07:55:17.004Z",
-    "contentHash": "41a34fc65fb9d8ae3530f540a4788b88"
+    "importedAt": "2026-12-31T16:20:57.998Z",
+    "contentHash": "b1d5bc007cf5a1c84715caa9adb7f91c"
   }
 }
