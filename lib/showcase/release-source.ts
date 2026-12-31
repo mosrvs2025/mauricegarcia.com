@@ -2,6 +2,7 @@
  * Reads the latest release from the game's source and turns developer notes into visitor copy. Pure apart from the
  * injected `fetch`, so it is tested on its own. Only lib/showcase/echotide-source.ts (server only) may supply the repo.
  */
+import { parse } from "@babel/parser";
 import { VERSION, curatedFor, toRelease, type Highlight, type Release } from "./release";
 
 /** How long a fetched file is reused, in seconds. The showcase pages export the same number. */
@@ -36,7 +37,10 @@ export function parseFeed(xml: string): Commit[] {
     const title = decode(entry.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "").trim();
     const html = decode(entry.match(/<content[^>]*>([\s\S]*?)<\/content>/)?.[1] ?? "").trim();
     const message = decode(html.replace(/^<pre[^>]*>|<\/pre>$/g, ""));
-    return { title, body: message.split("\n").slice(1).join("\n").trim() };
+    const [subject, ...body] = message.split("\n");
+    const prefix = title.replace(/(?:…|\.{3})$/, "");
+    const full = prefix !== title && subject.startsWith(prefix) && subject.length > title.length;
+    return { title: full ? subject.trim() : title, body: body.join("\n").trim() };
   });
 }
 
@@ -49,7 +53,7 @@ function names(text: string, version: string): boolean {
 /** Bullets or paragraphs about the project rather than the game. */
 const BOOKKEEPING = /\b(tests?|specs?|readme|changelog|docs?|documentation|package(-lock)?|bump(s|ed)?|versions?|lint|typecheck|build|ci|deploy(ed|ment)?|refactor(s|ed|ing)?|chore|merged?|commit|branch|pr)\b/i;
 /** Attribution and trailers. */
-const ATTRIBUTION = /^(model|co-authored-by|signed-off-by|generated (with|by)|reviewed-by|author|credits?)\b|\b(claude|anthropic|opus|sonnet|haiku|fable|gpt|openai|gemini|grok|codex|copilot)\b|@/i;
+const ATTRIBUTION = /^(model|co-authored-by|signed-off-by|generated (with|by)|reviewed-by|author|credits?)\b|\b(claude|anthropic|opus|sonnet|haiku|fable|gpt|openai|gemini|grok|(?<!discovery )codex|copilot)\b|@/i;
 /** Internals: identifiers, paths, storage, layout plumbing. A line that still has any of these is dropped, not patched up. */
 const TECHNICAL = [
   /[`{}<>\\=|]|\w\(|\(\)|=>|::|https?:/,
@@ -57,6 +61,38 @@ const TECHNICAL = [
   /\b[a-z]+[A-Z]\w*|\b[A-Z][a-z0-9]+[A-Z]\w*|\b[a-z0-9]+_[a-z0-9_]+\b|\b[A-Z0-9]+_[A-Z0-9_]+\b/,
   /\b(local ?storage|session ?storage|indexed ?db|hud|dom|z-index|css|schema|serializ\w*|state machine|api|webgl|shader|npm|regression|fixture)\b/i,
 ];
+
+/** Read only literal player copy. In particular, never evaluate icon expressions. */
+function playerNotes(source: string, version: string): Highlight[] {
+  try {
+    const { program } = parse(source, { sourceType: "module", plugins: ["typescript"] });
+    const declarations = program.body.flatMap((statement) => {
+      const node = statement.type === "ExportNamedDeclaration" ? statement.declaration : statement;
+      return node?.type === "VariableDeclaration" && node.kind === "const" ? node.declarations : [];
+    });
+    const value = (name: string) => declarations.find(({ id }) => id.type === "Identifier" && id.name === name)?.init;
+    const newsVersion = value("VERSION");
+    const items = value("ITEMS");
+    if (newsVersion?.type !== "StringLiteral" || newsVersion.value !== version.split(".")[0] || items?.type !== "ArrayExpression") return [];
+
+    const notes: Highlight[] = [];
+    for (const item of items.elements) {
+      if (item?.type !== "ArrayExpression" || item.elements.length !== 3) return [];
+      const [icon, label, description] = item.elements;
+      if (!icon || icon.type === "SpreadElement" || label?.type !== "StringLiteral" || description?.type !== "StringLiteral") return [];
+      const title = label.value.trim(), text = description.value.trim();
+      if (!title || !text || title.length > 80 || text.length > 300) continue;
+      // "Test your skills" is player copy. Keep the stricter rules for developer notes.
+      if ([title, text].some((s) => ATTRIBUTION.test(s) || TECHNICAL.some((r) => r.test(s)) ||
+        BOOKKEEPING.test(s.replace(/\btest\b/gi, "")) ||
+        /\b(unit|integration|automated|smoke) test\b|\btest (suite|coverage|cases?|runner|files?|passed|failed)\b/i.test(s))) continue;
+      notes.push({ title, text });
+    }
+    return notes;
+  } catch {
+    return [];
+  }
+}
 
 const clip = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -71,7 +107,7 @@ export function cleanLine(raw: string): Highlight | null {
   const split = line.match(/^([^:.]{3,40}):\s+(.+)$/) ?? line.match(/^(.{3,40}?)\s+[—–-]\s+(.+)$/);
   const text = clip(split ? split[2] : line);
   if (text.length < 12 || text.length > 200) return null;
-  return { ...(split && { title: clip(split[1]) }), text: `${text}.`.replace(/([!?])\.$/, "$1") };
+  return { ...(split && { title: clip(split[1]) }), text: `${text}.`.replace(/([!?…])\.$/, "$1") };
 }
 
 /** Bullets, with wrapped continuation lines joined back on. Without bullets, the first sentence of each paragraph. */
@@ -110,6 +146,79 @@ export function readmeNotes(readme: string, version: string, subtitle = ""): Hig
   return section ? cleanNotes(section.body) : [];
 }
 
+// Newest first. Never cross into another release or guess when the marker is missing.
+function laterCommits(history: Commit[], version: string): Commit[] | null {
+  const boundary = history.findIndex(({ title }) => /^(?:Merge )?(?:ECHOTIDE\s+|release\s+)?v\d+\b/i.test(title));
+  if (boundary < 0) return null;
+  return names(history[boundary].title, version) ? history.slice(0, boundary) : [];
+}
+
+function longerHistory(json: string): Commit[] {
+  try {
+    return JSON.parse(json).map(({ commit }: { commit: { message: string } }) => {
+      const [title, ...body] = commit.message.split("\n");
+      return { title, body: body.join("\n").trim() };
+    });
+  } catch {
+    return [];
+  }
+}
+
+const noise = /\b(wip|unfinished|incomplete|maintenance|fixups?|fix(es|ed)?|squash|revert|debug|checks?|cleanup|hotfix|work in progress|pull request|testing|broken|todo)\b/i;
+const subject = (s: string) => s.replace(/\s*\(([^()]*)\)$/, (all, aside: string) =>
+  ATTRIBUTION.test(aside) ? "" : all).replace(/^(?:Merge )?ECHOTIDE:\s*|^Merge ECHOTIDE\s+|^feat(?:\([^)]*\))?!?:\s*/i, "").trim();
+
+function mergeSummary(commit: Commit, inline: string | undefined): string {
+  if (!inline) {
+    // Older PR subjects contain branch names. Only their body is visitor copy.
+    if (/^Merge pull request #\d+ /i.test(commit.title)) return subject(commit.body.split("\n")[0]);
+    if (/^(?:Merge ECHOTIDE\b|feat(?:\([^)]*\))?!?:|ECHOTIDE:.*\(#\d+\)$)/i.test(commit.title)) {
+      return subject(commit.title.replace(/\s*\(#\d+\)$/, ""));
+    }
+    return "";
+  }
+
+  const title = subject(inline).replace(/^ECHOTIDE\s+/i, "");
+  // Remove only a final, separately joined fix. Keep earlier feature conjunctions.
+  const feature = title.replace(/\s+and\s+(?:(?!and\b)[\w-]+\s+){0,4}fix(?:es)?$/i, "");
+  const check = feature === title ? title : title.replace(/fix(?:es)?$/i, "");
+  if (noise.test(check) || BOOKKEEPING.test(title)) return "";
+  const description = commit.body.split("\n").map((line) => line.trim())
+    .find((line) => line && !/^(?:model|co-authored-by|signed-off-by|reviewed-by):/i.test(line));
+  return description ? subject(description) : feature;
+}
+
+function additions(history: Commit[], players: Highlight[]): Highlight[] {
+  const result: Highlight[] = [];
+  const covered = words(players.map(({ title, text }) => title + " " + text).join(" "));
+  for (const commit of history) {
+    const inline = commit.title.match(/^Merge pull request #\d+:\s*(.+)$/i)?.[1];
+    const summary = mergeSummary(commit, inline);
+    if (!summary || noise.test(summary) || /…$|\.\.\.$|\bv\d+\b/i.test(summary)) continue;
+    const line = cleanLine(summary);
+    if (!line) continue;
+    const topic = [...words(summary)].filter((w) => !["with", "from", "that", "into", "more"].includes(w));
+    if (!topic.length || topic.filter((w) => covered.has(w)).length >= Math.min(2, topic.length)) continue;
+
+    // A matching feature commit can have a richer opening paragraph than the merge.
+    const detail = inline ? undefined : history.find((c) => c !== commit && subject(c.title) === summary);
+    const intro = detail?.body.split(/\n\s*\n/)[0].replace(/\s+/g, " ").trim() ?? "";
+    const concise = intro.length > 200 ? intro.replace(/\s*\([^()]{60,}\)/g, "") : intro;
+    const visitorIntro = concise.replace(/\s+streamed one at a time\b/gi, "");
+    const richer = !/^[-*#]/.test(visitorIntro) && !noise.test(visitorIntro) && cleanLine(visitorIntro);
+    const label = line.text.split(",")[0];
+    if (richer && !line.title && label.length <= 40 && !richer.title) {
+      result.push({ title: clip(label), text: richer.text });
+    } else if (!line.title && label.length <= 24 && line.text.split(",").length >= 3) {
+      result.push({ title: clip(label), text: clip(line.text.slice(label.length + 1).trim()) });
+    } else {
+      result.push(line);
+    }
+    topic.forEach((w) => covered.add(w));
+  }
+  return result;
+}
+
 export type Fetcher = (url: string, init: RequestInit & { next?: { revalidate: number } }) => Promise<Response>;
 
 /** The latest release, or null when the version cannot be read. Notes are fetched only for releases without curated copy. */
@@ -127,12 +236,27 @@ export async function loadRelease(repo: string | undefined, fetcher: Fetcher = f
   const version = parseVersion((await get(`${raw}/package.json`)) ?? "");
   if (!version) return null;
   if (curatedFor(version)) return toRelease(version);
-  const commits = commitNotes(parseFeed((await get(`https://github.com/${repo}/commits/main.atom`)) ?? ""), version);
-  let notes = commits.notes;
-  if (!notes.length) notes = readmeNotes((await get(`${raw}/README.md`)) ?? "", version, commits.headline);
+  // Match whole names so a short owner handle doesn't suppress unrelated words.
+  const identifiers = repo.split("/").map((id) => new RegExp(`(?<![\\w-])${id.replaceAll(".", "\\.")}(?![\\w-])`, "i"));
+  const safe = (notes: Highlight[]) => notes.filter(({ title = "", text }) =>
+    !identifiers.some((id) => [title, text].some((s) => id.test(s))));
+  const news = await get(`${raw}/src/ui/News.ts`);
+  const players = news ? safe(playerNotes(news, version)) : [];
+  const history = parseFeed((await get(`https://github.com/${repo}/commits/main.atom`)) ?? "");
+  if (players.length) {
+    // Only spend an API request if the short Atom window has lost the release marker.
+    const later = laterCommits(history, version) ?? (history.length
+      ? laterCommits(longerHistory((await get(`https://api.github.com/repos/${repo}/commits?per_page=100`)) ?? ""), version)
+      : null);
+    const extra = safe(additions(later ?? [], players)).slice(0, 4);
+    return toRelease(version, extra.length ? [...extra, ...players].slice(0, 6) : players);
+  }
+  const commits = commitNotes(history, version);
+  let notes = safe(commits.notes);
+  if (!notes.length) notes = safe(readmeNotes((await get(`${raw}/README.md`)) ?? "", version, commits.headline));
   if (!notes.length && commits.headline) {
     const line = cleanLine(commits.headline);
-    if (line) notes = [line];
+    if (line) notes = safe([line]);
   }
   return toRelease(version, notes);
 }
