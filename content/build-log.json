@@ -1,5 +1,23 @@
 [
   {
+    "id": "webcam-lab-5-on-device-webcam-experiments",
+    "date": "2026-12-31",
+    "project": "Webcam Lab",
+    "title": "Webcam Lab: 5 on-device webcam experiments",
+    "summary": "Interactive browser webcam studio with Finger Portal (perspective-correct homography + 6 WebGL2 shaders), Air Guitar (Karplus-Strong synth), Air Theremin, Spell Caster, and Particle Body, plus local snapshot and audio-video recording.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Try it",
+        "url": "https://lab.konstellos.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "ai"
+    ]
+  },
+  {
     "id": "book-worlds-story-mode-narrator-and-map-journeys",
     "date": "2026-12-31",
     "project": "Book Worlds",
