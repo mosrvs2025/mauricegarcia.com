@@ -1,5 +1,25 @@
 [
   {
+    "id": "book-worlds-v1-books-mauricegarcia-com",
+    "date": "2026-12-31",
+    "project": "Book Worlds",
+    "title": "Book Worlds v1: books.mauricegarcia.com",
+    "summary": "Explore classic books as interactive 3D worlds, including Alice's Adventures in Wonderland and Frankenstein, or bring your own EPUB, PDF or text file.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Explore Book Worlds",
+        "url": "https://books.mauricegarcia.com",
+        "kind": "live"
+      }
+    ],
+    "tags": [
+      "web",
+      "3d",
+      "education"
+    ]
+  },
+  {
     "id": "down-to-the-letter-2-richer-graphics-and-hidden-discoveries",
     "date": "2026-12-30",
     "project": "Down to the Letter",
