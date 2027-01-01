@@ -1,10 +1,10 @@
 {
   "id": "upd-8333cc0a87af",
   "slug": "2026-12-23-ultimate-9-merged-pull-requests-2026-12-23-to-2026-12-23",
-  "title": "Ultimate+: 3 merged pull requests, 2026-12-23 to 2026-12-23",
-  "summary": "3 merged pull requests were completed between 2026-12-23 and 2026-12-23.",
+  "title": "Ultimate+: 1 merged pull request, 2026-12-23 to 2026-12-23",
+  "summary": "1 merged pull request was completed between 2026-12-23 and 2026-12-23.",
   "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
-  "body": "3.24.0: a helper with a face, check-ins and reminders; 3.23.0: talk to Ultimate; Drive walkthrough • recent trips, bump replay, shared Wi-Fi logs and compact…",
+  "body": "3.24.0: a helper with a face, check-ins and reminders",
   "kind": "progress",
   "projectId": "prj-ultimate",
   "status": "draft",
@@ -16,6 +16,6 @@
     "origin": "sync",
     "sourceId": "src-ultimate",
     "eventId": "digest:src-ultimate:2026-12-23",
-    "importedAt": "2026-12-31T22:38:49.319Z"
+    "importedAt": "2027-01-01T03:46:10.189Z"
   }
 }

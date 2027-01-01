@@ -1,0 +1,21 @@
+{
+  "id": "upd-818d132a1f68",
+  "slug": "2026-12-31-ultimate-7-merged-pull-requests-2026-12-31-to-2026-12-31",
+  "title": "Ultimate+: 7 merged pull requests, 2026-12-31 to 2026-12-31",
+  "summary": "7 merged pull requests were completed between 2026-12-31 and 2026-12-31.",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "body": "4.10.0: Inner Light that keeps going, with music, and you tell Alfie what you…; Inner Light, food, electric walls and sound sessions (4.9.0, watch 1.57.0); 4.8 review • color rooms, walkie-talkie, Morse and motion map; A new front page with three new films; Beat Blades, make your own Alfie, and rain as it falls 4.7.0, watch 1.55.0",
+  "kind": "progress",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2026-12-31T23:59:59.000Z",
+  "tags": [],
+  "evidence": [],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "digest:src-ultimate:2026-12-31",
+    "importedAt": "2027-01-01T03:46:10.189Z"
+  }
+}

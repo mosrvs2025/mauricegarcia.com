@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "release:mosrvs2025_ultimate-android:505925148",
+  "eventAt": "2026-12-31T23:15:43.000Z",
+  "title": "Ultimate 4.10.0",
+  "summary": "d2143ab20357ef4678fe3e4f87197860b3e6121fc1342591993bf7b8086bfd7d",
+  "changed": "d2143ab20357ef4678fe3e4f87197860b3e6121fc1342591993bf7b8086bfd7d",
+  "whyCare": "[Needs review] Say why this release matters to a visitor.",
+  "status": "shipped",
+  "evidenceUrl": "https://github.com/mosrvs2025/ultimate-android/releases/tag/v4.10.0",
+  "state": "draft",
+  "publicSafe": false,
+  "completion": {
+    "kind": "release",
+    "verified": true
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2027-01-01T03:46:10.189Z",
+    "contentHash": "62afe85d72b7576d079479d1eed0710b"
+  }
+}
