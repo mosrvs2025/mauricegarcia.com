@@ -1,5 +1,28 @@
 [
   {
+    "id": "autoresearch-speed-loop-44-7-faster-mobile-lcp",
+    "date": "2027-01-01",
+    "project": "mauricegarcia.com",
+    "title": "Autoresearch speed loop: 44.7% faster mobile LCP",
+    "summary": "Built an autonomous Karpathy-style autoresearch harness (GPT-6.3 Astra via Codex) that ran 9 mobile LCP experiments on the Living Galaxy home page, cutting median LCP from 1,410 ms to 780 ms via CSS inlining and removing nav portrait preload contention.",
+    "status": "shipped",
+    "links": [
+      {
+        "label": "Visit site",
+        "url": "https://mauricegarcia.com",
+        "kind": "live"
+      },
+      {
+        "label": "PR #87",
+        "url": "https://github.com/mosrvs2025/mauricegarcia.com/pull/87",
+        "kind": "repo"
+      }
+    ],
+    "tags": [
+      "performance"
+    ]
+  },
+  {
     "id": "webcam-lab-5-on-device-webcam-experiments",
     "date": "2026-12-31",
     "project": "Webcam Lab",
