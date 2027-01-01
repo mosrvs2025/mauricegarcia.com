@@ -9,9 +9,9 @@
   "lower_is_better": true,
   "model": "GPT-6.3 Astra (low) via Codex",
   "started_at": "2027-01-01T10:31:35.883Z",
-  "updated_at": "2027-01-01T10:31:35.883Z",
-  "finished_at": null,
-  "duration_min": 0,
+  "updated_at": "2027-01-01T10:44:59.766Z",
+  "finished_at": "2027-01-01T10:44:59.766Z",
+  "duration_min": 12.8,
   "baseline": {
     "lcp_ms": 1410,
     "js_kb": 191.4,
@@ -20,12 +20,12 @@
     "commit": "ee082f7"
   },
   "best": {
-    "lcp_ms": 1410,
+    "lcp_ms": 780,
     "js_kb": 191.4,
-    "tbt_ms": 403,
-    "fcp_ms": 1410,
-    "commit": "ee082f7",
-    "experiment_id": 0
+    "tbt_ms": 435,
+    "fcp_ms": 780,
+    "commit": "d09d8ef",
+    "experiment_id": 2
   },
   "experiments": [
     {
@@ -38,6 +38,113 @@
       "tbt_ms": 403,
       "status": "baseline",
       "commit": "ee082f7"
+    },
+    {
+      "id": 1,
+      "timestamp": "2027-01-01T10:33:52.885Z",
+      "hypothesis": "Inlining CSS eliminates render-blocking stylesheet requests, allowing the Living Galaxy hero to paint sooner on cold mobile loads.",
+      "lcp_ms": 830,
+      "delta_ms": -580,
+      "js_kb": 191.4,
+      "tbt_ms": 435,
+      "visual_diff": {
+        "mobile": 0.0002,
+        "desktop": 0.0001
+      },
+      "status": "kept",
+      "commit": "5157601"
+    },
+    {
+      "id": 2,
+      "timestamp": "2027-01-01T10:35:45.069Z",
+      "hypothesis": "Removing the navigation portrait preload reduces early bandwidth competition with the Living Galaxy fonts, allowing hero text to paint sooner.",
+      "lcp_ms": 780,
+      "delta_ms": -50,
+      "js_kb": 191.4,
+      "tbt_ms": 435,
+      "visual_diff": {
+        "mobile": 0.0002,
+        "desktop": 0.0001
+      },
+      "status": "kept",
+      "commit": "d09d8ef"
+    },
+    {
+      "id": 3,
+      "timestamp": "2027-01-01T10:37:04.552Z",
+      "hypothesis": "Moving structured data after the page content lets the browser reach and paint the Living Galaxy hero sooner.",
+      "lcp_ms": 788,
+      "delta_ms": 8,
+      "js_kb": 191.4,
+      "tbt_ms": 395,
+      "status": "reverted",
+      "commit": ""
+    },
+    {
+      "id": 4,
+      "timestamp": "2027-01-01T10:38:30.908Z",
+      "hypothesis": "Removing priority loading from the homepage project preview reduces early bandwidth competition with hero fonts, allowing the Living Galaxy hero text to paint sooner.",
+      "lcp_ms": 776,
+      "delta_ms": -4,
+      "js_kb": 191.4,
+      "tbt_ms": 404,
+      "status": "reverted",
+      "commit": ""
+    },
+    {
+      "id": 5,
+      "timestamp": "2027-01-01T10:39:48.531Z",
+      "hypothesis": "Skipping hidden hero grid JavaScript and canvas initialization on Living Galaxy reduces main-thread work and allows earlier hero text paint.",
+      "lcp_ms": 776,
+      "delta_ms": -4,
+      "js_kb": 190.8,
+      "tbt_ms": 352,
+      "status": "reverted",
+      "commit": ""
+    },
+    {
+      "id": 6,
+      "timestamp": "2027-01-01T10:41:05.772Z",
+      "hypothesis": "Restricting Tailwind scanning to application source directories reduces inline CSS size and lets the Living Galaxy hero paint sooner.",
+      "lcp_ms": 784,
+      "delta_ms": 4,
+      "js_kb": 191.4,
+      "tbt_ms": 404,
+      "status": "reverted",
+      "commit": ""
+    },
+    {
+      "id": 7,
+      "timestamp": "2027-01-01T10:42:33.535Z",
+      "hypothesis": "Deferring layout and painting of two offscreen Living Galaxy homepage sections with `content-visibility: auto` reduces initial rendering work and improves hero LCP.",
+      "lcp_ms": 828,
+      "delta_ms": 48,
+      "js_kb": 191.4,
+      "tbt_ms": 412,
+      "status": "reverted",
+      "commit": ""
+    },
+    {
+      "id": 8,
+      "timestamp": "2027-01-01T10:43:42.208Z",
+      "hypothesis": "Lazy-loading the Playground reduces initial JavaScript transfer and execution, allowing the Living Galaxy hero to paint sooner.",
+      "lcp_ms": 776,
+      "delta_ms": -4,
+      "js_kb": 192.4,
+      "tbt_ms": 395,
+      "status": "reverted",
+      "commit": ""
+    },
+    {
+      "id": 9,
+      "timestamp": "2027-01-01T10:44:59.766Z",
+      "hypothesis": "Waiting for font layout to finish before initializing the WebGL sky reduces main-thread contention and allows the Living Galaxy hero to paint sooner.",
+      "lcp_ms": 784,
+      "delta_ms": 4,
+      "js_kb": 191.4,
+      "tbt_ms": 384,
+      "status": "reverted",
+      "commit": ""
     }
   ]
 }
