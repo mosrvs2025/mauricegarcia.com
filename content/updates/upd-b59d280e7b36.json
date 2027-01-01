@@ -1,8 +1,8 @@
 {
   "id": "upd-b59d280e7b36",
   "slug": "2026-12-24-ultimate-21-merged-pull-requests-2026-12-24-to-2026-12-2",
-  "title": "Ultimate+: 20 merged pull requests, 2026-12-24 to 2026-12-24",
-  "summary": "20 merged pull requests were completed between 2026-12-24 and 2026-12-24.",
+  "title": "Ultimate+: 19 merged pull requests, 2026-12-24 to 2026-12-24",
+  "summary": "19 merged pull requests were completed between 2026-12-24 and 2026-12-24.",
   "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
   "body": "3.39.0: the charging screen stays, and My shift; 3.37: Alive, one living look for the whole app; 3.38.0: Alive, a new look for the whole app, and a throwing game with pool,…; 3.37.0: the helper always looks at you; 3.36.0: throw the helper at the glass, and who is behind the number",
   "kind": "progress",
@@ -16,6 +16,6 @@
     "origin": "sync",
     "sourceId": "src-ultimate",
     "eventId": "digest:src-ultimate:2026-12-24",
-    "importedAt": "2027-01-01T12:43:37.298Z"
+    "importedAt": "2027-01-01T20:50:28.553Z"
   }
 }
