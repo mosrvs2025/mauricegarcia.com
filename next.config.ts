@@ -35,6 +35,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/single-sun", destination: "/single-sun/index.html" },
       { source: "/ultimate", destination: "/ultimate/index.html" },
+      { source: "/ultimate/privacy", destination: "/ultimate/privacy.html" },
     ];
   },
   async headers() {
