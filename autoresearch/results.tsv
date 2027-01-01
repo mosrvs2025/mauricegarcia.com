@@ -1,0 +1,2 @@
+id	timestamp	hypothesis	lcp_ms	delta_ms	js_kb	tbt_ms	status	commit
+0	2027-01-01T10:31:35.883Z	Baseline (origin/main, Living Galaxy default theme)	1410	0	191.4	403	baseline	ee082f7

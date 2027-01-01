@@ -1,0 +1,43 @@
+{
+  "loop_id": "mauricegarcia-speed-2027-01",
+  "loop_name": "mauricegarcia.com Speed",
+  "target": "https://mauricegarcia.com/",
+  "repo": "mosrvs2025/mauricegarcia.com",
+  "branch": "autoresearch/speed-2027-01",
+  "metric_name": "Median LCP",
+  "metric_unit": "ms",
+  "lower_is_better": true,
+  "model": "GPT-6.3 Astra (low) via Codex",
+  "started_at": "2027-01-01T10:31:35.883Z",
+  "updated_at": "2027-01-01T10:31:35.883Z",
+  "finished_at": null,
+  "duration_min": 0,
+  "baseline": {
+    "lcp_ms": 1410,
+    "js_kb": 191.4,
+    "tbt_ms": 403,
+    "fcp_ms": 1410,
+    "commit": "ee082f7"
+  },
+  "best": {
+    "lcp_ms": 1410,
+    "js_kb": 191.4,
+    "tbt_ms": 403,
+    "fcp_ms": 1410,
+    "commit": "ee082f7",
+    "experiment_id": 0
+  },
+  "experiments": [
+    {
+      "id": 0,
+      "timestamp": "2027-01-01T10:31:35.883Z",
+      "hypothesis": "Baseline (origin/main, Living Galaxy default theme)",
+      "lcp_ms": 1410,
+      "delta_ms": 0,
+      "js_kb": 191.4,
+      "tbt_ms": 403,
+      "status": "baseline",
+      "commit": "ee082f7"
+    }
+  ]
+}
