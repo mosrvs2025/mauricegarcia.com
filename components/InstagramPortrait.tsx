@@ -25,7 +25,6 @@ export function InstagramPortrait({ size }: { size: PortraitSize }) {
           width={150}
           height={150}
           sizes={size === "nav" ? "40px" : "(max-width: 760px) 72px, 88px"}
-          priority={size === "nav"}
         />
       </span>
     </a>

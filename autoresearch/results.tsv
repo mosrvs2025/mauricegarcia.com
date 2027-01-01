@@ -1,0 +1,11 @@
+id	timestamp	hypothesis	lcp_ms	delta_ms	js_kb	tbt_ms	status	commit
+0	2027-01-01T10:31:35.883Z	Baseline (origin/main, Living Galaxy default theme)	1410	0	191.4	403	baseline	ee082f7
+1	2027-01-01T10:33:52.885Z	Inlining CSS eliminates render-blocking stylesheet requests, allowing the Living Galaxy hero to paint sooner on cold mobile loads.	830	-580	191.4	435	kept	5157601
+2	2027-01-01T10:35:45.069Z	Removing the navigation portrait preload reduces early bandwidth competition with the Living Galaxy fonts, allowing hero text to paint sooner.	780	-50	191.4	435	kept	d09d8ef
+3	2027-01-01T10:37:04.552Z	Moving structured data after the page content lets the browser reach and paint the Living Galaxy hero sooner.	788	8	191.4	395	reverted	
+4	2027-01-01T10:38:30.908Z	Removing priority loading from the homepage project preview reduces early bandwidth competition with hero fonts, allowing the Living Galaxy hero text to paint sooner.	776	-4	191.4	404	reverted	
+5	2027-01-01T10:39:48.531Z	Skipping hidden hero grid JavaScript and canvas initialization on Living Galaxy reduces main-thread work and allows earlier hero text paint.	776	-4	190.8	352	reverted	
+6	2027-01-01T10:41:05.772Z	Restricting Tailwind scanning to application source directories reduces inline CSS size and lets the Living Galaxy hero paint sooner.	784	4	191.4	404	reverted	
+7	2027-01-01T10:42:33.535Z	Deferring layout and painting of two offscreen Living Galaxy homepage sections with `content-visibility: auto` reduces initial rendering work and improves hero LCP.	828	48	191.4	412	reverted	
+8	2027-01-01T10:43:42.208Z	Lazy-loading the Playground reduces initial JavaScript transfer and execution, allowing the Living Galaxy hero to paint sooner.	776	-4	192.4	395	reverted	
+9	2027-01-01T10:44:59.766Z	Waiting for font layout to finish before initializing the WebGL sky reduces main-thread contention and allows the Living Galaxy hero to paint sooner.	784	4	191.4	384	reverted	

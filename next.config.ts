@@ -18,6 +18,7 @@ function projectRedirects() {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: { inlineCss: true },
   distDir: process.env.NEXT_DIST_DIR || ".next",
   async redirects() {
     return [
