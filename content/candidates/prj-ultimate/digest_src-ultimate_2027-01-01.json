@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectId": "prj-ultimate",
+  "eventId": "digest:src-ultimate:2027-01-01",
+  "eventAt": "2027-01-01T23:59:59.000Z",
+  "title": "Ultimate+: 5 merged pull requests, 2027-01-01 to 2027-01-01",
+  "summary": "5 merged pull requests were completed between 2027-01-01 and 2027-01-01.",
+  "changed": "Google Play groundwork: Android 16, app bundles, Squeeze first; 4.14.0: Lanefall, a tower battle game; 4.13.0: Board, a whiteboard that also works on your computer; 4.12.0: your phone as a Touch Bar for a Windows computer; 4.11.0: Alfie's own ears write recordings down on the phone",
+  "whyCare": "[Needs review] Say what a visitor can now do or see that they couldn't before.",
+  "status": "in-progress",
+  "state": "draft",
+  "publicSafe": true,
+  "completion": {
+    "kind": "none",
+    "verified": false
+  },
+  "provenance": {
+    "origin": "sync",
+    "importedAt": "2027-01-02T01:57:41.947Z",
+    "contentHash": "4a9dd04a5485354de642f0b4355ad003"
+  }
+}
