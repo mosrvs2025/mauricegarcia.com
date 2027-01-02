@@ -1,0 +1,26 @@
+{
+  "id": "upd-512e255a9a9a",
+  "slug": "2027-01-02-ultimate-4-15-0",
+  "title": "Ultimate 4.15.0",
+  "summary": "The .aab files are for uploading to Google Play. A phone can't install them; take the .apk.",
+  "whyCare": "[Needs review] Say why this release matters to a visitor.",
+  "kind": "release",
+  "projectId": "prj-ultimate",
+  "status": "draft",
+  "visibility": "public",
+  "eventAt": "2027-01-02T08:23:11.000Z",
+  "tags": [],
+  "evidence": [
+    {
+      "label": "The release",
+      "url": "https://github.com/mosrvs2025/ultimate-android/releases/tag/v4.15.0",
+      "kind": "release"
+    }
+  ],
+  "provenance": {
+    "origin": "sync",
+    "sourceId": "src-ultimate",
+    "eventId": "release:mosrvs2025_ultimate-android:507394020",
+    "importedAt": "2027-01-02T09:02:45.721Z"
+  }
+}
